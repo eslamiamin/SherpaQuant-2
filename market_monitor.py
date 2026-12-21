@@ -1,6 +1,6 @@
 """Separated observation feeds; no orders or new paper accounts. Standard library only."""
 import datetime as dt
-import json, math, os, time, urllib.parse, urllib.request
+import json, math, os, time, urllib.parse, urllib.request, statistics
 import xml.etree.ElementTree as ET
 from main import ROOT, save, decisions, notify, VERSION
 from reliability import read
@@ -91,44 +91,67 @@ def private_summary(m):
 def bitpin_bars(now):
     # Optional isolated dependency; no authentication needed for market data.
     from bitpin_sdk import Bitpin, Config
-    last=None
+    failures=[]; stale=None
     for domain in ('org','ir','market'):
         try:
             with Bitpin(Config(domain=domain,timeout=12,max_retries=0)) as client:
-                raw=client.fetch_ohlcv('USDT/IRT','1h',limit=168)
+                raw=client.fetch_ohlcv('USDT/IRT','1h',limit=240)
             rows=[]
             for r in raw:
                 t=int(r[0]);
                 if t%1000: raise FeedError('Unexpected timestamp precision')
                 rows.append((t//1000,*r[1:5]))
             bars=validate_bars(rows,now,False)
-            return bars,domain
-        except Exception as e: last=type(e).__name__
-    raise FeedError('Bitpin unavailable: '+str(last))
+            if now-(bars[-1][0]+3600)<=4500: return bars,domain
+            if stale is None or bars[-1][0]>stale[0][-1][0]: stale=(bars,domain)
+        except Exception as e: failures.append(domain+':'+type(e).__name__)
+    if stale: return stale
+    raise FeedError('Bitpin unavailable: '+', '.join(failures))
+
+def tether_setup(bars, now):
+    """Observed hourly bars only. A watch setup, never a trade or a session-open claim."""
+    if not bars or now-(bars[-1][0]+3600)>4500: return {'status':'STALE'}
+    if len(bars)<144: return {'status':'WARMUP'}
+    window=bars[-144:]
+    if window[-1][0]-window[0][0]>14*86400 or any(b[0]-a[0]!=3600 for a,b in zip(window[-3:],window[-2:])):
+        return {'status':'GAP'}
+    c=[r[4] for r in window]
+    long=statistics.mean(c[-120:]); prior=statistics.mean(c[-144:-24])
+    short=statistics.mean(c[-25:-1]); sd=statistics.pstdev(c[-25:-1]); prev=c[-2]; price=c[-1]
+    if sd<=0: return {'status':'WAIT'}
+    z=(price-short)/sd; prev_z=(prev-short)/sd
+    # A rising slow mean, price below the fast mean and an observed rebound from a dip.
+    watch=long>prior and prev_z<=-1 and price>prev and price<short
+    return {'status':'WATCH' if watch else 'WAIT','price':price,'mean':short,'z':z}
 
 def refresh():
-    now=int(time.time()); today=dt.datetime.fromtimestamp(now,UTC).date(); report={'version':VERSION,'updated':now,'fx_reference':[],'tether':{'symbol':'USDT/TMN','status':'UNAVAILABLE','source':'Bitpin','interval':'1H'},'fx_hourly':[],'errors':[]}
-    private=[]
-    try: report['fx_reference']=ecb_rates(request(ECB,as_json=False),today)
-    except Exception: report['errors'].append('ECB reference feed unavailable or invalid')
+    now=int(time.time()); day=dt.datetime.fromtimestamp(now,UTC).date().isoformat()
+    try: previous=json.loads(REPORT.read_text()) if REPORT.exists() else {}
+    except (OSError,ValueError): previous={}
+    report={'version':'2.0.0-beta.4','updated':now,'forex_enabled':False,'fx_reference':[],
+            'tether':{'symbol':'USDT/TMN','status':'UNAVAILABLE','source':'Bitpin','interval':'1H'},
+            'fx_hourly':[],'errors':[],'last_reviewed_candle':previous.get('last_reviewed_candle'),
+            'last_report_day':previous.get('last_report_day')}
+    daily=day!=report['last_report_day']; message=None; setup=None
     try:
-        bars,domain=bitpin_bars(now); m=observation('USDT/TMN',bars,now,'Bitpin','TMN')
-        # Never infer market open from a recent candle; no synthetic candles or alternate exchange prices.
-        m['status']='RECENT CLOSE / SESSION UNVERIFIED' if m['status']=='OBSERVATION' else 'STALE / POSSIBLE SESSION CLOSED'
-        report['tether'].update(status=m['status']+' / ADMIN ONLY',endpoint=domain)
-        private.append(private_summary(m))
-    except Exception: report['errors'].append('Bitpin hourly feed unavailable or invalid; session status unknown')
-    key=os.getenv('TWELVE_DATA_API_KEY','').strip()
-    for symbol in FX:
-        item={'symbol':symbol,'source':'Twelve Data','interval':'1H','status':'KEY NOT CONFIGURED'}
-        if key:
-            try:
-                data=request(TWELVE,{'symbol':symbol,'interval':'1h','timezone':'UTC','outputsize':180,'apikey':key}); m=observation(symbol,twelve_bars(data,now,symbol),now,'Twelve Data',symbol.split('/')[1]); item['status']=m['status']+' / ADMIN ONLY'; private.append(private_summary(m))
-            except Exception: item['status']='UNAVAILABLE'; report['errors'].append(symbol+' hourly FX unavailable or invalid; ECB reference separate')
-        report['fx_hourly'].append(item)
+        bars,domain=bitpin_bars(now); t=bars[-1][0]; age=now-(t+3600)
+        setup=tether_setup(bars,now)
+        report['tether'].update(status=('RECENT CLOSE / SESSION UNVERIFIED' if age<=4500 else 'STALE / POSSIBLE SESSION CLOSED'),endpoint=domain)
+        new=t>(report['last_reviewed_candle'] or 0)
+        if age<=4500 and new: report['last_reviewed_candle']=t
+        labels={'WATCH':'اصلاح و نشانه برگشت؛ فرصت بررسی خرید آزمایشی','WAIT':'فعلاً صبر؛ شرایط مدل کامل نیست','STALE':'داده قدیمی؛ بدون سیگنال','WARMUP':'داده تاریخی ناکافی؛ بدون سیگنال','GAP':'وقفه در کندل‌ها؛ بدون سیگنال'}
+        if daily or (new and setup['status']=='WATCH'):
+            message=(f"SHERPA | تتر تومان (بیت‌پین)\nآخرین قیمت بسته‌شده: {bars[-1][4]:,.0f} تومان\n"
+                     f"زمان کندل: {dt.datetime.fromtimestamp(t+3600,UTC):%Y-%m-%d %H:%M} UTC\n"
+                     f"نتیجه: {labels[setup['status']]}\nباز بودن بازار و قیمت قابل معامله را در صرافی بررسی کن. کف قطعی نیست؛ هیچ خریدی انجام نشده.")
+    except Exception as e:
+        # Class names and known domain labels only; never echo raw responses or credentials.
+        detail=str(e) if isinstance(e,FeedError) and str(e).startswith('Bitpin unavailable: ') else type(e).__name__
+        report['errors'].append('Bitpin feed unavailable; session unknown ('+detail+')')
+        if daily or previous.get('tether',{}).get('status')!='UNAVAILABLE':
+            message='SHERPA | تتر تومان: داده معتبر بیت‌پین دریافت نشد؛ وضعیت بازار نامشخص است. کریپتو مستقل ادامه دارد.'
+    if message and notify(message,False) and daily: report['last_report_day']=day
     save(REPORT,report)
-    if private or report['errors']:
-        notify('SHERPA | رصد خصوصی فارکس و تتر (نه سیگنال معامله)\n'+'\n'.join(private+[e.replace('ECB reference feed unavailable or invalid','داده مرجع ECB در دسترس نیست یا نامعتبر است').replace('Bitpin hourly feed unavailable or invalid; session status unknown','داده ساعتی بیت‌پین در دسترس نیست یا نامعتبر است؛ وضعیت بازار نامشخص').replace('hourly FX unavailable or invalid; ECB reference separate','داده ساعتی فارکس در دسترس نیست یا نامعتبر است؛ نرخ مرجع ECB مستقل است') for e in report['errors']]),False)
-    print('Market monitor: '+str(len(report['fx_reference']))+' reference pairs; '+str(len(report['errors']))+' feed warnings')
+    print('Tether monitor: '+report['tether']['status']+'; FX paused; '+str(len(report['errors']))+' feed warnings')
 
 if __name__=='__main__': refresh()
