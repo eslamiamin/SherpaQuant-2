@@ -1,6 +1,6 @@
 {
-  "version": "2.0.0-alpha.6",
-  "updated": 1797854508,
+  "version": "2.0.0-beta.2",
+  "updated": 1797857222,
   "markets": [
     {
       "symbol": "XBTUSD",
@@ -9,6 +9,7 @@
       "accounts": [
         {
           "strategy": "trend",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -44,6 +45,7 @@
         },
         {
           "strategy": "mean_reversion",
+          "policy": "EXIT_ONLY",
           "signal": "HOLD",
           "equity": 998.3303826945455,
           "cash": 750.0,
@@ -79,6 +81,7 @@
         },
         {
           "strategy": "breakout",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -121,6 +124,7 @@
       "accounts": [
         {
           "strategy": "trend",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -156,6 +160,7 @@
         },
         {
           "strategy": "mean_reversion",
+          "policy": "EXIT_ONLY",
           "signal": "HOLD",
           "equity": 1000.2167467537005,
           "cash": 750.0,
@@ -191,6 +196,7 @@
         },
         {
           "strategy": "breakout",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -233,6 +239,7 @@
       "accounts": [
         {
           "strategy": "trend",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -268,6 +275,7 @@
         },
         {
           "strategy": "mean_reversion",
+          "policy": "EXIT_ONLY",
           "signal": "HOLD",
           "equity": 999.1025830343605,
           "cash": 750.0,
@@ -303,6 +311,7 @@
         },
         {
           "strategy": "breakout",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -345,6 +354,7 @@
       "accounts": [
         {
           "strategy": "trend",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -380,6 +390,7 @@
         },
         {
           "strategy": "mean_reversion",
+          "policy": "EXIT_ONLY",
           "signal": "HOLD",
           "equity": 998.9897443937397,
           "cash": 750.0,
@@ -415,6 +426,7 @@
         },
         {
           "strategy": "breakout",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -457,6 +469,7 @@
       "accounts": [
         {
           "strategy": "trend",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -492,6 +505,7 @@
         },
         {
           "strategy": "mean_reversion",
+          "policy": "EXIT_ONLY",
           "signal": "HOLD",
           "equity": 998.5324717653642,
           "cash": 750.0,
@@ -527,6 +541,7 @@
         },
         {
           "strategy": "breakout",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -569,6 +584,7 @@
       "accounts": [
         {
           "strategy": "trend",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -604,6 +620,7 @@
         },
         {
           "strategy": "mean_reversion",
+          "policy": "EXIT_ONLY",
           "signal": "HOLD",
           "equity": 998.1351943623823,
           "cash": 750.0,
@@ -639,6 +656,7 @@
         },
         {
           "strategy": "breakout",
+          "policy": "ACTIVE",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
@@ -759,6 +777,11 @@
   "mode": "PAPER",
   "initial_cash": 1000,
   "expected_accounts": 18,
+  "expected_active_accounts": 12,
+  "active_strategies": [
+    "trend",
+    "breakout"
+  ],
   "risk": {
     "risk_per_trade": 0.01,
     "max_position_fraction": 0.25,
