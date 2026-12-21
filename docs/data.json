@@ -1,11 +1,11 @@
 {
-  "version": "2.0.0-alpha.3",
-  "updated": 1797846757,
+  "version": "2.0.0-alpha.4",
+  "updated": 1797847736,
   "markets": [
     {
       "symbol": "XBTUSD",
-      "price": 45247.7,
-      "candle": 1797840000,
+      "price": 45296.5,
+      "candle": 1797843600,
       "accounts": [
         {
           "strategy": "trend",
@@ -24,32 +24,36 @@
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
         {
           "strategy": "mean_reversion",
-          "signal": "BUY",
-          "equity": 1000.0,
-          "cash": 1000,
-          "qty": 0,
-          "stop": null,
-          "target": null,
-          "plan": {
-            "price": 45292.94769999999,
-            "stop": 44607.26555714285,
-            "target": 46664.311985714274,
-            "qty": 0.005505309287198255,
-            "estimated_risk": 5.306644608133685
-          },
-          "drawdown": 0,
-          "max_drawdown": 0,
+          "signal": "HOLD",
+          "equity": 999.3084297393432,
+          "cash": 750.0,
+          "qty": 0.005503922593121835,
+          "stop": 44618.67695714285,
+          "target": 46675.72338571428,
+          "plan": null,
+          "drawdown": 0.0006915702606568042,
+          "max_drawdown": 0.0006915702606568042,
           "risk_status": "ACTIVE",
           "history": [
             {
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 999.30843,
+              "drawdown": 0.00069157
             }
           ]
         },
@@ -68,6 +72,11 @@
           "history": [
             {
               "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797847199,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -77,8 +86,8 @@
     },
     {
       "symbol": "ETHUSD",
-      "price": 1488.75,
-      "candle": 1797840000,
+      "price": 1495.95,
+      "candle": 1797843600,
       "accounts": [
         {
           "strategy": "trend",
@@ -97,24 +106,23 @@
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
         {
           "strategy": "mean_reversion",
-          "signal": "BUY",
-          "equity": 1000.0,
-          "cash": 1000,
-          "qty": 0,
-          "stop": null,
-          "target": null,
-          "plan": {
-            "price": 1490.2387499999998,
-            "stop": 1464.2919642857141,
-            "target": 1542.1323214285712,
-            "qty": 0.16732331354113214,
-            "estimated_risk": 5.871216178025559
-          },
+          "signal": "HOLD",
+          "equity": 1000.2602426346357,
+          "cash": 750.0,
+          "qty": 0.16729184975075082,
+          "stop": 1464.572244285714,
+          "target": 1542.4126014285712,
+          "plan": null,
           "drawdown": 0,
           "max_drawdown": 0,
           "risk_status": "ACTIVE",
@@ -122,6 +130,11 @@
             {
               "time": 1797843599,
               "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 1000.260243,
               "drawdown": 0
             }
           ]
@@ -141,6 +154,11 @@
           "history": [
             {
               "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797847199,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -150,8 +168,8 @@
     },
     {
       "symbol": "SOLUSD",
-      "price": 57.84,
-      "candle": 1797840000,
+      "price": 58.04,
+      "candle": 1797843600,
       "accounts": [
         {
           "strategy": "trend",
@@ -170,32 +188,36 @@
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
         {
           "strategy": "mean_reversion",
-          "signal": "BUY",
-          "equity": 1000.0,
-          "cash": 1000,
-          "qty": 0,
-          "stop": null,
-          "target": null,
-          "plan": {
-            "price": 57.897839999999995,
-            "stop": 56.92176857142857,
-            "target": 59.84998285714285,
-            "qty": 4.306752818713009,
-            "estimated_risk": 5.733908128171657
-          },
-          "drawdown": 0,
-          "max_drawdown": 0,
+          "signal": "HOLD",
+          "equity": 999.8775305792306,
+          "cash": 750.0,
+          "qty": 4.305264138167308,
+          "stop": 56.94178857142857,
+          "target": 59.87000285714284,
+          "plan": null,
+          "drawdown": 0.00012246942076943323,
+          "max_drawdown": 0.00012246942076943323,
           "risk_status": "ACTIVE",
           "history": [
             {
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 999.877531,
+              "drawdown": 0.00012247
             }
           ]
         },
@@ -214,6 +236,11 @@
           "history": [
             {
               "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797847199,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -223,8 +250,8 @@
     },
     {
       "symbol": "BNBUSD",
-      "price": 441.13,
-      "candle": 1797840000,
+      "price": 443.25,
+      "candle": 1797843600,
       "accounts": [
         {
           "strategy": "trend",
@@ -243,24 +270,23 @@
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
         {
           "strategy": "mean_reversion",
-          "signal": "BUY",
-          "equity": 1000.0,
-          "cash": 1000,
-          "qty": 0,
-          "stop": null,
-          "target": null,
-          "plan": {
-            "price": 441.5711299999999,
-            "stop": 436.4636299999999,
-            "target": 451.78612999999996,
-            "qty": 0.5646920024354736,
-            "estimated_risk": 4.4191210458630845
-          },
+          "signal": "HOLD",
+          "equity": 1000.0786372757299,
+          "cash": 750.0,
+          "qty": 0.5641932031037336,
+          "stop": 436.85401999999993,
+          "target": 452.17652,
+          "plan": null,
           "drawdown": 0,
           "max_drawdown": 0,
           "risk_status": "ACTIVE",
@@ -268,6 +294,11 @@
             {
               "time": 1797843599,
               "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 1000.078637,
               "drawdown": 0
             }
           ]
@@ -287,6 +318,11 @@
           "history": [
             {
               "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797847199,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -296,8 +332,8 @@
     },
     {
       "symbol": "XRPUSD",
-      "price": 0.7601,
-      "candle": 1797840000,
+      "price": 0.76252,
+      "candle": 1797843600,
       "accounts": [
         {
           "strategy": "trend",
@@ -316,32 +352,36 @@
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
         {
           "strategy": "mean_reversion",
-          "signal": "BUY",
-          "equity": 1000.0,
-          "cash": 1000,
-          "qty": 0,
-          "stop": null,
-          "target": null,
-          "plan": {
-            "price": 0.7608600999999999,
-            "stop": 0.7493840285714285,
-            "target": 0.7838122428571428,
-            "qty": 327.7234351195375,
-            "estimated_risk": 5.292779946054578
-          },
-          "drawdown": 0,
-          "max_drawdown": 0,
+          "signal": "HOLD",
+          "equity": 999.8397958822004,
+          "cash": 750.0,
+          "qty": 327.6501545955522,
+          "stop": 0.7495541985714285,
+          "target": 0.7839824128571428,
+          "plan": null,
+          "drawdown": 0.00016020411779960053,
+          "max_drawdown": 0.00016020411779960053,
           "risk_status": "ACTIVE",
           "history": [
             {
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 999.839796,
+              "drawdown": 0.0001602
             }
           ]
         },
@@ -360,6 +400,11 @@
           "history": [
             {
               "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797847199,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -369,8 +414,8 @@
     },
     {
       "symbol": "RENDERUSD",
-      "price": 1.029,
-      "candle": 1797840000,
+      "price": 1.032,
+      "candle": 1797843600,
       "accounts": [
         {
           "strategy": "trend",
@@ -389,32 +434,36 @@
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
         {
           "strategy": "mean_reversion",
-          "signal": "BUY",
-          "equity": 1000.0,
-          "cash": 1000,
-          "qty": 0,
-          "stop": null,
-          "target": null,
-          "plan": {
-            "price": 1.0300289999999999,
-            "stop": 1.0133147142857142,
-            "target": 1.0634575714285714,
-            "qty": 242.08219925593824,
-            "estimated_risk": 5.577007269591392
-          },
-          "drawdown": 0,
-          "max_drawdown": 0,
+          "signal": "HOLD",
+          "equity": 999.5862773703495,
+          "cash": 750.0,
+          "qty": 241.8471679945247,
+          "stop": 1.0143157142857142,
+          "target": 1.0644585714285715,
+          "plan": null,
+          "drawdown": 0.00041372262965044815,
+          "max_drawdown": 0.00041372262965044815,
           "risk_status": "ACTIVE",
           "history": [
             {
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 999.586277,
+              "drawdown": 0.00041372
             }
           ]
         },
@@ -435,6 +484,11 @@
               "time": 1797843599,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797847199,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -442,7 +496,86 @@
     }
   ],
   "errors": [],
-  "trades": [],
+  "trades": [
+    {
+      "side": "BUY",
+      "price": 45304.359099999994,
+      "qty": 0.005503922593121835,
+      "time": 1797843600,
+      "fee": 0.6483143826052263,
+      "reason": "STRATEGY",
+      "stop": 44618.67695714285,
+      "target": 46675.72338571428,
+      "estimated_risk": 5.305697197288619,
+      "symbol": "XBTUSD",
+      "strategy": "mean_reversion"
+    },
+    {
+      "side": "BUY",
+      "price": 1490.5190299999997,
+      "qty": 0.16729184975075082,
+      "time": 1797843600,
+      "fee": 0.6483143826052264,
+      "reason": "STRATEGY",
+      "stop": 1464.572244285714,
+      "target": 1542.4126014285712,
+      "estimated_risk": 5.870402730659455,
+      "symbol": "ETHUSD",
+      "strategy": "mean_reversion"
+    },
+    {
+      "side": "BUY",
+      "price": 57.91785999999999,
+      "qty": 4.305264138167308,
+      "time": 1797843600,
+      "fee": 0.6483143826052263,
+      "reason": "STRATEGY",
+      "stop": 56.94178857142857,
+      "target": 59.87000285714284,
+      "estimated_risk": 5.73246029685758,
+      "symbol": "SOLUSD",
+      "strategy": "mean_reversion"
+    },
+    {
+      "side": "BUY",
+      "price": 441.96151999999995,
+      "qty": 0.5641932031037336,
+      "time": 1797843600,
+      "fee": 0.6483143826052263,
+      "reason": "STRATEGY",
+      "stop": 436.85401999999993,
+      "target": 452.17652,
+      "estimated_risk": 4.4165825930757245,
+      "symbol": "BNBUSD",
+      "strategy": "mean_reversion"
+    },
+    {
+      "side": "BUY",
+      "price": 0.7610302699999999,
+      "qty": 327.6501545955522,
+      "time": 1797843600,
+      "fee": 0.6483143826052264,
+      "reason": "STRATEGY",
+      "stop": 0.7495541985714285,
+      "target": 0.7839824128571428,
+      "estimated_risk": 5.2919419988415966,
+      "symbol": "XRPUSD",
+      "strategy": "mean_reversion"
+    },
+    {
+      "side": "BUY",
+      "price": 1.03103,
+      "qty": 241.8471679945247,
+      "time": 1797843600,
+      "fee": 0.6483143826052264,
+      "reason": "STRATEGY",
+      "stop": 1.0143157142857142,
+      "target": 1.0644585714285715,
+      "estimated_risk": 5.573093021889309,
+      "symbol": "RENDERUSD",
+      "strategy": "mean_reversion"
+    }
+  ],
   "mode": "PAPER",
   "initial_cash": 1000,
   "expected_accounts": 18,
