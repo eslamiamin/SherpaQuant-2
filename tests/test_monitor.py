@@ -34,8 +34,20 @@ class Monitor(unittest.TestCase):
     def test_fx_gap_no_research(self):
         r=m.observation('X',rows()[:-3]+rows()[-2:-1],NOW,'test','USD');self.assertIsNone(r['research']);self.assertIsNone(r['change'])
     def test_private_feed_not_public(self):
-        with tempfile.TemporaryDirectory() as d, patch.object(m,'REPORT',Path(d)/'out.json'), patch.object(m.time,'time',return_value=NOW), patch.object(m,'request',side_effect=[XML.replace(b'2026-12-18',b'1970-01-09').replace(b'2026-12-17',b'1970-01-08'),twelve('EUR/USD'),twelve('GBP/USD'),twelve('USD/JPY')]), patch.object(m,'bitpin_bars',return_value=(rows()[:-1],'org')), patch.object(m,'notify') as n, patch.dict(os.environ,{'TWELVE_DATA_API_KEY':'test-secret','SHERPA_TETHER_PUBLIC':'false'}):
-            m.refresh(); text=m.REPORT.read_text();out=json.loads(text);self.assertEqual(len(out['fx_reference']),3);self.assertFalse(out['errors']);self.assertNotIn('price',out['tether']);self.assertTrue(all('price' not in x for x in out['fx_hourly']));self.assertNotIn('test-secret',text);self.assertFalse(n.call_args.args[1]);self.assertIn('USDT/TMN',n.call_args.args[0])
+        with tempfile.TemporaryDirectory() as d, patch.object(m,'REPORT',Path(d)/'out.json'), patch.object(m.time,'time',return_value=NOW), patch.object(m,'request') as req, patch.object(m,'bitpin_bars',return_value=(rows()[:-1],'org')), patch.object(m,'notify',return_value=True) as n, patch.dict(os.environ,{'TWELVE_DATA_API_KEY':'test-secret'}):
+            m.refresh(); text=m.REPORT.read_text();out=json.loads(text);req.assert_not_called();self.assertFalse(out['forex_enabled']);self.assertFalse(out['errors']);self.assertNotIn('price',out['tether']);self.assertNotIn('test-secret',text);self.assertFalse(n.call_args.args[1]);self.assertIn('تتر تومان',n.call_args.args[0]);n.reset_mock();m.refresh();n.assert_not_called()
+    def test_tether_signal_and_gates(self):
+        c=[100+i*.1 for i in range(142)]+[108,109]
+        bars=[(i*3600,v,v+1,v-1,v) for i,v in enumerate(c)]
+        now=144*3600+600
+        self.assertEqual(m.tether_setup(bars,now)['status'],'WATCH')
+        self.assertEqual(m.tether_setup(bars,now+7200)['status'],'STALE')
+        self.assertEqual(m.tether_setup(bars[-100:],now)['status'],'WARMUP')
+        self.assertEqual(m.tether_setup([(-3600,99,100,98,99)]+bars[:-2]+bars[-1:],now)['status'],'GAP')
+        self.assertNotEqual(m.tether_setup([(r[0],v,v+1,v-1,v) for r,v in zip(bars,[200-i*.1 for i in range(144)])],now)['status'],'WATCH')
+    def test_tether_failure_is_private(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(m,'REPORT',Path(d)/'out.json'), patch.object(m,'bitpin_bars',side_effect=OSError('secret raw response')), patch.object(m,'notify',return_value=True) as n:
+            m.refresh(); out=json.loads(m.REPORT.read_text());self.assertEqual(out['tether']['status'],'UNAVAILABLE');self.assertNotIn('secret',m.REPORT.read_text());self.assertFalse(n.call_args.args[1])
     def test_queue_no_http(self):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,{'TELEGRAM_BOT_TOKEN':'token','TELEGRAM_CHAT_ID':'id','SHERPA_NOTIFY_QUEUE':str(Path(d)/'q')}), patch('main.urllib.request.urlopen') as call:
             self.assertTrue(main.notify('hello',True));call.assert_not_called();self.assertEqual(json.loads((Path(d)/'q').read_text()),{'message':'hello','subscribers':True})
