@@ -1,0 +1,36 @@
+name: SHERPA macro news
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '48 17 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: sherpa-macro-news
+  cancel-in-progress: false
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s news_lab -p 'test_*.py'
+      - name: Collect official macro releases and notify admin
+        run: python news_lab/run.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Archive digest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sherpa-macro-news-${{ github.run_id }}-${{ github.run_attempt }}
+          path: news-output/
+          retention-days: 90
+          if-no-files-found: warn
