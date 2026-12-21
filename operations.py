@@ -1,7 +1,7 @@
-"""Isolate stages, retain previous outputs on crashes, publish sanitized health."""
+    """Isolate stages, retain previous outputs on crashes, publish sanitized health."""
 import json, os, subprocess, sys, time
 from pathlib import Path
-from main import ROOT, VERSION, save, notify
+from main import ROOT, VERSION, save, notify, fa
 STAGES=(('crypto','main.py',('storage/state.json','docs/data.json'),900),('research','backtest.py',('storage/research_history.json','docs/research.json'),900),('monitor','market_monitor.py',('docs/market_monitor.json',),900),('signals','signal_tracker.py',('storage/signal_observations.json','docs/signals.json'),60))
 HEALTH=ROOT/'docs/health.json'
 
@@ -40,7 +40,7 @@ def run():
     day=time.strftime('%Y-%m-%d',time.gmtime(now)); key=';'.join(r['name']+':'+r['status'] for r in results)
     report={'version':VERSION,'updated':now,'status':status,'stages':results,'last_report_day':previous.get('last_report_day'),'history':(previous.get('history',[])+[{'time':now,'status':status,'stages':{r['name']:r['status'] for r in results}}])[-2160:]}
     if key!=previous.get('status_key') or day!=report['last_report_day']:
-        if notify('SHERPA | System health '+status+' | '+day+' UTC\n'+'\n'.join(f"{r['name']}: {r['status']} ({r.get('warnings',0)} warnings)" for r in results),False): report['last_report_day']=day
+        if notify('SHERPA | سلامت سیستم: '+fa(status)+' | '+day+' UTC\n'+'\n'.join(f"{fa(r['name'])}: {fa(r['status'])} ({r.get('warnings',0)} هشدار)" for r in results),False): report['last_report_day']=day
     report['status_key']=key
     save(HEALTH,report)
     print('Health: '+status+' | '+key)
