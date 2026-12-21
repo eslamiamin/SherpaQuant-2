@@ -1,6 +1,6 @@
 {
-  "version": "2.0.0-alpha.5",
-  "updated": 1797850482,
+  "version": "2.0.0-alpha.6",
+  "updated": 1797852543,
   "fx_reference": [
     {
       "symbol": "EUR/USD",
@@ -758,8 +758,8 @@
   ],
   "tether": {
     "symbol": "USDT/TMN",
-    "status": "OBSERVATION / ADMIN ONLY",
-    "source": "Wallex",
+    "status": "UNAVAILABLE",
+    "source": "Bitpin",
     "interval": "1H"
   },
   "fx_hourly": [
@@ -767,20 +767,22 @@
       "symbol": "EUR/USD",
       "source": "Twelve Data",
       "interval": "1H",
-      "status": "KEY NOT CONFIGURED"
+      "status": "OBSERVATION / ADMIN ONLY"
     },
     {
       "symbol": "GBP/USD",
       "source": "Twelve Data",
       "interval": "1H",
-      "status": "KEY NOT CONFIGURED"
+      "status": "OBSERVATION / ADMIN ONLY"
     },
     {
       "symbol": "USD/JPY",
       "source": "Twelve Data",
       "interval": "1H",
-      "status": "KEY NOT CONFIGURED"
+      "status": "OBSERVATION / ADMIN ONLY"
     }
   ],
-  "errors": []
+  "errors": [
+    "Bitpin hourly feed unavailable or invalid; session status unknown"
+  ]
 }
