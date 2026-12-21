@@ -38,13 +38,20 @@ def process(bars, account, strategy):
         account['last']=stamp
     return trades
 
-def notify(message):
+def notify(message, subscribers=False):
     token=os.getenv('TELEGRAM_BOT_TOKEN'); chat=os.getenv('TELEGRAM_CHAT_ID')
-    if not token or not chat:return
-    req=urllib.request.Request(f'https://api.telegram.org/bot{token}/sendMessage',data=json.dumps({'chat_id':chat,'text':message}).encode(),headers={'Content-Type':'application/json'})
-    try:
-        with urllib.request.urlopen(req,timeout=15) as r: r.read()
-    except Exception: print('Telegram delivery failed')
+    if not token or not chat: return False
+    chats=[chat]
+    if subscribers: chats+=os.getenv('TELEGRAM_SUBSCRIBER_IDS','').split(',')
+    ok=True
+    for recipient in dict.fromkeys(x.strip() for x in chats if x.strip()):
+        req=urllib.request.Request(f'https://api.telegram.org/bot{token}/sendMessage',data=json.dumps({'chat_id':recipient,'text':message}).encode(),headers={'Content-Type':'application/json'})
+        try:
+            with urllib.request.urlopen(req,timeout=15) as r:
+                if not json.load(r).get('ok'): ok=False
+        except Exception:
+            print('Telegram delivery failed'); ok=False
+    return ok
 
 def save(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True); tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(obj,indent=2)); tmp.replace(path)
@@ -59,9 +66,19 @@ def main():
             key=symbol+':'+strategy; a=state['accounts'].setdefault(key,{'cash':CFG['initial_cash'],'qty':0,'last':stamp-3600})
             if a['last']<bars[60][0]-3600: errors.append({'symbol':key,'error':'History gap; account frozen'}); continue
             for t in process(bars,a,strategy): new.append(dict(t,symbol=symbol,strategy=strategy))
-            accounts.append(dict(strategy=strategy,signal=signal,equity=a['cash']+a['qty']*close,cash=a['cash'],qty=a['qty']))
+            accounts.append(dict(strategy=strategy,signal=('HOLD' if signal=='EXIT' and not a['qty'] else signal),equity=a['cash']+a['qty']*close,cash=a['cash'],qty=a['qty']))
         markets.append(dict(symbol=symbol,price=close,candle=stamp,accounts=accounts))
     state['trades'].extend(new); save(STATE,state); save(OUT,{'updated':int(time.time()),'markets':markets,'errors':errors,'trades':state['trades'][-100:],'mode':'PAPER','initial_cash':CFG['initial_cash']})
-    if new: notify('SHERPA PAPER FILLS\n'+'\n'.join(f"{t['symbol']} {t['strategy']} {t['side']} @ {t['price']:.4f}" for t in new)[:3500])
+    if new: notify('SHERPA PAPER FILLS\n'+'\n'.join(f"{t['symbol']} {t['strategy']} {t['side']} @ {t['price']:.4f}" for t in new)[:3500], subscribers=True)
     if errors: notify('SHERPA data warning: '+', '.join(e['symbol'] for e in errors))
+    day=time.strftime('%Y-%m-%d',time.gmtime())
+    if state.get('report_day')!=day and markets:
+        lines=['SHERPA | Daily paper report',day+' UTC']
+        for m in markets:
+            lines.append(m['symbol']+' | '+str(round(m['price'],4)))
+            for a in m['accounts']:
+                lines.append(f"  {a['strategy']}: {a['signal']} | equity ${a['equity']:.2f}")
+        lines.append(f"Data errors: {len(errors)} | Paper only")
+        if notify('\n'.join(lines), subscribers=True):
+            state['report_day']=day; save(STATE,state)
 if __name__=='__main__':main()
