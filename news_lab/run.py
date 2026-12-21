@@ -24,14 +24,14 @@ def parse(raw,domain,now):
     return sorted(out.values(),key=lambda x:x['published'],reverse=True)
 
 def run():
-    now=int(time.time()); results={}; lines=['SHERPA | Official macro headlines','Rolling last 24h | UTC | Informational only']
+    now=int(time.time()); results={}; lines=['SHERPA | اخبار رسمی اقتصاد کلان','۲۴ ساعت اخیر | UTC | صرفاً اطلاع‌رسانی']
     for name,(url,domain) in SOURCES.items():
         try:
             items=parse(read(url,as_json=False,delays=(10,)),domain,now)
-            results[name]={'status':'OK','items':items}; lines.append(name+': '+str(len(items))+' releases')
+            results[name]={'status':'OK','items':items}; lines.append(name+': '+str(len(items))+' خبر')
             for i in items[:2]: lines.append(i['title']+'\n'+i['url'])
         except Exception as e:
-            results[name]={'status':'UNAVAILABLE','error':type(e).__name__};lines.append(name+': unavailable (no inference)')
+            results[name]={'status':'UNAVAILABLE','error':type(e).__name__};lines.append(name+': دریافت نشد (بدون نتیجه‌گیری)')
     path=Path('news-output');path.mkdir(exist_ok=True);(path/'report.json').write_text(json.dumps({'updated':now,'sources':results},indent=2))
     if not notify('\n\n'.join(lines)[:3900],False): raise SystemExit('Admin digest delivery failed')
 if __name__=='__main__':run()
