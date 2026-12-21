@@ -1,6 +1,6 @@
 {
   "version": "2.0.0-beta.2",
-  "updated": 1797859976,
+  "updated": 1797860911,
   "source": "Kraken closed hourly candles + local archive",
   "mode": "HISTORICAL RESEARCH ONLY",
   "fee_per_side": 0.0026,
