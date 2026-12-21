@@ -16,7 +16,7 @@ def stage(name,script,files,timeout):
         if not all((ROOT/p).exists() for p in files): raise RuntimeError('Missing output')
         report=json.loads((ROOT/files[-1]).read_text())
         errors=list(report.get('errors',[]))
-        if name=='monitor':
+        if name=='monitor' and not errors:
             errors += [m for m in [report.get('tether',{}),*report.get('fx_hourly',[]),*report.get('fx_reference',[])] if 'STALE' in m.get('status','') or 'UNAVAILABLE' in m.get('status','')]
         if name in ('crypto','research') and not report.get('markets'): errors.append('no markets')
         return {'name':name,'status':'DEGRADED' if errors else 'OK','warnings':len(errors),'seconds':round(time.time()-start),'last_success':int(time.time())}
