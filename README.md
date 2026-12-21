@@ -1,1 +1,8 @@
-# SherpaQuant-2
+# SHERPA v2.0.0-alpha.1
+Experimental paper-only hourly crypto research. No live order code. Python standard library only.
+
+## Deployment
+Upload contents to repository root, including `.github/workflows/hourly.yml` (create manually if browser hides dot folders). Enable Actions and run SHERPA paper cycle manually. Workflow requires contents write permission. Pages: deploy from main /docs. Commits from GITHUB_TOKEN may not trigger Pages rebuild; if needed use a separate Pages deployment workflow or manually rebuild. Optional repository Actions secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID; bot must already have permission to message chat. Never commit credentials.
+
+## Model
+Kraken public hourly OHLC, USD pairs, closed candles only. Trend SMA12/48, mean reversion 20-bar z-score, breakout 20-bar entry/10-bar exit. Each symbol-strategy has independent USD 1000 virtual account, 25% cash allocation, long-only. Signals from previous close, simulated next open with 0.26% fee and 0.1% slippage per side (assumptions, not verified venue costs). No intrabar stops, no portfolio risk engine. Latest dashboard signal is not a fill. Initial run simulates latest closed bar using preceding history; subsequent cycles catch up missed bars. Historical catch-up fills are simulated, not executable quotes. State in public git is synthetic only; do not use for real accounts. Telegram notifications are best-effort paper fills and data warnings, not guaranteed delivery or live signals. No news, ML, backtest, forex or toman feeds yet. Kraken retains limited hourly history; gaps freeze affected accounts. Scheduled jobs may be delayed. No real-time execution guarantees. Tests: python -m unittest discover -s tests. Local cycle: python main.py. Dashboard: python -m http.server 8000 --directory docs.
