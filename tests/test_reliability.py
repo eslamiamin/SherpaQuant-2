@@ -27,5 +27,5 @@ class Reliability(unittest.TestCase):
         with patch.dict(sys.modules,{'bitpin_sdk':mod}): bars,domain=m.bitpin_bars(now)
         self.assertEqual(domain,'ir');self.assertEqual(bars[-1][0],199*3600);self.assertIsNone(m.observation('USDT/TMN',bars,now,'Bitpin','TMN')['research'])
     def test_degraded_stages_continue(self):
-        with tempfile.TemporaryDirectory() as d, patch.object(operations,'HEALTH',Path(d)/'health.json'),patch.object(operations,'notify',return_value=True),patch.object(operations,'stage',side_effect=[{'name':'crypto','status':'OK'},{'name':'research','status':'FAILED'},{'name':'monitor','status':'OK'}]) as stage:
-            operations.run();self.assertEqual(stage.call_count,3);self.assertEqual(json.loads(operations.HEALTH.read_text())['status'],'DEGRADED')
+        with tempfile.TemporaryDirectory() as d, patch.object(operations,'HEALTH',Path(d)/'health.json'),patch.object(operations,'notify',return_value=True),patch.object(operations,'stage',side_effect=[{'name':'crypto','status':'OK'},{'name':'research','status':'FAILED'},{'name':'monitor','status':'OK'},{'name':'signals','status':'OK'}]) as stage:
+            operations.run();self.assertEqual(stage.call_count,4);self.assertEqual(json.loads(operations.HEALTH.read_text())['status'],'DEGRADED')
