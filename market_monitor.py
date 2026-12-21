@@ -3,6 +3,7 @@ import datetime as dt
 import json, math, os, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from main import ROOT, save, decisions, notify, VERSION
+from reliability import read
 UTC=dt.timezone.utc
 FX=('EUR/USD','GBP/USD','USD/JPY')
 ECB='https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml'
@@ -15,11 +16,7 @@ class FeedError(ValueError): pass
 def request(url, params=None, as_json=True):
     if params: url+='?'+urllib.parse.urlencode(params)
     try:
-        req=urllib.request.Request(url,headers={'User-Agent':'SHERPA research/2.0'})
-        with urllib.request.urlopen(req,timeout=20) as r:
-            raw=r.read(4_000_001)
-        if len(raw)>4_000_000: raise FeedError('Oversize response')
-        return json.loads(raw) if as_json else raw
+        return read(url,as_json,delays=(10,60))
     except Exception as e:
         # Never echo URLs, provider bodies or credentials into public output/logs.
         raise FeedError('Request failed: '+type(e).__name__) from None
@@ -90,28 +87,45 @@ def observation(symbol,bars,now,source,unit):
 def private_summary(m):
     return f"{m['symbol']} | {m['price']:.7g} {m['unit']} | {dt.datetime.fromtimestamp(m['candle']+3600,UTC):%Y-%m-%d %H:%M} UTC close | {m['status']}"
 
+def bitpin_bars(now):
+    # Optional isolated dependency; no authentication needed for market data.
+    from bitpin_sdk import Bitpin, Config
+    last=None
+    for domain in ('org','ir','market'):
+        try:
+            with Bitpin(Config(domain=domain,timeout=12,max_retries=0)) as client:
+                raw=client.fetch_ohlcv('USDT/IRT','1h',limit=168)
+            rows=[]
+            for r in raw:
+                t=int(r[0]);
+                if t%1000: raise FeedError('Unexpected timestamp precision')
+                rows.append((t//1000,*r[1:5]))
+            bars=validate_bars(rows,now,False)
+            return bars,domain
+        except Exception as e: last=type(e).__name__
+    raise FeedError('Bitpin unavailable: '+str(last))
+
 def refresh():
-    now=int(time.time()); today=dt.datetime.fromtimestamp(now,UTC).date(); report={'version':VERSION,'updated':now,'fx_reference':[],'tether':{'symbol':'USDT/TMN','status':'UNAVAILABLE','source':'Wallex','interval':'1H'},'fx_hourly':[],'errors':[]}
+    now=int(time.time()); today=dt.datetime.fromtimestamp(now,UTC).date(); report={'version':VERSION,'updated':now,'fx_reference':[],'tether':{'symbol':'USDT/TMN','status':'UNAVAILABLE','source':'Bitpin','interval':'1H'},'fx_hourly':[],'errors':[]}
     private=[]
     try: report['fx_reference']=ecb_rates(request(ECB,as_json=False),today)
     except Exception: report['errors'].append('ECB reference feed unavailable or invalid')
     try:
-        data=request(WALLEX,{'symbol':'USDTTMN','resolution':'60','from':now-7*86400,'to':now}); m=observation('USDT/TMN',wallex_bars(data,now),now,'Wallex','TMN')
-        # Default private: public API access is not proof of redistribution permission.
-        if os.getenv('SHERPA_TETHER_PUBLIC','').lower()=='true': report['tether']=m
-        else: report['tether'].update(status=m['status']+' / ADMIN ONLY')
+        bars,domain=bitpin_bars(now); m=observation('USDT/TMN',bars,now,'Bitpin','TMN')
+        # Never infer market open from a recent candle; no synthetic candles or alternate exchange prices.
+        m['status']='RECENT CLOSE / SESSION UNVERIFIED' if m['status']=='OBSERVATION' else 'STALE / POSSIBLE SESSION CLOSED'
+        report['tether'].update(status=m['status']+' / ADMIN ONLY',endpoint=domain)
         private.append(private_summary(m))
-    except Exception: report['errors'].append('Wallex hourly feed unavailable or invalid')
+    except Exception: report['errors'].append('Bitpin hourly feed unavailable or invalid; session status unknown')
     key=os.getenv('TWELVE_DATA_API_KEY','').strip()
     for symbol in FX:
         item={'symbol':symbol,'source':'Twelve Data','interval':'1H','status':'KEY NOT CONFIGURED'}
         if key:
             try:
                 data=request(TWELVE,{'symbol':symbol,'interval':'1h','timezone':'UTC','outputsize':180,'apikey':key}); m=observation(symbol,twelve_bars(data,now,symbol),now,'Twelve Data',symbol.split('/')[1]); item['status']=m['status']+' / ADMIN ONLY'; private.append(private_summary(m))
-            except Exception: item['status']='UNAVAILABLE'; report['errors'].append(symbol+' hourly FX unavailable or invalid')
+            except Exception: item['status']='UNAVAILABLE'; report['errors'].append(symbol+' hourly FX unavailable or invalid; ECB reference separate')
         report['fx_hourly'].append(item)
     save(REPORT,report)
-    # Private summaries never written to public repository or broadcast to subscribers.
     if private or report['errors']:
         notify('SHERPA | Private market monitor (not trading signals)\n'+'\n'.join(private+report['errors']),False)
     print('Market monitor: '+str(len(report['fx_reference']))+' reference pairs; '+str(len(report['errors']))+' feed warnings')
