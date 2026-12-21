@@ -1,0 +1,26 @@
+name: SHERPA Telegram Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  telegram-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test message
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set +x
+          test -n "$BOT_TOKEN" && test -n "$CHAT_ID" || exit 1
+          curl --silent --fail \
+            --max-time 30 \
+            --output /dev/null \
+            --request POST \
+            "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=SHERPA | Telegram connection successful. System online. Mode: PAPER."
