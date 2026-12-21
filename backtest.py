@@ -5,7 +5,7 @@ CACHE=ROOT/'storage/research_history.json'
 REPORT=ROOT/'docs/research.json'
 MAX_BARS=8760+60
 WARMUP=60
-STRATEGIES=('trend','mean_reversion','breakout','ema_cross','trend_pullback')
+STRATEGIES=('trend','breakout','ema_cross','trend_pullback')
 
 def ema(xs, period):
     value=xs[0]; alpha=2/(period+1)
