@@ -1,6 +1,6 @@
 """Prospective BUY snapshot study; no account mutation or execution authority."""
 import json, time, math, os, statistics
-from main import ROOT, FEE, SLIP, save, notify, utc_day
+from main import ROOT, FEE, SLIP, save, notify, utc_day, ACTIVE_CRYPTO
 LEDGER=ROOT/'storage/signal_observations.json'
 REPORT=ROOT/'docs/signals.json'
 HORIZONS=(4,24)
@@ -12,7 +12,7 @@ def observe(snapshot, records, now):
         candle=m['candle']
         if not 0<=now-(candle+3600)<3600: continue
         for a in m['accounts']:
-            if a['signal']!='BUY' or not a.get('plan') or a.get('qty') or a.get('risk_status')!='ACTIVE': continue
+            if a['strategy'] not in ACTIVE_CRYPTO or a.get('policy','ACTIVE')!='ACTIVE' or a['signal']!='BUY' or not a.get('plan') or a.get('qty') or a.get('risk_status')!='ACTIVE': continue
             key=f"{m['symbol']}:{a['strategy']}:{candle}"
             if key in records: continue
             records[key]={'symbol':m['symbol'],'strategy':a['strategy'],'source_candle':candle,'observed':now,'entry_bar':(now//3600+1)*3600,'reference':m['price'],'fee':FEE,'slippage':SLIP,'outcomes':{}}
