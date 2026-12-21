@@ -11,6 +11,7 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v5
         with:
@@ -21,25 +22,24 @@ jobs:
       - name: Prepare runner-local notification queue
         run: echo "SHERPA_NOTIFY_QUEUE=$RUNNER_TEMP/sherpa-notifications.jsonl" >> "$GITHUB_ENV"
       - run: python -m unittest discover -s tests
-      - run: python main.py
+      - name: Install optional Bitpin adapter
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python -m pip install --disable-pip-version-check --timeout 15 --retries 2 bitpin-sdk==0.2.0
+      - name: Independent market cycles
+        run: python operations.py
         env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_SUBSCRIBER_IDS: ${{ secrets.TELEGRAM_SUBSCRIBER_IDS }}
-      - name: Historical strategy research
-        run: python backtest.py
-      - name: Forex and Tether monitor
-        run: python market_monitor.py
-        env:
-          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
-          SHERPA_TETHER_PUBLIC: ${{ vars.SHERPA_TETHER_PUBLIC }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Persist results without overwriting concurrent edits
         run: |
           git config user.name sherpa-bot
           git config user.email sherpa-bot@users.noreply.github.com
-          git add storage/state.json docs/data.json storage/research_history.json docs/research.json docs/market_monitor.json
+          for f in storage/state.json docs/data.json storage/research_history.json docs/research.json docs/market_monitor.json docs/health.json; do
+            if test -f "$f"; then git add -- "$f"; fi
+          done
           git diff --cached --quiet || git commit -m 'Update paper state and market monitor'
           git push origin HEAD:main
       - name: Deliver queued notifications after persistence
@@ -64,6 +64,14 @@ jobs:
                   queue.unlink(missing_ok=True)
               if not ok: raise SystemExit('One or more Telegram deliveries failed')
           PY
+      - name: Alert admin on persistence or test failure
+        if: failure()
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python -c "import os; os.environ.pop('SHERPA_NOTIFY_QUEUE',None); from main import notify; notify('SHERPA | Cycle failed before publication. Next scheduled cycle will retry. Check Actions.')"
       - name: Upload dashboard
         uses: actions/upload-pages-artifact@v4
         with:
