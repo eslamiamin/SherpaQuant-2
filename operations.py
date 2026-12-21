@@ -2,7 +2,7 @@
 import json, os, subprocess, sys, time
 from pathlib import Path
 from main import ROOT, VERSION, save, notify
-STAGES=(('crypto','main.py',('storage/state.json','docs/data.json'),900),('research','backtest.py',('storage/research_history.json','docs/research.json'),900),('monitor','market_monitor.py',('docs/market_monitor.json',),900))
+STAGES=(('crypto','main.py',('storage/state.json','docs/data.json'),900),('research','backtest.py',('storage/research_history.json','docs/research.json'),900),('monitor','market_monitor.py',('docs/market_monitor.json',),900),('signals','signal_tracker.py',('storage/signal_observations.json','docs/signals.json'),60))
 HEALTH=ROOT/'docs/health.json'
 
 def stage(name,script,files,timeout):
@@ -33,6 +33,7 @@ def run():
     results=[]
     for args in STAGES:
         r=stage(*args)
+        if args[0]=='crypto': os.environ['SHERPA_CAPTURE_SIGNALS']='0' if r['status']=='FAILED' else '1'
         if r['status']=='FAILED': r['last_success']=old.get(r['name'],{}).get('last_success')
         results.append(r)
     now=int(time.time()); status='OK' if all(r['status']=='OK' for r in results) else 'DEGRADED'
