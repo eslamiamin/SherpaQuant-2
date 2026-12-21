@@ -1,4 +1,4 @@
-    """Isolate stages, retain previous outputs on crashes, publish sanitized health."""
+"""Isolate stages, retain previous outputs on crashes, publish sanitized health."""
 import json, os, subprocess, sys, time
 from pathlib import Path
 from main import ROOT, VERSION, save, notify, fa
