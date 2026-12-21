@@ -71,7 +71,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python -c "import os; os.environ.pop('SHERPA_NOTIFY_QUEUE',None); from main import notify; notify('SHERPA | Cycle failed before publication. Next scheduled cycle will retry. Check Actions.')"
+          python -c "import os; os.environ.pop('SHERPA_NOTIFY_QUEUE',None); from main import notify; notify('SHERPA | چرخه پیش از انتشار ناموفق بود. چرخه زمان‌بندی‌شده بعدی دوباره تلاش می‌کند. Actions را بررسی کنید.')"
       - name: Upload dashboard
         uses: actions/upload-pages-artifact@v4
         with:
