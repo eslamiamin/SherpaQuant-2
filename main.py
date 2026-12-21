@@ -7,14 +7,15 @@ STATE=ROOT/'storage/state.json'
 OUT=ROOT/'docs/data.json'
 RISK=CFG['risk']
 FEE=CFG['fee']; SLIP=CFG['slippage']
-VERSION='2.0.0-alpha.5'
+VERSION='2.0.0-alpha.6'
+from reliability import read
 
 def utc_day(stamp):
     return datetime.datetime.fromtimestamp(stamp,datetime.timezone.utc).date().isoformat()
 
 def fetch(symbol):
     url=f'https://api.kraken.com/0/public/OHLC?pair={symbol}&interval=60'
-    with urllib.request.urlopen(url,timeout=25) as r: data=json.load(r)
+    data=read(url)
     if data['error']: raise ValueError(str(data['error']))
     rows=next(v for k,v in data['result'].items() if k!='last')
     now=time.time()
@@ -146,7 +147,7 @@ def main():
     state=json.loads(STATE.read_text()) if STATE.exists() else {'accounts':{},'trades':[]}; markets=[]; errors=[]; new=[]; alerts=[]
     for symbol in CFG['crypto']:
         try: bars=fetch(symbol)
-        except Exception as e: errors.append({'symbol':symbol,'error':str(e)}); continue
+        except Exception as e: errors.append({'symbol':symbol,'error':'Kraken unavailable / invalid: '+type(e).__name__}); continue
         close=bars[-1][4]; stamp=bars[-1][0]; signals=decisions([b[4] for b in bars]); accounts=[]
         for strategy,signal in signals.items():
             key=symbol+':'+strategy; a=state['accounts'].setdefault(key,{'cash':CFG['initial_cash'],'qty':0,'last':stamp-3600})
