@@ -1,4 +1,4 @@
-"""SHERPA alpha.3: closed-candle research and independent paper accounts."""
+"""SHERPA alpha.5: closed-candle research and independent paper accounts."""
 import json, urllib.request, time, statistics, os, math, datetime
 from pathlib import Path
 ROOT=Path(__file__).parent
@@ -7,7 +7,7 @@ STATE=ROOT/'storage/state.json'
 OUT=ROOT/'docs/data.json'
 RISK=CFG['risk']
 FEE=CFG['fee']; SLIP=CFG['slippage']
-VERSION='2.0.0-alpha.4'
+VERSION='2.0.0-alpha.5'
 
 def utc_day(stamp):
     return datetime.datetime.fromtimestamp(stamp,datetime.timezone.utc).date().isoformat()
@@ -122,6 +122,12 @@ def process(bars,account,strategy,decision_fn=None):
 def notify(message,subscribers=False):
     token=os.getenv('TELEGRAM_BOT_TOKEN'); chat=os.getenv('TELEGRAM_CHAT_ID')
     if not token or not chat: return False
+    queue=os.getenv('SHERPA_NOTIFY_QUEUE')
+    if queue:
+        # Runner-local queue; never committed. True means queued, not delivered.
+        with open(queue,'a',encoding='utf-8') as f:
+            f.write(json.dumps({'message':message,'subscribers':subscribers})+'\n')
+        return True
     chats=[chat]
     if subscribers: chats+=os.getenv('TELEGRAM_SUBSCRIBER_IDS','').split(',')
     ok=True
