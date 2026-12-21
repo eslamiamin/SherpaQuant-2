@@ -22,10 +22,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_SUBSCRIBER_IDS: ${{ secrets.TELEGRAM_SUBSCRIBER_IDS }}
+      - name: Historical strategy research
+        run: python backtest.py
       - run: |
           git config user.name sherpa-bot
           git config user.email sherpa-bot@users.noreply.github.com
-          git add storage/state.json docs/data.json
+          git add storage/state.json docs/data.json storage/research_history.json docs/research.json
           git diff --cached --quiet || git commit -m 'Update paper state'
           git push
       - name: Upload dashboard
