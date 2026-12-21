@@ -1,11 +1,11 @@
 {
   "version": "2.0.0-beta.2",
-  "updated": 1797857222,
+  "updated": 1797859971,
   "markets": [
     {
       "symbol": "XBTUSD",
-      "price": 45118.8,
-      "candle": 1797850800,
+      "price": 45013.7,
+      "candle": 1797854400,
       "accounts": [
         {
           "strategy": "trend",
@@ -40,6 +40,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
@@ -47,14 +52,14 @@
           "strategy": "mean_reversion",
           "policy": "EXIT_ONLY",
           "signal": "HOLD",
-          "equity": 998.3303826945455,
+          "equity": 997.7519204300083,
           "cash": 750.0,
           "qty": 0.005503922593121835,
           "stop": 44618.67695714285,
           "target": 46675.72338571428,
           "plan": null,
-          "drawdown": 0.0016696173054544516,
-          "max_drawdown": 0.0018776655794745523,
+          "drawdown": 0.0022480795699916234,
+          "max_drawdown": 0.0022480795699916234,
           "risk_status": "ACTIVE",
           "history": [
             {
@@ -76,6 +81,11 @@
               "time": 1797854399,
               "equity": 998.330383,
               "drawdown": 0.00166962
+            },
+            {
+              "time": 1797857999,
+              "equity": 997.75192,
+              "drawdown": 0.00224808
             }
           ]
         },
@@ -112,6 +122,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -119,8 +134,8 @@
     },
     {
       "symbol": "ETHUSD",
-      "price": 1495.69,
-      "candle": 1797850800,
+      "price": 1485.58,
+      "candle": 1797854400,
       "accounts": [
         {
           "strategy": "trend",
@@ -155,6 +170,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
@@ -162,14 +182,14 @@
           "strategy": "mean_reversion",
           "policy": "EXIT_ONLY",
           "signal": "HOLD",
-          "equity": 1000.2167467537005,
+          "equity": 998.5254261527203,
           "cash": 750.0,
           "qty": 0.16729184975075082,
           "stop": 1464.572244285714,
           "target": 1542.4126014285712,
           "plan": null,
-          "drawdown": 5.519130097431102e-05,
-          "max_drawdown": 0.0009014579159141167,
+          "drawdown": 0.0017460520671880309,
+          "max_drawdown": 0.0017460520671880309,
           "risk_status": "ACTIVE",
           "history": [
             {
@@ -191,6 +211,11 @@
               "time": 1797854399,
               "equity": 1000.216747,
               "drawdown": 5.519e-05
+            },
+            {
+              "time": 1797857999,
+              "equity": 998.525426,
+              "drawdown": 0.00174605
             }
           ]
         },
@@ -227,6 +252,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -234,8 +264,8 @@
     },
     {
       "symbol": "SOLUSD",
-      "price": 57.86,
-      "candle": 1797850800,
+      "price": 57.56,
+      "candle": 1797854400,
       "accounts": [
         {
           "strategy": "trend",
@@ -270,6 +300,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
@@ -277,14 +312,14 @@
           "strategy": "mean_reversion",
           "policy": "EXIT_ONLY",
           "signal": "HOLD",
-          "equity": 999.1025830343605,
+          "equity": 997.8110037929102,
           "cash": 750.0,
           "qty": 4.305264138167308,
           "stop": 56.94178857142857,
           "target": 59.87000285714284,
           "plan": null,
-          "drawdown": 0.000897416965639497,
-          "max_drawdown": 0.0012848907380745844,
+          "drawdown": 0.0021889962070897884,
+          "max_drawdown": 0.0021889962070897884,
           "risk_status": "ACTIVE",
           "history": [
             {
@@ -306,6 +341,11 @@
               "time": 1797854399,
               "equity": 999.102583,
               "drawdown": 0.00089742
+            },
+            {
+              "time": 1797857999,
+              "equity": 997.811004,
+              "drawdown": 0.002189
             }
           ]
         },
@@ -342,6 +382,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -349,8 +394,8 @@
     },
     {
       "symbol": "BNBUSD",
-      "price": 441.32,
-      "candle": 1797850800,
+      "price": 438.55,
+      "candle": 1797854400,
       "accounts": [
         {
           "strategy": "trend",
@@ -385,6 +430,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
@@ -392,14 +442,14 @@
           "strategy": "mean_reversion",
           "policy": "EXIT_ONLY",
           "signal": "HOLD",
-          "equity": 998.9897443937397,
+          "equity": 997.4269292211424,
           "cash": 750.0,
           "qty": 0.5641932031037336,
           "stop": 436.85401999999993,
           "target": 452.17652,
           "plan": null,
-          "drawdown": 0.0011226181921268896,
-          "max_drawdown": 0.0013990417670727284,
+          "drawdown": 0.0026852575851878946,
+          "max_drawdown": 0.0026852575851878946,
           "risk_status": "ACTIVE",
           "history": [
             {
@@ -421,6 +471,11 @@
               "time": 1797854399,
               "equity": 998.989744,
               "drawdown": 0.00112262
+            },
+            {
+              "time": 1797857999,
+              "equity": 997.426929,
+              "drawdown": 0.00268526
             }
           ]
         },
@@ -457,6 +512,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -464,8 +524,8 @@
     },
     {
       "symbol": "XRPUSD",
-      "price": 0.75853,
-      "candle": 1797850800,
+      "price": 0.75422,
+      "candle": 1797854400,
       "accounts": [
         {
           "strategy": "trend",
@@ -500,6 +560,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
@@ -507,14 +572,14 @@
           "strategy": "mean_reversion",
           "policy": "EXIT_ONLY",
           "signal": "HOLD",
-          "equity": 998.5324717653642,
+          "equity": 997.1202995990574,
           "cash": 750.0,
           "qty": 327.6501545955522,
           "stop": 0.7495541985714285,
           "target": 0.7839824128571428,
           "plan": null,
-          "drawdown": 0.0014675282346358065,
-          "max_drawdown": 0.0017755193799556812,
+          "drawdown": 0.002879700400942653,
+          "max_drawdown": 0.002879700400942653,
           "risk_status": "ACTIVE",
           "history": [
             {
@@ -536,6 +601,11 @@
               "time": 1797854399,
               "equity": 998.532472,
               "drawdown": 0.00146753
+            },
+            {
+              "time": 1797857999,
+              "equity": 997.1203,
+              "drawdown": 0.0028797
             }
           ]
         },
@@ -572,6 +642,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -579,8 +654,8 @@
     },
     {
       "symbol": "RENDERUSD",
-      "price": 1.026,
-      "candle": 1797850800,
+      "price": 1.021,
+      "candle": 1797854400,
       "accounts": [
         {
           "strategy": "trend",
@@ -615,6 +690,11 @@
               "time": 1797854399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797857999,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         },
@@ -622,14 +702,14 @@
           "strategy": "mean_reversion",
           "policy": "EXIT_ONLY",
           "signal": "HOLD",
-          "equity": 998.1351943623823,
+          "equity": 996.9259585224097,
           "cash": 750.0,
           "qty": 241.8471679945247,
           "stop": 1.0143157142857142,
           "target": 1.0644585714285715,
           "plan": null,
-          "drawdown": 0.0018648056376177058,
-          "max_drawdown": 0.0023484999736067547,
+          "drawdown": 0.0030740414775902725,
+          "max_drawdown": 0.0030740414775902725,
           "risk_status": "ACTIVE",
           "history": [
             {
@@ -651,6 +731,11 @@
               "time": 1797854399,
               "equity": 998.135194,
               "drawdown": 0.00186481
+            },
+            {
+              "time": 1797857999,
+              "equity": 996.925959,
+              "drawdown": 0.00307404
             }
           ]
         },
@@ -685,6 +770,11 @@
             },
             {
               "time": 1797854399,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797857999,
               "equity": 1000.0,
               "drawdown": 0
             }
