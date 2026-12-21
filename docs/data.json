@@ -1,10 +1,10 @@
 {
-  "updated": 1797842005,
+  "updated": 1797844556,
   "markets": [
     {
       "symbol": "XBTUSD",
-      "price": 45939.1,
-      "candle": 1797836400,
+      "price": 45247.7,
+      "candle": 1797840000,
       "accounts": [
         {
           "strategy": "trend",
@@ -15,14 +15,14 @@
         },
         {
           "strategy": "mean_reversion",
-          "signal": "HOLD",
+          "signal": "BUY",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
         },
         {
           "strategy": "breakout",
-          "signal": "HOLD",
+          "signal": "EXIT",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
@@ -31,8 +31,8 @@
     },
     {
       "symbol": "ETHUSD",
-      "price": 1522.76,
-      "candle": 1797836400,
+      "price": 1488.75,
+      "candle": 1797840000,
       "accounts": [
         {
           "strategy": "trend",
@@ -43,14 +43,14 @@
         },
         {
           "strategy": "mean_reversion",
-          "signal": "HOLD",
+          "signal": "BUY",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
         },
         {
           "strategy": "breakout",
-          "signal": "HOLD",
+          "signal": "EXIT",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
@@ -59,8 +59,8 @@
     },
     {
       "symbol": "SOLUSD",
-      "price": 59.13,
-      "candle": 1797836400,
+      "price": 57.84,
+      "candle": 1797840000,
       "accounts": [
         {
           "strategy": "trend",
@@ -71,14 +71,14 @@
         },
         {
           "strategy": "mean_reversion",
-          "signal": "HOLD",
+          "signal": "BUY",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
         },
         {
           "strategy": "breakout",
-          "signal": "HOLD",
+          "signal": "EXIT",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
