@@ -1,5 +1,6 @@
 {
-  "updated": 1797846207,
+  "version": "2.0.0-alpha.3",
+  "updated": 1797846757,
   "markets": [
     {
       "symbol": "XBTUSD",
@@ -11,21 +12,66 @@
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "mean_reversion",
           "signal": "BUY",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": {
+            "price": 45292.94769999999,
+            "stop": 44607.26555714285,
+            "target": 46664.311985714274,
+            "qty": 0.005505309287198255,
+            "estimated_risk": 5.306644608133685
+          },
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "breakout",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         }
       ]
     },
@@ -39,21 +85,66 @@
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "mean_reversion",
           "signal": "BUY",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": {
+            "price": 1490.2387499999998,
+            "stop": 1464.2919642857141,
+            "target": 1542.1323214285712,
+            "qty": 0.16732331354113214,
+            "estimated_risk": 5.871216178025559
+          },
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "breakout",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         }
       ]
     },
@@ -67,21 +158,66 @@
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "mean_reversion",
           "signal": "BUY",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": {
+            "price": 57.897839999999995,
+            "stop": 56.92176857142857,
+            "target": 59.84998285714285,
+            "qty": 4.306752818713009,
+            "estimated_risk": 5.733908128171657
+          },
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "breakout",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         }
       ]
     },
@@ -95,21 +231,66 @@
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "mean_reversion",
           "signal": "BUY",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": {
+            "price": 441.5711299999999,
+            "stop": 436.4636299999999,
+            "target": 451.78612999999996,
+            "qty": 0.5646920024354736,
+            "estimated_risk": 4.4191210458630845
+          },
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "breakout",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         }
       ]
     },
@@ -123,21 +304,66 @@
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "mean_reversion",
           "signal": "BUY",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": {
+            "price": 0.7608600999999999,
+            "stop": 0.7493840285714285,
+            "target": 0.7838122428571428,
+            "qty": 327.7234351195375,
+            "estimated_risk": 5.292779946054578
+          },
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "breakout",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         }
       ]
     },
@@ -151,21 +377,66 @@
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "mean_reversion",
           "signal": "BUY",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": {
+            "price": 1.0300289999999999,
+            "stop": 1.0133147142857142,
+            "target": 1.0634575714285714,
+            "qty": 242.08219925593824,
+            "estimated_risk": 5.577007269591392
+          },
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         },
         {
           "strategy": "breakout",
           "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
-          "qty": 0
+          "qty": 0,
+          "stop": null,
+          "target": null,
+          "plan": null,
+          "drawdown": 0,
+          "max_drawdown": 0,
+          "risk_status": "ACTIVE",
+          "history": [
+            {
+              "time": 1797843599,
+              "equity": 1000.0,
+              "drawdown": 0
+            }
+          ]
         }
       ]
     }
@@ -173,5 +444,14 @@
   "errors": [],
   "trades": [],
   "mode": "PAPER",
-  "initial_cash": 1000
+  "initial_cash": 1000,
+  "expected_accounts": 18,
+  "risk": {
+    "risk_per_trade": 0.01,
+    "max_position_fraction": 0.25,
+    "atr_stop_multiple": 1.5,
+    "reward_risk": 2.0,
+    "max_drawdown": 0.1,
+    "daily_loss_limit": 0.03
+  }
 }
