@@ -31,7 +31,7 @@ jobs:
           except (OSError,ValueError,KeyError,TypeError):
               age=float('inf')
           if age>10800 or age<0:
-              if not notify('SHERPA WATCHDOG | No valid committed cycle in 3 hours. Check GitHub Actions. No live trading.'): raise SystemExit('Watchdog notification failed')
+              if not notify('SHERPA | هشدار توقف: بیش از سه ساعت چرخه معتبر ثبت نشده است. GitHub Actions را بررسی کنید. معاملات واقعی غیرفعال است.'): raise SystemExit('Watchdog notification failed')
               print('Missed-cycle warning sent')
           else: print('Heartbeat recent; feed health reported separately')
           PY
