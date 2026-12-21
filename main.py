@@ -1,44 +1,125 @@
-import json, urllib.request, time, statistics, os
+"""SHERPA alpha.3: closed-candle research and independent paper accounts."""
+import json, urllib.request, time, statistics, os, math, datetime
 from pathlib import Path
 ROOT=Path(__file__).parent
 CFG=json.loads((ROOT/'config.json').read_text())
 STATE=ROOT/'storage/state.json'
 OUT=ROOT/'docs/data.json'
+RISK=CFG['risk']
+FEE=CFG['fee']; SLIP=CFG['slippage']
+VERSION='2.0.0-alpha.3'
+
+def utc_day(stamp):
+    return datetime.datetime.fromtimestamp(stamp,datetime.timezone.utc).date().isoformat()
 
 def fetch(symbol):
     url=f'https://api.kraken.com/0/public/OHLC?pair={symbol}&interval=60'
     with urllib.request.urlopen(url,timeout=25) as r: data=json.load(r)
     if data['error']: raise ValueError(str(data['error']))
     rows=next(v for k,v in data['result'].items() if k!='last')
-    bars=[(int(r[0]),*[float(x) for x in r[1:5]]) for r in rows if int(r[0])+3600<=time.time()]
-    if len(bars)<60 or any(b[0]-a[0]!=3600 for a,b in zip(bars,bars[1:])) or any(min(b[1:])<=0 or b[2]<max(b[1],b[4]) or b[3]>min(b[1],b[4]) for b in bars): raise ValueError('Invalid candles')
-    if time.time()-bars[-1][0]>7200: raise ValueError('Stale data')
+    now=time.time()
+    bars=[(int(r[0]),*[float(x) for x in r[1:5]]) for r in rows if int(r[0])+3600<=now]
+    if len(bars)<61 or any(b[0]-a[0]!=3600 for a,b in zip(bars,bars[1:])) or any(not all(math.isfinite(x) and x>0 for x in b[1:]) or b[2]<max(b[1],b[4]) or b[3]>min(b[1],b[4]) for b in bars): raise ValueError('Invalid candles')
+    if now-bars[-1][0]>7500: raise ValueError('Stale data')
     return bars
 
 def decisions(closes):
     p=closes[-1]; fast=statistics.mean(closes[-12:]); slow=statistics.mean(closes[-48:]); m=statistics.mean(closes[-20:]); sd=statistics.pstdev(closes[-20:]); z=(p-m)/sd if sd else 0
     return {'trend': 'BUY' if fast>slow else 'EXIT', 'mean_reversion':'BUY' if z<-1.5 else 'EXIT' if z>=0 else 'HOLD','breakout':'BUY' if p>max(closes[-21:-1]) else 'EXIT' if p<min(closes[-11:-1]) else 'HOLD'}
 
-def execute(account, side, price, stamp, fee, slip):
-    if side=='BUY' and not account['qty']:
-        fill=price*(1+slip); budget=account['cash']*.25; qty=budget/(fill*(1+fee)); account['cash']-=qty*fill*(1+fee); account['qty']=qty
-    elif side=='EXIT' and account['qty']:
-        fill=price*(1-slip); qty=account['qty']; account['cash']+=qty*fill*(1-fee); account['qty']=0
-    else: return None
-    return {'side':side,'price':fill,'qty':qty,'time':stamp,'fee':qty*fill*fee}
+def atr(bars):
+    return statistics.mean(max(b[2]-b[3],abs(b[2]-a[4]),abs(b[3]-a[4])) for a,b in zip(bars[-15:-1],bars[-14:]))
 
-def process(bars, account, strategy):
+def equity(a,p): return a['cash']+a['qty']*p
+
+def levels(fill,vol):
+    dist=RISK['atr_stop_multiple']*vol
+    if not 0<dist<fill: return None
+    return fill-dist,fill+RISK['reward_risk']*dist
+
+def entry_plan(a,price,vol,fee=FEE,slip=SLIP):
+    fill=price*(1+slip); lv=levels(fill,vol)
+    if not lv: return None
+    stop,target=lv; eq=equity(a,price)
+    risk_unit=fill*(1+fee)-stop*(1-slip)*(1-fee)
+    qty=min(eq*RISK['risk_per_trade']/risk_unit,eq*RISK['max_position_fraction']/(fill*(1+fee)),a['cash']/(fill*(1+fee)))
+    if not math.isfinite(qty) or qty<=0: return None
+    return dict(price=fill,stop=stop,target=target,qty=qty,estimated_risk=qty*risk_unit)
+
+def execute(account,side,price,stamp,fee,slip,vol=None,reason='STRATEGY'):
+    if side=='BUY' and not account['qty']:
+        plan=entry_plan(account,price,vol if vol is not None else price*.02,fee,slip)
+        if not plan: return None
+        fill=plan['price']; qty=plan['qty']; cost=qty*fill*(1+fee)
+        account['cash']-=cost; account['qty']=qty; account['basis']=cost; account['stop']=plan['stop']; account['target']=plan['target']
+        return dict(side=side,price=fill,qty=qty,time=stamp,fee=qty*fill*fee,reason=reason,stop=plan['stop'],target=plan['target'],estimated_risk=plan['estimated_risk'])
+    if side=='EXIT' and account['qty']:
+        fill=price*(1-slip); qty=account['qty']; proceeds=qty*fill*(1-fee)
+        pnl=proceeds-account['basis'] if account.get('basis') is not None else None
+        account['cash']+=proceeds; account['qty']=0
+        for k in ('basis','stop','target'): account.pop(k,None)
+        return dict(side=side,price=fill,qty=qty,time=stamp,fee=qty*fill*fee,reason=reason,pnl=pnl)
+    return None
+
+def migrate(a,ledger,symbol,strategy):
+    if a['qty'] and a.get('basis') is None:
+        # Alpha.2 permits only one full entry per open position.
+        for t in reversed(ledger):
+            if t.get('symbol')==symbol and t.get('strategy')==strategy:
+                if t['side']=='BUY' and math.isclose(t['qty'],a['qty'],rel_tol=1e-8):
+                    a['basis']=t['price']*t['qty']+t['fee']
+                break
+    a.setdefault('history',[])
+
+def update_risk(a,mark,stamp,record=True):
+    eq=equity(a,mark); a['peak']=max(a.get('peak',eq),eq); a['drawdown']=max(0,1-eq/a['peak']) if a['peak']>0 else 1
+    a['max_drawdown']=max(a.get('max_drawdown',0),a['drawdown'])
+    if a['drawdown']>=RISK['max_drawdown']: a['halted']=True
+    day=utc_day(stamp)
+    if a.get('risk_day')!=day: a['risk_day']=day; a['day_base']=eq
+    a['daily_return']=eq/a['day_base']-1 if a['day_base']>0 else -1
+    if a['daily_return']<=-RISK['daily_loss_limit']: a['day_halted']=day
+    if record:
+        h=a.setdefault('history',[])
+        if not h or h[-1]['time']<stamp: h.append(dict(time=stamp,equity=round(eq,6),drawdown=round(a['drawdown'],8)))
+        a['history']=h[-2160:]
+
+def blocked(a): return bool(a.get('halted') or (a.get('risk_day') and a.get('day_halted')==a['risk_day']))
+
+def process(bars,account,strategy):
     trades=[]
     for i in range(60,len(bars)):
         stamp,op,hi,lo,close=bars[i]
         if stamp<=account['last']: continue
-        side=decisions([b[4] for b in bars[:i]])[strategy]
-        trade=execute(account,side,op,stamp,CFG['fee'],CFG['slippage'])
-        if trade: trades.append(trade)
+        vol=atr(bars[:i]); side=decisions([b[4] for b in bars[:i]])[strategy]
+        update_risk(account,op,stamp,False)
+        # Migration: protect existing exposure from the first newly processed bar.
+        if account['qty'] and ('stop' not in account or 'target' not in account):
+            lv=levels(op,vol)
+            if not lv: raise ValueError('Cannot establish legacy position protection')
+            account['stop'],account['target']=lv
+        trade=None
+        if account['qty']:
+            stop,target=account['stop'],account['target']
+            if op<=stop: trade=execute(account,'EXIT',op,stamp,FEE,SLIP,reason='STOP_GAP')
+            elif op>=target: trade=execute(account,'EXIT',target,stamp,FEE,SLIP,reason='TARGET_GAP')
+            elif account.get('halted'): trade=execute(account,'EXIT',op,stamp,FEE,SLIP,reason='DRAWDOWN_HALT')
+            elif side=='EXIT': trade=execute(account,'EXIT',op,stamp,FEE,SLIP)
+            elif lo<=stop: trade=execute(account,'EXIT',stop,stamp,FEE,SLIP,reason='STOP')
+            elif hi>=target: trade=execute(account,'EXIT',target,stamp,FEE,SLIP,reason='TARGET')
+            if trade: trades.append(trade)
+        elif side=='BUY' and not blocked(account):
+            trade=execute(account,'BUY',op,stamp,FEE,SLIP,vol)
+            if trade:
+                trades.append(trade)
+                # Entry is simulated at open; assume stop first if both touched.
+                if lo<=account['stop']: trades.append(execute(account,'EXIT',account['stop'],stamp,FEE,SLIP,reason='STOP'))
+                elif hi>=account['target']: trades.append(execute(account,'EXIT',account['target'],stamp,FEE,SLIP,reason='TARGET'))
         account['last']=stamp
+        update_risk(account,close,stamp+3599)
     return trades
 
-def notify(message, subscribers=False):
+def notify(message,subscribers=False):
     token=os.getenv('TELEGRAM_BOT_TOKEN'); chat=os.getenv('TELEGRAM_CHAT_ID')
     if not token or not chat: return False
     chats=[chat]
@@ -49,36 +130,51 @@ def notify(message, subscribers=False):
         try:
             with urllib.request.urlopen(req,timeout=15) as r:
                 if not json.load(r).get('ok'): ok=False
-        except Exception:
-            print('Telegram delivery failed'); ok=False
+        except Exception: print('Telegram delivery failed'); ok=False
     return ok
 
 def save(path,obj):
-    path.parent.mkdir(parents=True,exist_ok=True); tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(obj,indent=2)); tmp.replace(path)
+    path.parent.mkdir(parents=True,exist_ok=True); tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(obj,indent=2,allow_nan=False)); tmp.replace(path)
 
 def main():
-    state=json.loads(STATE.read_text()) if STATE.exists() else {'accounts':{},'trades':[]}; markets=[]; errors=[]; new=[]
+    state=json.loads(STATE.read_text()) if STATE.exists() else {'accounts':{},'trades':[]}; markets=[]; errors=[]; new=[]; alerts=[]
     for symbol in CFG['crypto']:
         try: bars=fetch(symbol)
         except Exception as e: errors.append({'symbol':symbol,'error':str(e)}); continue
         close=bars[-1][4]; stamp=bars[-1][0]; signals=decisions([b[4] for b in bars]); accounts=[]
         for strategy,signal in signals.items():
             key=symbol+':'+strategy; a=state['accounts'].setdefault(key,{'cash':CFG['initial_cash'],'qty':0,'last':stamp-3600})
+            migrate(a,state['trades'],symbol,strategy)
             if a['last']<bars[60][0]-3600: errors.append({'symbol':key,'error':'History gap; account frozen'}); continue
-            for t in process(bars,a,strategy): new.append(dict(t,symbol=symbol,strategy=strategy))
-            accounts.append(dict(strategy=strategy,signal=('HOLD' if signal=='EXIT' and not a['qty'] else signal),equity=a['cash']+a['qty']*close,cash=a['cash'],qty=a['qty']))
+            import copy
+            candidate=copy.deepcopy(a)
+            try: trades=process(bars,candidate,strategy)
+            except ValueError as e: errors.append({'symbol':key,'error':str(e)}); continue
+            a=state['accounts'][key]=candidate
+            for t in trades: new.append(dict(t,symbol=symbol,strategy=strategy))
+            if not a.get('history'): update_risk(a,close,stamp+3599)
+            effective='HOLD'
+            if a['qty'] and (signal=='EXIT' or a.get('halted')): effective='EXIT'
+            elif not a['qty'] and signal=='BUY' and not blocked(a): effective='BUY'
+            plan=entry_plan(a,close,atr(bars)) if effective=='BUY' else None
+            if effective=='BUY' and not plan: effective='HOLD'
+            if effective=='BUY' and a.get('alert_candle')!=stamp and a.get('last_signal')!='BUY':
+                alerts.append(f"{symbol} {strategy} BUY setup | ref {close:.5g} | est stop {plan['stop']:.5g} | target {plan['target']:.5g}")
+                a['alert_candle']=stamp
+            a['last_signal']=effective
+            accounts.append(dict(strategy=strategy,signal=effective,equity=equity(a,close),cash=a['cash'],qty=a['qty'],stop=a.get('stop'),target=a.get('target'),plan=plan,drawdown=a.get('drawdown',0),max_drawdown=a.get('max_drawdown',0),risk_status='HALTED' if a.get('halted') else 'DAILY LIMIT' if blocked(a) else 'ACTIVE',history=a.get('history',[])[-720:]))
         markets.append(dict(symbol=symbol,price=close,candle=stamp,accounts=accounts))
-    state['trades'].extend(new); save(STATE,state); save(OUT,{'updated':int(time.time()),'markets':markets,'errors':errors,'trades':state['trades'][-100:],'mode':'PAPER','initial_cash':CFG['initial_cash']})
-    if new: notify('SHERPA PAPER FILLS\n'+'\n'.join(f"{t['symbol']} {t['strategy']} {t['side']} @ {t['price']:.4f}" for t in new)[:3500], subscribers=True)
-    if errors: notify('SHERPA data warning: '+', '.join(e['symbol'] for e in errors))
-    day=time.strftime('%Y-%m-%d',time.gmtime())
+    state['trades'].extend(new); state['version']=VERSION
+    save(STATE,state); save(OUT,{'version':VERSION,'updated':int(time.time()),'markets':markets,'errors':errors,'trades':state['trades'][-100:],'mode':'PAPER','initial_cash':CFG['initial_cash'],'expected_accounts':len(CFG['crypto'])*3,'risk':RISK})
+    if new: notify('SHERPA | Simulated fills (not live orders)\n'+'\n'.join(f"{t['symbol']} {t['strategy']} {t['side']} @ {t['price']:.5g} [{t['reason']}]" for t in new)[-3500:],True)
+    if alerts: notify('SHERPA | New paper setups, valid for next hourly bar only; not executed orders.\n'+'\n'.join(alerts)[:3500],True)
+    if errors: notify('SHERPA data warning: '+', '.join(e['symbol'] for e in errors)[:3500])
+    day=utc_day(time.time())
     if state.get('report_day')!=day and markets:
         lines=['SHERPA | Daily paper report',day+' UTC']
         for m in markets:
             lines.append(m['symbol']+' | '+str(round(m['price'],4)))
-            for a in m['accounts']:
-                lines.append(f"  {a['strategy']}: {a['signal']} | equity ${a['equity']:.2f}")
-        lines.append(f"Data errors: {len(errors)} | Paper only")
-        if notify('\n'.join(lines), subscribers=True):
-            state['report_day']=day; save(STATE,state)
+            for a in m['accounts']: lines.append(f"  {a['strategy']}: {a['signal']} | equity ${a['equity']:.2f} | {a['risk_status']}")
+        lines.append(f'Data errors: {len(errors)} | Paper only')
+        if notify('\n'.join(lines),True): state['report_day']=day; save(STATE,state)
 if __name__=='__main__':main()
