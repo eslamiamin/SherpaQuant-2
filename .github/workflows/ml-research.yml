@@ -44,12 +44,12 @@ jobs:
           import json, os, urllib.request
           from pathlib import Path
           r=json.loads(Path('ml-output/report.json').read_text())
-          lines=['SHERPA | Daily ML research (NOT trade signals)']
+          lines=['SHERPA | گزارش روزانه یادگیری ماشین (نه سیگنال معامله)']
           for s,m in r['markets'].items():
               if m['status']=='RESEARCH':
-                  lines.append(f"{s}: {m['regime']} | holdout Brier {m['brier']:.3f} vs baseline {m['baseline_brier']:.3f} | n={m['holdout_samples']}")
+                  lines.append(f"{s}: {m['regime']} | Brier آزمون {m['brier']:.3f} در برابر پایه {m['baseline_brier']:.3f} | n={m['holdout_samples']}")
               else: lines.append(s+': '+m['status'])
-          lines.append('Full report: Actions / SHERPA ML research / Artifacts. No execution access.')
+          lines.append('گزارش کامل: Actions / SHERPA ML research / Artifacts. مدل دسترسی به معاملات ندارد.')
           if not os.getenv('BOT_TOKEN') or not os.getenv('CHAT_ID'): raise SystemExit('Admin notification not configured')
           req=urllib.request.Request('https://api.telegram.org/bot'+os.environ['BOT_TOKEN']+'/sendMessage',data=json.dumps({'chat_id':os.environ['CHAT_ID'],'text':'\n'.join(lines)}).encode(),headers={'Content-Type':'application/json'})
           try:
@@ -67,7 +67,7 @@ jobs:
           python - <<'PY'
           import json, os, urllib.request
           if not os.getenv('BOT_TOKEN') or not os.getenv('CHAT_ID'): raise SystemExit('Admin notification not configured')
-          req=urllib.request.Request('https://api.telegram.org/bot'+os.environ['BOT_TOKEN']+'/sendMessage',data=json.dumps({'chat_id':os.environ['CHAT_ID'],'text':'SHERPA | ML research failed. Check its separate Actions workflow. The paper cycle is independent.'}).encode(),headers={'Content-Type':'application/json'})
+          req=urllib.request.Request('https://api.telegram.org/bot'+os.environ['BOT_TOKEN']+'/sendMessage',data=json.dumps({'chat_id':os.environ['CHAT_ID'],'text':'SHERPA | آزمایشگاه یادگیری ماشین ناموفق بود. Workflow مستقل آن را بررسی کنید. چرخه معاملات مجازی مستقل است.'}).encode(),headers={'Content-Type':'application/json'})
           try:
               with urllib.request.urlopen(req,timeout=15) as f: ok=json.load(f).get('ok',False)
           except Exception: ok=False
