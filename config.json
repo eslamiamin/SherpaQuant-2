@@ -22,5 +22,13 @@
   ],
   "planned_tether": [
     "USDT/TMN"
-  ]
+  ],
+  "risk": {
+    "risk_per_trade": 0.01,
+    "max_position_fraction": 0.25,
+    "atr_stop_multiple": 1.5,
+    "reward_risk": 2.0,
+    "max_drawdown": 0.1,
+    "daily_loss_limit": 0.03
+  }
 }
