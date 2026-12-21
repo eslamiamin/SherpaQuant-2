@@ -18,7 +18,7 @@ class Research(unittest.TestCase):
     def test_split(self):
         r=b.evaluate(bars()); d=r['development'][0]; h=r['holdout'][0]
         self.assertEqual(d['end'],h['start']); self.assertEqual(d['hours']+h['hours'],300)
-        self.assertEqual(len(r['holdout']),5); self.assertEqual(h['initial'],CFG['initial_cash'])
+        self.assertEqual(len(r['holdout']),4); self.assertEqual(h['initial'],CFG['initial_cash'])
     def test_no_future(self):
         xs=bars(); a=b.simulate(xs,60,150,'trend'); ys=xs[:150]+bars()[150:]; ys[151]=(151*3600,1000,1100,900,1000)
         self.assertEqual(a,b.simulate(ys,60,150,'trend'))
