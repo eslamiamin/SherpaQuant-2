@@ -7,7 +7,9 @@ STATE=ROOT/'storage/state.json'
 OUT=ROOT/'docs/data.json'
 RISK=CFG['risk']
 FEE=CFG['fee']; SLIP=CFG['slippage']
-VERSION='2.0.0-alpha.6'  # trading engine version; terminal release is beta.1
+VERSION='2.0.0-beta.2'
+ACTIVE_CRYPTO=('trend','breakout')
+RETIRED_CRYPTO=('mean_reversion',)
 FA_LABELS={'trend':'روند','mean_reversion':'بازگشت به میانگین','breakout':'شکست محدوده','BUY':'خرید','EXIT':'خروج','HOLD':'انتظار','ACTIVE':'فعال','HALTED':'متوقف','DAILY LIMIT':'سقف زیان روزانه','OK':'سالم','DEGRADED':'اختلال جزئی','FAILED':'ناموفق','STOP':'حد ضرر','TARGET':'حد سود','STOP_GAP':'شکاف حد ضرر','TARGET_GAP':'شکاف حد سود','DRAWDOWN_HALT':'توقف افت سرمایه','STRATEGY':'قاعده استراتژی','crypto':'کریپتو','research':'بک‌تست','monitor':'فارکس و تتر','signals':'ارزیابی سیگنال'}
 def fa(value): return FA_LABELS.get(value,value)
 from reliability import read
@@ -89,7 +91,7 @@ def update_risk(a,mark,stamp,record=True):
 
 def blocked(a): return bool(a.get('halted') or (a.get('risk_day') and a.get('day_halted')==a['risk_day']))
 
-def process(bars,account,strategy,decision_fn=None):
+def process(bars,account,strategy,decision_fn=None,allow_entry=True):
     trades=[]
     for i in range(60,len(bars)):
         stamp,op,hi,lo,close=bars[i]
@@ -111,7 +113,7 @@ def process(bars,account,strategy,decision_fn=None):
             elif lo<=stop: trade=execute(account,'EXIT',stop,stamp,FEE,SLIP,reason='STOP')
             elif hi>=target: trade=execute(account,'EXIT',target,stamp,FEE,SLIP,reason='TARGET')
             if trade: trades.append(trade)
-        elif side=='BUY' and not blocked(account):
+        elif side=='BUY' and allow_entry and not blocked(account):
             trade=execute(account,'BUY',op,stamp,FEE,SLIP,vol)
             if trade:
                 trades.append(trade)
@@ -152,38 +154,44 @@ def main():
         except Exception as e: errors.append({'symbol':symbol,'error':'Kraken unavailable / invalid: '+type(e).__name__}); continue
         close=bars[-1][4]; stamp=bars[-1][0]; signals=decisions([b[4] for b in bars]); accounts=[]
         for strategy,signal in signals.items():
-            key=symbol+':'+strategy; a=state['accounts'].setdefault(key,{'cash':CFG['initial_cash'],'qty':0,'last':stamp-3600})
+            key=symbol+':'+strategy
+            retired=strategy not in ACTIVE_CRYPTO
+            if retired and key not in state['accounts']: continue
+            a=state['accounts'].setdefault(key,{'cash':CFG['initial_cash'],'qty':0,'last':stamp-3600})
             migrate(a,state['trades'],symbol,strategy)
             if a['last']<bars[60][0]-3600: errors.append({'symbol':key,'error':'History gap; account frozen'}); continue
             import copy
             candidate=copy.deepcopy(a)
-            try: trades=process(bars,candidate,strategy)
+            try: trades=process(bars,candidate,strategy,allow_entry=not retired)
             except ValueError as e: errors.append({'symbol':key,'error':str(e)}); continue
             a=state['accounts'][key]=candidate
             for t in trades: new.append(dict(t,symbol=symbol,strategy=strategy))
             if not a.get('history'): update_risk(a,close,stamp+3599)
             effective='HOLD'
             if a['qty'] and (signal=='EXIT' or a.get('halted')): effective='EXIT'
-            elif not a['qty'] and signal=='BUY' and not blocked(a): effective='BUY'
+            elif not retired and not a['qty'] and signal=='BUY' and not blocked(a) and 0<=time.time()-(stamp+3600)<3600: effective='BUY'
             plan=entry_plan(a,close,atr(bars)) if effective=='BUY' else None
             if effective=='BUY' and not plan: effective='HOLD'
             if effective=='BUY' and a.get('alert_candle')!=stamp and a.get('last_signal')!='BUY':
-                alerts.append(f"{symbol} | {fa(strategy)}\nقیمت مرجع: {close:.5g} USD | حد ضرر تخمینی: {plan['stop']:.5g} | هدف: {plan['target']:.5g}")
+                alerts.append(f"{symbol} | {fa(strategy)}\nقیمت مرجع: {close:,.6g} دلار\nحد ضرر فرضی: {plan['stop']:,.6g} | هدف فرضی: {plan['target']:,.6g}\nاعتبار تا: {datetime.datetime.fromtimestamp(stamp+7200,datetime.timezone.utc):%H:%M} UTC")
                 a['alert_candle']=stamp
             a['last_signal']=effective
-            accounts.append(dict(strategy=strategy,signal=effective,equity=equity(a,close),cash=a['cash'],qty=a['qty'],stop=a.get('stop'),target=a.get('target'),plan=plan,drawdown=a.get('drawdown',0),max_drawdown=a.get('max_drawdown',0),risk_status='HALTED' if a.get('halted') else 'DAILY LIMIT' if blocked(a) else 'ACTIVE',history=a.get('history',[])[-720:]))
+            accounts.append(dict(strategy=strategy,policy='EXIT_ONLY' if retired and a['qty'] else 'RETIRED' if retired else 'ACTIVE',signal=effective,equity=equity(a,close),cash=a['cash'],qty=a['qty'],stop=a.get('stop'),target=a.get('target'),plan=plan,drawdown=a.get('drawdown',0),max_drawdown=a.get('max_drawdown',0),risk_status='HALTED' if a.get('halted') else 'DAILY LIMIT' if blocked(a) else 'ACTIVE',history=a.get('history',[])[-720:]))
         markets.append(dict(symbol=symbol,price=close,candle=stamp,accounts=accounts))
     state['trades'].extend(new); state['version']=VERSION
-    save(STATE,state); save(OUT,{'version':VERSION,'updated':int(time.time()),'markets':markets,'errors':errors,'trades':state['trades'][-100:],'mode':'PAPER','initial_cash':CFG['initial_cash'],'expected_accounts':len(CFG['crypto'])*3,'risk':RISK})
-    if new: notify('SHERPA | معاملات شبیه‌سازی‌شده (نه سفارش واقعی)\n'+'\n'.join(f"{t['symbol']} {fa(t['strategy'])} | {fa(t['side'])} | {t['price']:.5g} USD | {fa(t['reason'])}" for t in new)[-3500:],True)
-    if alerts: notify('SHERPA | موقعیت خرید آزمایشی\nفقط برای کندل ساعتی بعد؛ سفارش اجرا نشده است.\n'+'\n'.join(alerts)[:3500],True)
+    save(STATE,state); save(OUT,{'version':VERSION,'updated':int(time.time()),'markets':markets,'errors':errors,'trades':state['trades'][-100:],'mode':'PAPER','initial_cash':CFG['initial_cash'],'expected_accounts':len(CFG['crypto'])*len(ACTIVE_CRYPTO)+sum(1 for symbol in CFG['crypto'] for strategy in RETIRED_CRYPTO if symbol+':'+strategy in state['accounts']), 'expected_active_accounts':len(CFG['crypto'])*len(ACTIVE_CRYPTO), 'active_strategies':list(ACTIVE_CRYPTO),'risk':RISK})
+    if new: notify('SHERPA | گزارش معاملات مجازی (معامله واقعی نیست)\n'+'\n'.join(f"{t['symbol']} | {fa(t['strategy'])} | {fa(t['side'])} @ {t['price']:.5g} دلار | {fa(t['reason'])}"+(f" | سود/زیان: {t['pnl']:+.2f} دلار" if t.get('pnl') is not None else '') for t in new)[-3500:],True)
+    if alerts: notify('SHERPA | فرصت خرید آزمایشی\nصرفاً تحقیقاتی؛ سفارش واقعی نیست. قیمت ورود تضمین نشده است.\n'+'\n'.join(alerts)[:3500],True)
     if errors: notify('SHERPA | هشدار داده: '+', '.join(e['symbol'] for e in errors)[:3500])
     day=utc_day(time.time())
     if state.get('report_day')!=day and markets:
-        lines=['SHERPA | گزارش روزانه معاملات مجازی',day+' UTC']
+        active=[a for m in markets for a in m['accounts'] if a['policy']=='ACTIVE']
+        legacy=[a for m in markets for a in m['accounts'] if a['policy']!='ACTIVE']
+        total=sum(a['equity'] for a in active)
+        lines=['SHERPA | خلاصه روزانه (مجازی)',day+' UTC',f"حساب‌های فعال: {len(active)}/{len(CFG['crypto'])*len(ACTIVE_CRYPTO)} | ارزش گزارش‌شده: {total:,.2f} دلار",f"موقعیت باز فعال: {sum(a['qty']>0 for a in active)} | فرصت خرید: {sum(a['signal']=='BUY' for a in active)}",f"حساب‌های قدیمی بازگشت به میانگین: {len(legacy)} (بدون ورود جدید) | موقعیت باز: {sum(a['qty']>0 for a in legacy)}"]
         for m in markets:
-            lines.append(m['symbol']+' | '+str(round(m['price'],4)))
-            for a in m['accounts']: lines.append(f"  {fa(a['strategy'])}: {fa(a['signal'])} | ارزش حساب ${a['equity']:.2f} | {fa(a['risk_status'])}")
-        lines.append(f'خطاهای داده: {len(errors)} | صرفاً مجازی')
+            aa=[a for a in m['accounts'] if a['policy']=='ACTIVE']
+            lines.append(m['symbol']+' | '+ '، '.join(f"{fa(a['strategy'])}: {'موقعیت باز' if a['qty'] and a['signal']!='EXIT' else fa(a['signal'])}" for a in aa))
+        lines.append(f'خطاهای داده: {len(errors)} | جزئیات در داشبورد')
         if notify('\n'.join(lines),True): state['report_day']=day; save(STATE,state)
 if __name__=='__main__':main()
