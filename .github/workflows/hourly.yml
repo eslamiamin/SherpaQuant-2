@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name sherpa-bot
           git config user.email sherpa-bot@users.noreply.github.com
-          for f in storage/state.json docs/data.json storage/research_history.json docs/research.json docs/market_monitor.json docs/health.json; do
+          for f in storage/state.json docs/data.json storage/research_history.json docs/research.json docs/market_monitor.json docs/health.json storage/signal_observations.json docs/signals.json; do
             if test -f "$f"; then git add -- "$f"; fi
           done
           git diff --cached --quiet || git commit -m 'Update paper state and market monitor'
