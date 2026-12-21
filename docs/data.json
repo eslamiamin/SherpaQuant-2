@@ -1,0 +1,93 @@
+{
+  "updated": 1797842005,
+  "markets": [
+    {
+      "symbol": "XBTUSD",
+      "price": 45939.1,
+      "candle": 1797836400,
+      "accounts": [
+        {
+          "strategy": "trend",
+          "signal": "EXIT",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "mean_reversion",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "breakout",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSD",
+      "price": 1522.76,
+      "candle": 1797836400,
+      "accounts": [
+        {
+          "strategy": "trend",
+          "signal": "EXIT",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "mean_reversion",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "breakout",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        }
+      ]
+    },
+    {
+      "symbol": "SOLUSD",
+      "price": 59.13,
+      "candle": 1797836400,
+      "accounts": [
+        {
+          "strategy": "trend",
+          "signal": "EXIT",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "mean_reversion",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "breakout",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "mode": "PAPER",
+  "initial_cash": 1000
+}
