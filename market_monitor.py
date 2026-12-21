@@ -85,7 +85,8 @@ def observation(symbol,bars,now,source,unit):
     return dict(symbol=symbol,source=source,interval='1H',unit=unit,candle=t,price=closes[-1],change=change,status=status,history=[{'time':r[0],'price':r[4]} for r in bars[-72:]],research=decisions(closes) if fresh and all(b[0]-a[0]==3600 for a,b in zip(bars[-61:],bars[-60:])) else None)
 
 def private_summary(m):
-    return f"{m['symbol']} | {m['price']:.7g} {m['unit']} | {dt.datetime.fromtimestamp(m['candle']+3600,UTC):%Y-%m-%d %H:%M} UTC close | {m['status']}"
+    label={'OBSERVATION':'رصد','STALE / SESSION CLOSED':'داده قدیمی / احتمال تعطیلی','RECENT CLOSE / SESSION UNVERIFIED':'کندل اخیر / باز بودن بازار تأیید نشده','STALE / POSSIBLE SESSION CLOSED':'داده قدیمی / احتمال تعطیلی بازار'}.get(m['status'],m['status'])
+    return f"{m['symbol']} | {m['price']:.7g} {m['unit']} | {dt.datetime.fromtimestamp(m['candle']+3600,UTC):%Y-%m-%d %H:%M} UTC | زمان بسته شدن کندل | {label}"
 
 def bitpin_bars(now):
     # Optional isolated dependency; no authentication needed for market data.
@@ -127,7 +128,7 @@ def refresh():
         report['fx_hourly'].append(item)
     save(REPORT,report)
     if private or report['errors']:
-        notify('SHERPA | Private market monitor (not trading signals)\n'+'\n'.join(private+report['errors']),False)
+        notify('SHERPA | رصد خصوصی فارکس و تتر (نه سیگنال معامله)\n'+'\n'.join(private+[e.replace('ECB reference feed unavailable or invalid','داده مرجع ECB در دسترس نیست یا نامعتبر است').replace('Bitpin hourly feed unavailable or invalid; session status unknown','داده ساعتی بیت‌پین در دسترس نیست یا نامعتبر است؛ وضعیت بازار نامشخص').replace('hourly FX unavailable or invalid; ECB reference separate','داده ساعتی فارکس در دسترس نیست یا نامعتبر است؛ نرخ مرجع ECB مستقل است') for e in report['errors']]),False)
     print('Market monitor: '+str(len(report['fx_reference']))+' reference pairs; '+str(len(report['errors']))+' feed warnings')
 
 if __name__=='__main__': refresh()
