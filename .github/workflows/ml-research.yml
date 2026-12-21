@@ -1,0 +1,75 @@
+name: SHERPA ML research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: sherpa-ml-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install isolated research dependencies
+        run: python -m pip install --disable-pip-version-check --timeout 30 --retries 2 -r ml_lab/requirements.txt
+      - name: Test standalone model
+        run: python -m unittest discover -s ml_lab -p 'test_*.py'
+      - name: Evaluate archived crypto data
+        run: python ml_lab/run.py
+      - name: Archive research report
+        uses: actions/upload-artifact@v4
+        with:
+          name: sherpa-ml-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ml-output/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Send admin-only research summary
+        if: success()
+        continue-on-error: true
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          r=json.loads(Path('ml-output/report.json').read_text())
+          lines=['SHERPA | Daily ML research (NOT trade signals)']
+          for s,m in r['markets'].items():
+              if m['status']=='RESEARCH':
+                  lines.append(f"{s}: {m['regime']} | holdout Brier {m['brier']:.3f} vs baseline {m['baseline_brier']:.3f} | n={m['holdout_samples']}")
+              else: lines.append(s+': '+m['status'])
+          lines.append('Full report: Actions / SHERPA ML research / Artifacts. No execution access.')
+          if not os.getenv('BOT_TOKEN') or not os.getenv('CHAT_ID'): raise SystemExit('Admin notification not configured')
+          req=urllib.request.Request('https://api.telegram.org/bot'+os.environ['BOT_TOKEN']+'/sendMessage',data=json.dumps({'chat_id':os.environ['CHAT_ID'],'text':'\n'.join(lines)}).encode(),headers={'Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(req,timeout=15) as f: ok=json.load(f).get('ok',False)
+          except Exception: ok=False
+          if not ok: raise SystemExit('Admin notification failed')
+          PY
+      - name: Notify admin if research fails
+        if: failure()
+        continue-on-error: true
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          if not os.getenv('BOT_TOKEN') or not os.getenv('CHAT_ID'): raise SystemExit('Admin notification not configured')
+          req=urllib.request.Request('https://api.telegram.org/bot'+os.environ['BOT_TOKEN']+'/sendMessage',data=json.dumps({'chat_id':os.environ['CHAT_ID'],'text':'SHERPA | ML research failed. Check its separate Actions workflow. The paper cycle is independent.'}).encode(),headers={'Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(req,timeout=15) as f: ok=json.load(f).get('ok',False)
+          except Exception: ok=False
+          if not ok: raise SystemExit('Admin notification failed')
+          PY
