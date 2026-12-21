@@ -7,7 +7,9 @@ STATE=ROOT/'storage/state.json'
 OUT=ROOT/'docs/data.json'
 RISK=CFG['risk']
 FEE=CFG['fee']; SLIP=CFG['slippage']
-VERSION='2.0.0-alpha.6'
+VERSION='2.0.0-alpha.6'  # trading engine version; terminal release is beta.1
+FA_LABELS={'trend':'روند','mean_reversion':'بازگشت به میانگین','breakout':'شکست محدوده','BUY':'خرید','EXIT':'خروج','HOLD':'انتظار','ACTIVE':'فعال','HALTED':'متوقف','DAILY LIMIT':'سقف زیان روزانه','OK':'سالم','DEGRADED':'اختلال جزئی','FAILED':'ناموفق','STOP':'حد ضرر','TARGET':'حد سود','STOP_GAP':'شکاف حد ضرر','TARGET_GAP':'شکاف حد سود','DRAWDOWN_HALT':'توقف افت سرمایه','STRATEGY':'قاعده استراتژی','crypto':'کریپتو','research':'بک‌تست','monitor':'فارکس و تتر','signals':'ارزیابی سیگنال'}
+def fa(value): return FA_LABELS.get(value,value)
 from reliability import read
 
 def utc_day(stamp):
@@ -166,22 +168,22 @@ def main():
             plan=entry_plan(a,close,atr(bars)) if effective=='BUY' else None
             if effective=='BUY' and not plan: effective='HOLD'
             if effective=='BUY' and a.get('alert_candle')!=stamp and a.get('last_signal')!='BUY':
-                alerts.append(f"{symbol} {strategy} BUY setup | ref {close:.5g} | est stop {plan['stop']:.5g} | target {plan['target']:.5g}")
+                alerts.append(f"{symbol} | {fa(strategy)}\nقیمت مرجع: {close:.5g} USD | حد ضرر تخمینی: {plan['stop']:.5g} | هدف: {plan['target']:.5g}")
                 a['alert_candle']=stamp
             a['last_signal']=effective
             accounts.append(dict(strategy=strategy,signal=effective,equity=equity(a,close),cash=a['cash'],qty=a['qty'],stop=a.get('stop'),target=a.get('target'),plan=plan,drawdown=a.get('drawdown',0),max_drawdown=a.get('max_drawdown',0),risk_status='HALTED' if a.get('halted') else 'DAILY LIMIT' if blocked(a) else 'ACTIVE',history=a.get('history',[])[-720:]))
         markets.append(dict(symbol=symbol,price=close,candle=stamp,accounts=accounts))
     state['trades'].extend(new); state['version']=VERSION
     save(STATE,state); save(OUT,{'version':VERSION,'updated':int(time.time()),'markets':markets,'errors':errors,'trades':state['trades'][-100:],'mode':'PAPER','initial_cash':CFG['initial_cash'],'expected_accounts':len(CFG['crypto'])*3,'risk':RISK})
-    if new: notify('SHERPA | Simulated fills (not live orders)\n'+'\n'.join(f"{t['symbol']} {t['strategy']} {t['side']} @ {t['price']:.5g} [{t['reason']}]" for t in new)[-3500:],True)
-    if alerts: notify('SHERPA | New paper setups, valid for next hourly bar only; not executed orders.\n'+'\n'.join(alerts)[:3500],True)
-    if errors: notify('SHERPA data warning: '+', '.join(e['symbol'] for e in errors)[:3500])
+    if new: notify('SHERPA | معاملات شبیه‌سازی‌شده (نه سفارش واقعی)\n'+'\n'.join(f"{t['symbol']} {fa(t['strategy'])} | {fa(t['side'])} | {t['price']:.5g} USD | {fa(t['reason'])}" for t in new)[-3500:],True)
+    if alerts: notify('SHERPA | موقعیت خرید آزمایشی\nفقط برای کندل ساعتی بعد؛ سفارش اجرا نشده است.\n'+'\n'.join(alerts)[:3500],True)
+    if errors: notify('SHERPA | هشدار داده: '+', '.join(e['symbol'] for e in errors)[:3500])
     day=utc_day(time.time())
     if state.get('report_day')!=day and markets:
-        lines=['SHERPA | Daily paper report',day+' UTC']
+        lines=['SHERPA | گزارش روزانه معاملات مجازی',day+' UTC']
         for m in markets:
             lines.append(m['symbol']+' | '+str(round(m['price'],4)))
-            for a in m['accounts']: lines.append(f"  {a['strategy']}: {a['signal']} | equity ${a['equity']:.2f} | {a['risk_status']}")
-        lines.append(f'Data errors: {len(errors)} | Paper only')
+            for a in m['accounts']: lines.append(f"  {fa(a['strategy'])}: {fa(a['signal'])} | ارزش حساب ${a['equity']:.2f} | {fa(a['risk_status'])}")
+        lines.append(f'خطاهای داده: {len(errors)} | صرفاً مجازی')
         if notify('\n'.join(lines),True): state['report_day']=day; save(STATE,state)
 if __name__=='__main__':main()
