@@ -3,7 +3,7 @@
     "XBTUSD:trend": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -17,6 +17,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -32,7 +37,7 @@
     "XBTUSD:mean_reversion": {
       "cash": 750.0,
       "qty": 0.005503922593121835,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -48,14 +53,19 @@
           "time": 1797850799,
           "equity": 998.122334,
           "drawdown": 0.00187767
+        },
+        {
+          "time": 1797854399,
+          "equity": 998.330383,
+          "drawdown": 0.00166962
         }
       ],
       "peak": 1000.0,
-      "drawdown": 0.0018776655794745523,
+      "drawdown": 0.0016696173054544516,
       "max_drawdown": 0.0018776655794745523,
       "risk_day": "2026-12-21",
       "day_base": 1000.0,
-      "daily_return": -0.0018776655794745523,
+      "daily_return": -0.0016696173054544516,
       "alert_candle": 1797840000,
       "last_signal": "HOLD",
       "basis": 249.99999999999997,
@@ -65,7 +75,7 @@
     "XBTUSD:breakout": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -79,6 +89,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -94,7 +109,7 @@
     "ETHUSD:trend": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -108,6 +123,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -123,7 +143,7 @@
     "ETHUSD:mean_reversion": {
       "cash": 750.0,
       "qty": 0.16729184975075082,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -139,14 +159,19 @@
           "time": 1797850799,
           "equity": 999.435494,
           "drawdown": 0.00083623
+        },
+        {
+          "time": 1797854399,
+          "equity": 1000.216747,
+          "drawdown": 5.519e-05
         }
       ],
       "peak": 1000.2719530641182,
-      "drawdown": 0.0008362318329444562,
-      "max_drawdown": 0.0008362318329444562,
+      "drawdown": 5.519130097431102e-05,
+      "max_drawdown": 0.0009014579159141167,
       "risk_day": "2026-12-21",
       "day_base": 1000.0,
-      "daily_return": -0.0005645061846355492,
+      "daily_return": 0.0002167467537004253,
       "alert_candle": 1797840000,
       "last_signal": "HOLD",
       "basis": 250.0,
@@ -156,7 +181,7 @@
     "ETHUSD:breakout": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -170,6 +195,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -185,7 +215,7 @@
     "SOLUSD:trend": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -199,6 +229,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -214,7 +249,7 @@
     "SOLUSD:mean_reversion": {
       "cash": 750.0,
       "qty": 4.305264138167308,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -230,14 +265,19 @@
           "time": 1797850799,
           "equity": 998.801215,
           "drawdown": 0.00119879
+        },
+        {
+          "time": 1797854399,
+          "equity": 999.102583,
+          "drawdown": 0.00089742
         }
       ],
       "peak": 1000.0,
-      "drawdown": 0.0011987854553112687,
-      "max_drawdown": 0.0011987854553112687,
+      "drawdown": 0.000897416965639497,
+      "max_drawdown": 0.0012848907380745844,
       "risk_day": "2026-12-21",
       "day_base": 1000.0,
-      "daily_return": -0.0011987854553112687,
+      "daily_return": -0.000897416965639497,
       "alert_candle": 1797840000,
       "last_signal": "HOLD",
       "basis": 249.99999999999997,
@@ -247,7 +287,7 @@
     "SOLUSD:breakout": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -261,6 +301,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -276,7 +321,7 @@
     "BNBUSD:trend": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -290,6 +335,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -305,7 +355,7 @@
     "BNBUSD:mean_reversion": {
       "cash": 750.0,
       "qty": 0.5641932031037336,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -321,14 +371,19 @@
           "time": 1797850799,
           "equity": 998.83177,
           "drawdown": 0.00128057
+        },
+        {
+          "time": 1797854399,
+          "equity": 998.989744,
+          "drawdown": 0.00112262
         }
       ],
       "peak": 1000.1124888679161,
-      "drawdown": 0.0012805745206673214,
-      "max_drawdown": 0.0012805745206673214,
+      "drawdown": 0.0011226181921268896,
+      "max_drawdown": 0.0013990417670727284,
       "risk_day": "2026-12-21",
       "day_base": 1000.0,
-      "daily_return": -0.0011682297031293531,
+      "daily_return": -0.0010102556062603352,
       "alert_candle": 1797840000,
       "last_signal": "HOLD",
       "basis": 249.99999999999997,
@@ -338,7 +393,7 @@
     "BNBUSD:breakout": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -352,6 +407,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -367,7 +427,7 @@
     "XRPUSD:trend": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -381,6 +441,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -396,7 +461,7 @@
     "XRPUSD:mean_reversion": {
       "cash": 750.0,
       "qty": 327.6501545955522,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -412,14 +477,19 @@
           "time": 1797850799,
           "equity": 998.227757,
           "drawdown": 0.00177224
+        },
+        {
+          "time": 1797854399,
+          "equity": 998.532472,
+          "drawdown": 0.00146753
         }
       ],
       "peak": 1000.0,
-      "drawdown": 0.0017722428784096023,
-      "max_drawdown": 0.0017722428784096023,
+      "drawdown": 0.0014675282346358065,
+      "max_drawdown": 0.0017755193799556812,
       "risk_day": "2026-12-21",
       "day_base": 1000.0,
-      "daily_return": -0.0017722428784096023,
+      "daily_return": -0.0014675282346358065,
       "alert_candle": 1797840000,
       "last_signal": "HOLD",
       "basis": 250.0,
@@ -429,7 +499,7 @@
     "XRPUSD:breakout": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -443,6 +513,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -458,7 +533,7 @@
     "RENDERUSD:trend": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -472,6 +547,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
@@ -487,7 +567,7 @@
     "RENDERUSD:mean_reversion": {
       "cash": 750.0,
       "qty": 241.8471679945247,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -503,14 +583,19 @@
           "time": 1797850799,
           "equity": 997.6515,
           "drawdown": 0.0023485
+        },
+        {
+          "time": 1797854399,
+          "equity": 998.135194,
+          "drawdown": 0.00186481
         }
       ],
       "peak": 1000.0,
-      "drawdown": 0.0023484999736067547,
+      "drawdown": 0.0018648056376177058,
       "max_drawdown": 0.0023484999736067547,
       "risk_day": "2026-12-21",
       "day_base": 1000.0,
-      "daily_return": -0.0023484999736067547,
+      "daily_return": -0.0018648056376177058,
       "alert_candle": 1797840000,
       "last_signal": "HOLD",
       "basis": 250.0,
@@ -520,7 +605,7 @@
     "RENDERUSD:breakout": {
       "cash": 1000,
       "qty": 0,
-      "last": 1797847200,
+      "last": 1797850800,
       "history": [
         {
           "time": 1797843599,
@@ -534,6 +619,11 @@
         },
         {
           "time": 1797850799,
+          "equity": 1000.0,
+          "drawdown": 0
+        },
+        {
+          "time": 1797854399,
           "equity": 1000.0,
           "drawdown": 0
         }
