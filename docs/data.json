@@ -1,5 +1,5 @@
 {
-  "updated": 1797844556,
+  "updated": 1797846207,
   "markets": [
     {
       "symbol": "XBTUSD",
@@ -8,7 +8,7 @@
       "accounts": [
         {
           "strategy": "trend",
-          "signal": "EXIT",
+          "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
@@ -22,7 +22,7 @@
         },
         {
           "strategy": "breakout",
-          "signal": "EXIT",
+          "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
@@ -36,7 +36,7 @@
       "accounts": [
         {
           "strategy": "trend",
-          "signal": "EXIT",
+          "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
@@ -50,7 +50,7 @@
         },
         {
           "strategy": "breakout",
-          "signal": "EXIT",
+          "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
@@ -64,7 +64,7 @@
       "accounts": [
         {
           "strategy": "trend",
-          "signal": "EXIT",
+          "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0
@@ -78,7 +78,91 @@
         },
         {
           "strategy": "breakout",
-          "signal": "EXIT",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        }
+      ]
+    },
+    {
+      "symbol": "BNBUSD",
+      "price": 441.13,
+      "candle": 1797840000,
+      "accounts": [
+        {
+          "strategy": "trend",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "mean_reversion",
+          "signal": "BUY",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "breakout",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        }
+      ]
+    },
+    {
+      "symbol": "XRPUSD",
+      "price": 0.7601,
+      "candle": 1797840000,
+      "accounts": [
+        {
+          "strategy": "trend",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "mean_reversion",
+          "signal": "BUY",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "breakout",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        }
+      ]
+    },
+    {
+      "symbol": "RENDERUSD",
+      "price": 1.029,
+      "candle": 1797840000,
+      "accounts": [
+        {
+          "strategy": "trend",
+          "signal": "HOLD",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "mean_reversion",
+          "signal": "BUY",
+          "equity": 1000.0,
+          "cash": 1000,
+          "qty": 0
+        },
+        {
+          "strategy": "breakout",
+          "signal": "HOLD",
           "equity": 1000.0,
           "cash": 1000,
           "qty": 0

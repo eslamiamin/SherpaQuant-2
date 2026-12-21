@@ -44,7 +44,53 @@
       "cash": 1000,
       "qty": 0,
       "last": 1797840000
+    },
+    "BNBUSD:trend": {
+      "cash": 1000,
+      "qty": 0,
+      "last": 1797840000
+    },
+    "BNBUSD:mean_reversion": {
+      "cash": 1000,
+      "qty": 0,
+      "last": 1797840000
+    },
+    "BNBUSD:breakout": {
+      "cash": 1000,
+      "qty": 0,
+      "last": 1797840000
+    },
+    "XRPUSD:trend": {
+      "cash": 1000,
+      "qty": 0,
+      "last": 1797840000
+    },
+    "XRPUSD:mean_reversion": {
+      "cash": 1000,
+      "qty": 0,
+      "last": 1797840000
+    },
+    "XRPUSD:breakout": {
+      "cash": 1000,
+      "qty": 0,
+      "last": 1797840000
+    },
+    "RENDERUSD:trend": {
+      "cash": 1000,
+      "qty": 0,
+      "last": 1797840000
+    },
+    "RENDERUSD:mean_reversion": {
+      "cash": 1000,
+      "qty": 0,
+      "last": 1797840000
+    },
+    "RENDERUSD:breakout": {
+      "cash": 1000,
+      "qty": 0,
+      "last": 1797840000
     }
   },
-  "trades": []
+  "trades": [],
+  "report_day": "2026-12-21"
 }
