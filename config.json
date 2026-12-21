@@ -1,1 +1,26 @@
-{"crypto":["XBTUSD","ETHUSD","SOLUSD"],"initial_cash":1000,"fee":0.0026,"slippage":0.001,"markets":{"crypto":true,"tether_toman":false,"forex":false}}
+{
+  "crypto": [
+    "XBTUSD",
+    "ETHUSD",
+    "SOLUSD",
+    "BNBUSD",
+    "XRPUSD",
+    "RENDERUSD"
+  ],
+  "initial_cash": 1000,
+  "fee": 0.0026,
+  "slippage": 0.001,
+  "markets": {
+    "crypto": true,
+    "tether_toman": false,
+    "forex": false
+  },
+  "planned_forex": [
+    "EUR/USD",
+    "GBP/USD",
+    "USD/JPY"
+  ],
+  "planned_tether": [
+    "USDT/TMN"
+  ]
+}
