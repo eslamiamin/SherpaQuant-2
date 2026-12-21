@@ -7,7 +7,7 @@ STATE=ROOT/'storage/state.json'
 OUT=ROOT/'docs/data.json'
 RISK=CFG['risk']
 FEE=CFG['fee']; SLIP=CFG['slippage']
-VERSION='2.0.0-alpha.3'
+VERSION='2.0.0-alpha.4'
 
 def utc_day(stamp):
     return datetime.datetime.fromtimestamp(stamp,datetime.timezone.utc).date().isoformat()
@@ -86,12 +86,12 @@ def update_risk(a,mark,stamp,record=True):
 
 def blocked(a): return bool(a.get('halted') or (a.get('risk_day') and a.get('day_halted')==a['risk_day']))
 
-def process(bars,account,strategy):
+def process(bars,account,strategy,decision_fn=None):
     trades=[]
     for i in range(60,len(bars)):
         stamp,op,hi,lo,close=bars[i]
         if stamp<=account['last']: continue
-        vol=atr(bars[:i]); side=decisions([b[4] for b in bars[:i]])[strategy]
+        prior=bars[i-60:i]; vol=atr(prior); side=(decision_fn or decisions)([b[4] for b in prior])[strategy]
         update_risk(account,op,stamp,False)
         # Migration: protect existing exposure from the first newly processed bar.
         if account['qty'] and ('stop' not in account or 'target' not in account):
