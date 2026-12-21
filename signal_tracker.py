@@ -60,11 +60,11 @@ def run():
     state['records']=records={k:r for k,r in records.items() if now-r['observed']<=120*86400}
     rows=summarize(records); day=utc_day(now)
     if state.get('report_day')!=day:
-        lines=['SHERPA | Forward setup study (research only)',f'Observed BUY snapshots: {len(records)}']
+        lines=['SHERPA | ارزیابی آینده‌نگر سیگنال‌ها (صرفاً تحقیقاتی)',f'موقعیت‌های خرید مشاهده‌شده: {len(records)}']
         for h in HORIZONS:
             vals=[r['outcomes'][str(h)]['net_return'] for r in records.values() if r['outcomes'].get(str(h),{}).get('status')=='EVALUATED']
-            lines.append(f'{h}h: {len(vals)} evaluated'+(f' | positive after costs: {sum(v>0 for v in vals)/len(vals):.1%}' if vals else ' | awaiting outcomes'))
-        lines.append('Overlapping observations are not independent trades. No execution access.')
+            lines.append(f'{h} ساعت: {len(vals)} ارزیابی‌شده'+(f' | مثبت پس از هزینه: {sum(v>0 for v in vals)/len(vals):.1%}' if vals else ' | در انتظار نتیجه'))
+        lines.append('مشاهدات هم‌پوشان، معاملات مستقل نیستند. این بخش دسترسی اجرای معامله ندارد.')
         if notify('\n'.join(lines),False): state['report_day']=day
     save(LEDGER,state); save(REPORT,{'updated':now,'version':'alpha.8','observations':len(records),'rows':rows,'errors':errors,'recent':sorted(records.values(),key=lambda r:r['observed'],reverse=True)[:30]})
 if __name__=='__main__': run()
