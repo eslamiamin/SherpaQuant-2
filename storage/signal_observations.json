@@ -1,4 +1,93 @@
 {
-  "records": {},
+  "records": {
+    "XBTUSD:trend:1797969600": {
+      "symbol": "XBTUSD",
+      "strategy": "trend",
+      "source_candle": 1797969600,
+      "observed": 1797976483,
+      "entry_bar": 1797976800,
+      "reference": 47005.4,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "XBTUSD:breakout:1797969600": {
+      "symbol": "XBTUSD",
+      "strategy": "breakout",
+      "source_candle": 1797969600,
+      "observed": 1797976483,
+      "entry_bar": 1797976800,
+      "reference": 47005.4,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "ETHUSD:breakout:1797969600": {
+      "symbol": "ETHUSD",
+      "strategy": "breakout",
+      "source_candle": 1797969600,
+      "observed": 1797976483,
+      "entry_bar": 1797976800,
+      "reference": 1524.0,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "SOLUSD:breakout:1797969600": {
+      "symbol": "SOLUSD",
+      "strategy": "breakout",
+      "source_candle": 1797969600,
+      "observed": 1797976483,
+      "entry_bar": 1797976800,
+      "reference": 59.83,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "BNBUSD:trend:1797969600": {
+      "symbol": "BNBUSD",
+      "strategy": "trend",
+      "source_candle": 1797969600,
+      "observed": 1797976483,
+      "entry_bar": 1797976800,
+      "reference": 454.38,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "BNBUSD:breakout:1797969600": {
+      "symbol": "BNBUSD",
+      "strategy": "breakout",
+      "source_candle": 1797969600,
+      "observed": 1797976483,
+      "entry_bar": 1797976800,
+      "reference": 454.38,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "XRPUSD:breakout:1797969600": {
+      "symbol": "XRPUSD",
+      "strategy": "breakout",
+      "source_candle": 1797969600,
+      "observed": 1797976483,
+      "entry_bar": 1797976800,
+      "reference": 0.76804,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "RENDERUSD:breakout:1797969600": {
+      "symbol": "RENDERUSD",
+      "strategy": "breakout",
+      "source_candle": 1797969600,
+      "observed": 1797976483,
+      "entry_bar": 1797976800,
+      "reference": 1.018,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    }
+  },
   "report_day": "2026-12-22"
 }
