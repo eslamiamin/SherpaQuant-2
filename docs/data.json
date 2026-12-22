@@ -1,11 +1,11 @@
 {
   "version": "2.0.0-beta.2",
-  "updated": 1797929173,
+  "updated": 1797942986,
   "markets": [
     {
       "symbol": "XBTUSD",
-      "price": 44908.6,
-      "candle": 1797922800,
+      "price": 45223.2,
+      "candle": 1797937200,
       "accounts": [
         {
           "strategy": "trend",
@@ -138,6 +138,26 @@
             },
             {
               "time": 1797926399,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -276,6 +296,26 @@
               "time": 1797926399,
               "equity": 994.694303,
               "drawdown": 0.0053057
+            },
+            {
+              "time": 1797929999,
+              "equity": 994.694303,
+              "drawdown": 0.0053057
+            },
+            {
+              "time": 1797933599,
+              "equity": 994.694303,
+              "drawdown": 0.0053057
+            },
+            {
+              "time": 1797937199,
+              "equity": 994.694303,
+              "drawdown": 0.0053057
+            },
+            {
+              "time": 1797940799,
+              "equity": 994.694303,
+              "drawdown": 0.0053057
             }
           ]
         },
@@ -412,6 +452,26 @@
               "time": 1797926399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -419,8 +479,8 @@
     },
     {
       "symbol": "ETHUSD",
-      "price": 1451.46,
-      "candle": 1797922800,
+      "price": 1465.96,
+      "candle": 1797937200,
       "accounts": [
         {
           "strategy": "trend",
@@ -553,6 +613,26 @@
             },
             {
               "time": 1797926399,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -691,6 +771,26 @@
               "time": 1797926399,
               "equity": 994.129597,
               "drawdown": 0.00614069
+            },
+            {
+              "time": 1797929999,
+              "equity": 994.129597,
+              "drawdown": 0.00614069
+            },
+            {
+              "time": 1797933599,
+              "equity": 994.129597,
+              "drawdown": 0.00614069
+            },
+            {
+              "time": 1797937199,
+              "equity": 994.129597,
+              "drawdown": 0.00614069
+            },
+            {
+              "time": 1797940799,
+              "equity": 994.129597,
+              "drawdown": 0.00614069
             }
           ]
         },
@@ -827,6 +927,26 @@
               "time": 1797926399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -834,8 +954,8 @@
     },
     {
       "symbol": "SOLUSD",
-      "price": 56.96,
-      "candle": 1797922800,
+      "price": 57.31,
+      "candle": 1797937200,
       "accounts": [
         {
           "strategy": "trend",
@@ -968,6 +1088,26 @@
             },
             {
               "time": 1797926399,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -1106,6 +1246,26 @@
               "time": 1797926399,
               "equity": 994.26754,
               "drawdown": 0.00573246
+            },
+            {
+              "time": 1797929999,
+              "equity": 994.26754,
+              "drawdown": 0.00573246
+            },
+            {
+              "time": 1797933599,
+              "equity": 994.26754,
+              "drawdown": 0.00573246
+            },
+            {
+              "time": 1797937199,
+              "equity": 994.26754,
+              "drawdown": 0.00573246
+            },
+            {
+              "time": 1797940799,
+              "equity": 994.26754,
+              "drawdown": 0.00573246
             }
           ]
         },
@@ -1242,6 +1402,26 @@
               "time": 1797926399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -1249,8 +1429,8 @@
     },
     {
       "symbol": "BNBUSD",
-      "price": 439.28,
-      "candle": 1797922800,
+      "price": 441.95,
+      "candle": 1797937200,
       "accounts": [
         {
           "strategy": "trend",
@@ -1383,6 +1563,26 @@
             },
             {
               "time": 1797926399,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -1521,6 +1721,26 @@
               "time": 1797926399,
               "equity": 995.583417,
               "drawdown": 0.00452856
+            },
+            {
+              "time": 1797929999,
+              "equity": 995.583417,
+              "drawdown": 0.00452856
+            },
+            {
+              "time": 1797933599,
+              "equity": 995.583417,
+              "drawdown": 0.00452856
+            },
+            {
+              "time": 1797937199,
+              "equity": 995.583417,
+              "drawdown": 0.00452856
+            },
+            {
+              "time": 1797940799,
+              "equity": 995.583417,
+              "drawdown": 0.00452856
             }
           ]
         },
@@ -1657,6 +1877,26 @@
               "time": 1797926399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -1664,8 +1904,8 @@
     },
     {
       "symbol": "XRPUSD",
-      "price": 0.7416,
-      "candle": 1797922800,
+      "price": 0.74308,
+      "candle": 1797937200,
       "accounts": [
         {
           "strategy": "trend",
@@ -1798,6 +2038,26 @@
             },
             {
               "time": 1797926399,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -1936,6 +2196,26 @@
               "time": 1797926399,
               "equity": 994.708058,
               "drawdown": 0.00529194
+            },
+            {
+              "time": 1797929999,
+              "equity": 994.708058,
+              "drawdown": 0.00529194
+            },
+            {
+              "time": 1797933599,
+              "equity": 994.708058,
+              "drawdown": 0.00529194
+            },
+            {
+              "time": 1797937199,
+              "equity": 994.708058,
+              "drawdown": 0.00529194
+            },
+            {
+              "time": 1797940799,
+              "equity": 994.708058,
+              "drawdown": 0.00529194
             }
           ]
         },
@@ -2072,6 +2352,26 @@
               "time": 1797926399,
               "equity": 1000.0,
               "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
+              "equity": 1000.0,
+              "drawdown": 0
             }
           ]
         }
@@ -2079,8 +2379,8 @@
     },
     {
       "symbol": "RENDERUSD",
-      "price": 0.985,
-      "candle": 1797922800,
+      "price": 0.983,
+      "candle": 1797937200,
       "accounts": [
         {
           "strategy": "trend",
@@ -2213,6 +2513,26 @@
             },
             {
               "time": 1797926399,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
               "equity": 1000.0,
               "drawdown": 0
             }
@@ -2351,6 +2671,26 @@
               "time": 1797926399,
               "equity": 994.426907,
               "drawdown": 0.00557309
+            },
+            {
+              "time": 1797929999,
+              "equity": 994.426907,
+              "drawdown": 0.00557309
+            },
+            {
+              "time": 1797933599,
+              "equity": 994.426907,
+              "drawdown": 0.00557309
+            },
+            {
+              "time": 1797937199,
+              "equity": 994.426907,
+              "drawdown": 0.00557309
+            },
+            {
+              "time": 1797940799,
+              "equity": 994.426907,
+              "drawdown": 0.00557309
             }
           ]
         },
@@ -2485,6 +2825,26 @@
             },
             {
               "time": 1797926399,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797929999,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797933599,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797937199,
+              "equity": 1000.0,
+              "drawdown": 0
+            },
+            {
+              "time": 1797940799,
               "equity": 1000.0,
               "drawdown": 0
             }
