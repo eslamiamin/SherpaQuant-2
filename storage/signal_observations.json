@@ -9,7 +9,16 @@
       "reference": 47005.4,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.023807162123959502,
+          "entry_open": 47978.9,
+          "exit_close": 47175.1,
+          "mfe": 0.031703519672189096,
+          "mae": -0.019779528084220344
+        }
+      }
     },
     "XBTUSD:breakout:1797969600": {
       "symbol": "XBTUSD",
@@ -20,7 +29,16 @@
       "reference": 47005.4,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.023807162123959502,
+          "entry_open": 47978.9,
+          "exit_close": 47175.1,
+          "mfe": 0.031703519672189096,
+          "mae": -0.019779528084220344
+        }
+      }
     },
     "ETHUSD:breakout:1797969600": {
       "symbol": "ETHUSD",
@@ -31,7 +49,16 @@
       "reference": 1524.0,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.0239620557488327,
+          "entry_open": 1548.86,
+          "exit_close": 1522.67,
+          "mfe": 0.023184793977506057,
+          "mae": -0.021648179951706426
+        }
+      }
     },
     "SOLUSD:breakout:1797969600": {
       "symbol": "SOLUSD",
@@ -42,7 +69,16 @@
       "reference": 59.83,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.043716901857762336,
+          "entry_open": 61.13,
+          "exit_close": 58.88,
+          "mfe": 0.021429739898576772,
+          "mae": -0.04089645018812371
+        }
+      }
     },
     "BNBUSD:trend:1797969600": {
       "symbol": "BNBUSD",
@@ -53,7 +89,16 @@
       "reference": 454.38,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.02448875838443365,
+          "entry_open": 461.59,
+          "exit_close": 453.54,
+          "mfe": 0.020797677592668817,
+          "mae": -0.019887779197989452
+        }
+      }
     },
     "BNBUSD:breakout:1797969600": {
       "symbol": "BNBUSD",
@@ -64,7 +109,16 @@
       "reference": 454.38,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.02448875838443365,
+          "entry_open": 461.59,
+          "exit_close": 453.54,
+          "mfe": 0.020797677592668817,
+          "mae": -0.019887779197989452
+        }
+      }
     },
     "XRPUSD:breakout:1797969600": {
       "symbol": "XRPUSD",
@@ -75,7 +129,16 @@
       "reference": 0.76804,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.02926281524452834,
+          "entry_open": 0.78478,
+          "exit_close": 0.76732,
+          "mfe": 0.019393970284665718,
+          "mae": -0.02593083411911612
+        }
+      }
     },
     "RENDERUSD:breakout:1797969600": {
       "symbol": "RENDERUSD",
@@ -86,8 +149,39 @@
       "reference": 1.018,
       "fee": 0.0026,
       "slippage": 0.001,
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.04049045793530237,
+          "entry_open": 1.043,
+          "exit_close": 1.008,
+          "mfe": 0.028763183125599223,
+          "mae": -0.03643336529242569
+        }
+      }
+    },
+    "SOLUSD:trend:1797987600": {
+      "symbol": "SOLUSD",
+      "strategy": "trend",
+      "source_candle": 1797987600,
+      "observed": 1797992020,
+      "entry_bar": 1797994800,
+      "reference": 58.88,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "BNBUSD:trend:1797987600": {
+      "symbol": "BNBUSD",
+      "strategy": "trend",
+      "source_candle": 1797987600,
+      "observed": 1797992020,
+      "entry_bar": 1797994800,
+      "reference": 453.54,
+      "fee": 0.0026,
+      "slippage": 0.001,
       "outcomes": {}
     }
   },
-  "report_day": "2026-12-22"
+  "report_day": "2026-12-23"
 }
