@@ -169,7 +169,16 @@
       "reference": 58.88,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.013579482427574008,
+          "entry_open": 58.9,
+          "exit_close": 58.52,
+          "mfe": 0.0010186757215620013,
+          "mae": -0.013073005093378498
+        }
+      }
     },
     "BNBUSD:trend:1797987600": {
       "symbol": "BNBUSD",
@@ -180,7 +189,16 @@
       "reference": 453.54,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.011328237427408627,
+          "entry_open": 451.71,
+          "exit_close": 449.82,
+          "mfe": 0.000907661995528164,
+          "mae": -0.009408691417059578
+        }
+      }
     }
   },
   "report_day": "2026-12-23"
