@@ -1,5 +1,5 @@
 {
-  "updated": 1798046004,
+  "updated": 1798066284,
   "version": "alpha.8",
   "observations": 10,
   "rows": [
@@ -16,11 +16,11 @@
           "mean_return": -0.02448875838443365
         },
         "24": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 0,
+          "positive_rate": 0.0,
+          "mean_return": -0.025327602553040784
         }
       }
     },
@@ -37,11 +37,11 @@
           "mean_return": -0.01790849790592114
         },
         "24": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 2,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 1,
+          "positive_rate": 0.0,
+          "mean_return": -0.025327602553040784
         }
       }
     },
@@ -58,11 +58,11 @@
           "mean_return": -0.0239620557488327
         },
         "24": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 0,
+          "positive_rate": 0.0,
+          "mean_return": -0.02720553726348196
         }
       }
     },
@@ -79,11 +79,11 @@
           "mean_return": -0.04049045793530237
         },
         "24": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 0,
+          "positive_rate": 0.0,
+          "mean_return": -0.030019619678644416
         }
       }
     },
@@ -100,11 +100,11 @@
           "mean_return": -0.043716901857762336
         },
         "24": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 0,
+          "positive_rate": 0.0,
+          "mean_return": -0.04469137512353227
         }
       }
     },
@@ -142,11 +142,11 @@
           "mean_return": -0.023807162123959502
         },
         "24": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 0,
+          "positive_rate": 0.0,
+          "mean_return": -0.029226650460809633
         }
       }
     },
@@ -163,11 +163,11 @@
           "mean_return": -0.023807162123959502
         },
         "24": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 0,
+          "positive_rate": 0.0,
+          "mean_return": -0.029226650460809633
         }
       }
     },
@@ -184,11 +184,11 @@
           "mean_return": -0.02926281524452834
         },
         "24": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 0,
+          "positive_rate": 0.0,
+          "mean_return": -0.02611271412629712
         }
       }
     }
@@ -252,6 +252,14 @@
           "exit_close": 47175.1,
           "mfe": 0.031703519672189096,
           "mae": -0.019779528084220344
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.029226650460809633,
+          "entry_open": 47978.9,
+          "exit_close": 46913.2,
+          "mfe": 0.031703519672189096,
+          "mae": -0.039679942641452914
         }
       }
     },
@@ -272,6 +280,14 @@
           "exit_close": 47175.1,
           "mfe": 0.031703519672189096,
           "mae": -0.019779528084220344
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.029226650460809633,
+          "entry_open": 47978.9,
+          "exit_close": 46913.2,
+          "mfe": 0.031703519672189096,
+          "mae": -0.039679942641452914
         }
       }
     },
@@ -292,6 +308,14 @@
           "exit_close": 1522.67,
           "mfe": 0.023184793977506057,
           "mae": -0.021648179951706426
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.02720553726348196,
+          "entry_open": 1548.86,
+          "exit_close": 1517.61,
+          "mfe": 0.023184793977506057,
+          "mae": -0.04347068166264212
         }
       }
     },
@@ -312,6 +336,14 @@
           "exit_close": 58.88,
           "mfe": 0.021429739898576772,
           "mae": -0.04089645018812371
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.04469137512353227,
+          "entry_open": 61.13,
+          "exit_close": 58.82,
+          "mfe": 0.021429739898576772,
+          "mae": -0.05365614264681828
         }
       }
     },
@@ -332,6 +364,14 @@
           "exit_close": 453.54,
           "mfe": 0.020797677592668817,
           "mae": -0.019887779197989452
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.025327602553040784,
+          "entry_open": 461.59,
+          "exit_close": 453.15,
+          "mfe": 0.020797677592668817,
+          "mae": -0.03624428605472385
         }
       }
     },
@@ -352,6 +392,14 @@
           "exit_close": 453.54,
           "mfe": 0.020797677592668817,
           "mae": -0.019887779197989452
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.025327602553040784,
+          "entry_open": 461.59,
+          "exit_close": 453.15,
+          "mfe": 0.020797677592668817,
+          "mae": -0.03624428605472385
         }
       }
     },
@@ -372,6 +420,14 @@
           "exit_close": 0.76732,
           "mfe": 0.019393970284665718,
           "mae": -0.02593083411911612
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.02611271412629712,
+          "entry_open": 0.78478,
+          "exit_close": 0.76981,
+          "mfe": 0.019393970284665718,
+          "mae": -0.040622849715843956
         }
       }
     },
@@ -392,6 +448,14 @@
           "exit_close": 1.008,
           "mfe": 0.028763183125599223,
           "mae": -0.03643336529242569
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.030019619678644416,
+          "entry_open": 1.043,
+          "exit_close": 1.019,
+          "mfe": 0.028763183125599223,
+          "mae": -0.0508149568552253
         }
       }
     }
