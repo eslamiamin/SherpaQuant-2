@@ -1,5 +1,5 @@
 {
-  "updated": 1798066284,
+  "updated": 1798081944,
   "version": "alpha.8",
   "observations": 10,
   "rows": [
@@ -37,11 +37,11 @@
           "mean_return": -0.01790849790592114
         },
         "24": {
-          "evaluated": 1,
+          "evaluated": 2,
           "missing": 0,
-          "pending": 1,
+          "pending": 0,
           "positive_rate": 0.0,
-          "mean_return": -0.025327602553040784
+          "mean_return": -0.01429472296848111
         }
       }
     },
@@ -121,11 +121,11 @@
           "mean_return": -0.013579482427574008
         },
         "24": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 0,
+          "positive_rate": 0.0,
+          "mean_return": -0.004308612901517406
         }
       }
     },
@@ -212,6 +212,14 @@
           "exit_close": 58.52,
           "mfe": 0.0010186757215620013,
           "mae": -0.013073005093378498
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.004308612901517406,
+          "entry_open": 58.9,
+          "exit_close": 59.07,
+          "mfe": 0.015449915110356649,
+          "mae": -0.017826825127334467
         }
       }
     },
@@ -232,6 +240,14 @@
           "exit_close": 449.82,
           "mfe": 0.000907661995528164,
           "mae": -0.009408691417059578
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.0032618433839214367,
+          "entry_open": 451.71,
+          "exit_close": 453.49,
+          "mfe": 0.00914303424763685,
+          "mae": -0.015164596754554838
         }
       }
     },
