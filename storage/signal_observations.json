@@ -279,6 +279,50 @@
           "mae": -0.015164596754554838
         }
       }
+    },
+    "XBTUSD:trend:1798189200": {
+      "symbol": "XBTUSD",
+      "strategy": "trend",
+      "source_candle": 1798189200,
+      "observed": 1798194010,
+      "entry_bar": 1798196400,
+      "reference": 50344.5,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "ETHUSD:trend:1798189200": {
+      "symbol": "ETHUSD",
+      "strategy": "trend",
+      "source_candle": 1798189200,
+      "observed": 1798194010,
+      "entry_bar": 1798196400,
+      "reference": 1595.96,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "SOLUSD:trend:1798189200": {
+      "symbol": "SOLUSD",
+      "strategy": "trend",
+      "source_candle": 1798189200,
+      "observed": 1798194010,
+      "entry_bar": 1798196400,
+      "reference": 62.02,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "BNBUSD:trend:1798189200": {
+      "symbol": "BNBUSD",
+      "strategy": "trend",
+      "source_candle": 1798189200,
+      "observed": 1798194010,
+      "entry_bar": 1798196400,
+      "reference": 470.78,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
     }
   },
   "report_day": "2026-12-25"
