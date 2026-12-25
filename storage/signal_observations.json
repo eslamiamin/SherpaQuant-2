@@ -289,7 +289,16 @@
       "reference": 50344.5,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.025717301806086557,
+          "entry_open": 50387.8,
+          "exit_close": 49446.7,
+          "mfe": 0.00024212210098473186,
+          "mae": -0.02099516152719505
+        }
+      }
     },
     "ETHUSD:trend:1798189200": {
       "symbol": "ETHUSD",
@@ -300,7 +309,16 @@
       "reference": 1595.96,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.02928625329917156,
+          "entry_open": 1611.0,
+          "exit_close": 1575.12,
+          "mfe": 0.001731843575419001,
+          "mae": -0.02313469894475484
+        }
+      }
     },
     "SOLUSD:trend:1798189200": {
       "symbol": "SOLUSD",
@@ -311,7 +329,16 @@
       "reference": 62.02,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.027708791890749818,
+          "entry_open": 62.37,
+          "exit_close": 61.08,
+          "mfe": 0.001282667949334737,
+          "mae": -0.021484688151354736
+        }
+      }
     },
     "BNBUSD:trend:1798189200": {
       "symbol": "BNBUSD",
@@ -322,7 +349,16 @@
       "reference": 470.78,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.023438290820962604,
+          "entry_open": 473.09,
+          "exit_close": 465.34,
+          "mfe": 0.0,
+          "mae": -0.016550762011456555
+        }
+      }
     }
   },
   "report_day": "2026-12-25"

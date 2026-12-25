@@ -1,6 +1,6 @@
 {
   "version": "2.0.0-beta.2",
-  "updated": 1798193972,
+  "updated": 1798220445,
   "source": "Kraken closed hourly candles + local archive",
   "mode": "HISTORICAL RESEARCH ONLY",
   "fee_per_side": 0.0026,
@@ -15,15 +15,15 @@
   },
   "markets": [
     {
-      "history_bars": 816,
+      "history_bars": 823,
       "history_start": 1795255200,
-      "history_end": 1798192800,
+      "history_end": 1798218000,
       "development": [
         {
           "strategy": "trend",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 963.6077465593488,
           "net_liquidation": 963.6077465593488,
@@ -36,8 +36,8 @@
           "fees_paid": 22.839918174480903,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2706836253893319,
-          "benchmark_25": -0.06767090634733297,
+          "benchmark_full": -0.2745309521511762,
+          "benchmark_25": -0.06863273803779404,
           "curve": [
             {
               "time": 1795474799,
@@ -1098,14 +1098,26 @@
             {
               "time": 1797375599,
               "equity": 963.607747
+            },
+            {
+              "time": 1797382799,
+              "equity": 963.607747
+            },
+            {
+              "time": 1797389999,
+              "equity": 963.607747
+            },
+            {
+              "time": 1797393599,
+              "equity": 963.607747
             }
           ]
         },
         {
           "strategy": "breakout",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 993.5259678711989,
           "net_liquidation": 993.5259678711989,
@@ -1118,8 +1130,8 @@
           "fees_paid": 16.85502521481897,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2706836253893319,
-          "benchmark_25": -0.06767090634733297,
+          "benchmark_full": -0.2745309521511762,
+          "benchmark_25": -0.06863273803779404,
           "curve": [
             {
               "time": 1795474799,
@@ -2180,14 +2192,26 @@
             {
               "time": 1797375599,
               "equity": 993.525968
+            },
+            {
+              "time": 1797382799,
+              "equity": 993.525968
+            },
+            {
+              "time": 1797389999,
+              "equity": 993.525968
+            },
+            {
+              "time": 1797393599,
+              "equity": 993.525968
             }
           ]
         },
         {
           "strategy": "ema_cross",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 956.602664990243,
           "net_liquidation": 956.602664990243,
@@ -2200,8 +2224,8 @@
           "fees_paid": 18.958048682143666,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2706836253893319,
-          "benchmark_25": -0.06767090634733297,
+          "benchmark_full": -0.2745309521511762,
+          "benchmark_25": -0.06863273803779404,
           "curve": [
             {
               "time": 1795474799,
@@ -3262,14 +3286,26 @@
             {
               "time": 1797375599,
               "equity": 956.602665
+            },
+            {
+              "time": 1797382799,
+              "equity": 956.602665
+            },
+            {
+              "time": 1797389999,
+              "equity": 956.602665
+            },
+            {
+              "time": 1797393599,
+              "equity": 956.602665
             }
           ]
         },
         {
           "strategy": "trend_pullback",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 969.1671656497361,
           "net_liquidation": 969.1671656497361,
@@ -3282,8 +3318,8 @@
           "fees_paid": 19.132922978653557,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2706836253893319,
-          "benchmark_25": -0.06767090634733297,
+          "benchmark_full": -0.2745309521511762,
+          "benchmark_25": -0.06863273803779404,
           "curve": [
             {
               "time": 1795474799,
@@ -4344,6 +4380,18 @@
             {
               "time": 1797375599,
               "equity": 969.167166
+            },
+            {
+              "time": 1797382799,
+              "equity": 969.167166
+            },
+            {
+              "time": 1797389999,
+              "equity": 969.167166
+            },
+            {
+              "time": 1797393599,
+              "equity": 969.167166
             }
           ]
         }
@@ -4351,44 +4399,24 @@
       "holdout": [
         {
           "strategy": "trend",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 998.3150562680505,
-          "net_liquidation": 998.3150562680505,
-          "return": -0.0016849437319494953,
+          "equity": 988.272553283482,
+          "net_liquidation": 987.3849842155296,
+          "return": -0.01261501578447044,
           "max_drawdown": 0.020574517603893838,
-          "closed_trades": 11,
-          "win_rate": 0.5454545454545454,
-          "profit_factor": 0.9371566513242546,
-          "expectancy": -0.15317670290451443,
-          "fees_paid": 14.194522372293413,
-          "open_position": false,
+          "closed_trades": 13,
+          "win_rate": 0.46153846153846156,
+          "profit_factor": 0.6903553920134805,
+          "expectancy": -0.8669333769661066,
+          "fees_paid": 17.400021628625193,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.11067628946422414,
-          "benchmark_25": 0.027669072366056036,
+          "benchmark_full": 0.09824256499693651,
+          "benchmark_25": 0.024560641249234128,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -5276,49 +5304,57 @@
             {
               "time": 1798192799,
               "equity": 998.315056
+            },
+            {
+              "time": 1798196399,
+              "equity": 997.640949
+            },
+            {
+              "time": 1798199999,
+              "equity": 997.268487
+            },
+            {
+              "time": 1798203599,
+              "equity": 996.926158
+            },
+            {
+              "time": 1798207199,
+              "equity": 993.577573
+            },
+            {
+              "time": 1798210799,
+              "equity": 991.214608
+            },
+            {
+              "time": 1798214399,
+              "equity": 988.729866
+            },
+            {
+              "time": 1798217999,
+              "equity": 988.272553
             }
           ]
         },
         {
           "strategy": "breakout",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1002.6952371852278,
-          "net_liquidation": 1001.7886966548874,
-          "return": 0.001788696654887456,
-          "max_drawdown": 0.01052264316728535,
-          "closed_trades": 8,
-          "win_rate": 0.5,
-          "profit_factor": 1.0496216825811184,
-          "expectancy": 0.11607067649656955,
-          "fees_paid": 11.067679832421765,
-          "open_position": true,
+          "equity": 995.8977395526318,
+          "net_liquidation": 995.8977395526318,
+          "return": -0.004102260447368167,
+          "max_drawdown": 0.010939735368215686,
+          "closed_trades": 9,
+          "win_rate": 0.4444444444444444,
+          "profit_factor": 0.8272275770644592,
+          "expectancy": -0.45580671637426917,
+          "fees_paid": 11.70686513449064,
+          "open_position": false,
           "halted": false,
-          "benchmark_full": 0.11067628946422414,
-          "benchmark_25": 0.027669072366056036,
+          "benchmark_full": 0.09824256499693651,
+          "benchmark_25": 0.024560641249234128,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -6206,49 +6242,57 @@
             {
               "time": 1798192799,
               "equity": 1002.695237
+            },
+            {
+              "time": 1798196399,
+              "equity": 1002.910473
+            },
+            {
+              "time": 1798199999,
+              "equity": 1002.533059
+            },
+            {
+              "time": 1798203599,
+              "equity": 1002.186179
+            },
+            {
+              "time": 1798207199,
+              "equity": 999.681433
+            },
+            {
+              "time": 1798210799,
+              "equity": 998.20131
+            },
+            {
+              "time": 1798214399,
+              "equity": 995.89774
+            },
+            {
+              "time": 1798217999,
+              "equity": 995.89774
             }
           ]
         },
         {
           "strategy": "ema_cross",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1000.3422789621227,
-          "net_liquidation": 1000.3422789621227,
-          "return": 0.0003422789621227995,
+          "equity": 990.2793832269613,
+          "net_liquidation": 989.3900118220154,
+          "return": -0.010609988177984642,
           "max_drawdown": 0.019272276558456536,
-          "closed_trades": 12,
-          "win_rate": 0.5,
-          "profit_factor": 1.0110582401870565,
-          "expectancy": 0.028523246843555228,
-          "fees_paid": 15.53495842358757,
-          "open_position": false,
+          "closed_trades": 14,
+          "win_rate": 0.42857142857142855,
+          "profit_factor": 0.7716210463616864,
+          "expectancy": -0.6615982369611199,
+          "fees_paid": 18.746966908441415,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.11067628946422414,
-          "benchmark_25": 0.027669072366056036,
+          "benchmark_full": 0.09824256499693651,
+          "benchmark_25": 0.024560641249234128,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -7136,49 +7180,57 @@
             {
               "time": 1798192799,
               "equity": 1000.342279
+            },
+            {
+              "time": 1798196399,
+              "equity": 999.666803
+            },
+            {
+              "time": 1798199999,
+              "equity": 999.293585
+            },
+            {
+              "time": 1798203599,
+              "equity": 998.950561
+            },
+            {
+              "time": 1798207199,
+              "equity": 995.595176
+            },
+            {
+              "time": 1798210799,
+              "equity": 993.227412
+            },
+            {
+              "time": 1798214399,
+              "equity": 990.737625
+            },
+            {
+              "time": 1798217999,
+              "equity": 990.279383
             }
           ]
         },
         {
           "strategy": "trend_pullback",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 998.3764401927813,
-          "net_liquidation": 998.3764401927813,
-          "return": -0.001623559807218733,
+          "equity": 993.0457978767238,
+          "net_liquidation": 992.1539419506162,
+          "return": -0.007846058049383875,
           "max_drawdown": 0.02166533687453087,
-          "closed_trades": 7,
-          "win_rate": 0.2857142857142857,
-          "profit_factor": 0.9102925663392089,
-          "expectancy": -0.23193711531695677,
-          "fees_paid": 9.005983884165998,
-          "open_position": false,
+          "closed_trades": 8,
+          "win_rate": 0.25,
+          "profit_factor": 0.7172477202047869,
+          "expectancy": -0.8118350672710797,
+          "fees_paid": 10.93528788949538,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.11067628946422414,
-          "benchmark_25": 0.027669072366056036,
+          "benchmark_full": 0.09824256499693651,
+          "benchmark_25": 0.024560641249234128,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -8066,6 +8118,34 @@
             {
               "time": 1798192799,
               "equity": 998.37644
+            },
+            {
+              "time": 1798196399,
+              "equity": 998.37644
+            },
+            {
+              "time": 1798199999,
+              "equity": 998.37644
+            },
+            {
+              "time": 1798203599,
+              "equity": 998.37644
+            },
+            {
+              "time": 1798207199,
+              "equity": 998.37644
+            },
+            {
+              "time": 1798210799,
+              "equity": 996.002063
+            },
+            {
+              "time": 1798214399,
+              "equity": 993.505319
+            },
+            {
+              "time": 1798217999,
+              "equity": 993.045798
             }
           ]
         }
@@ -8073,15 +8153,15 @@
       "symbol": "XBTUSD"
     },
     {
-      "history_bars": 816,
+      "history_bars": 823,
       "history_start": 1795255200,
-      "history_end": 1798192800,
+      "history_end": 1798218000,
       "development": [
         {
           "strategy": "trend",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 940.5949458699703,
           "net_liquidation": 940.5949458699703,
@@ -8094,8 +8174,8 @@
           "fees_paid": 25.039602305713476,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.1921125281918692,
-          "benchmark_25": -0.0480281320479673,
+          "benchmark_full": -0.19230278214583796,
+          "benchmark_25": -0.04807569553645949,
           "curve": [
             {
               "time": 1795474799,
@@ -9156,28 +9236,40 @@
             {
               "time": 1797375599,
               "equity": 940.594946
+            },
+            {
+              "time": 1797382799,
+              "equity": 940.594946
+            },
+            {
+              "time": 1797389999,
+              "equity": 940.594946
+            },
+            {
+              "time": 1797393599,
+              "equity": 940.594946
             }
           ]
         },
         {
           "strategy": "breakout",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
-          "equity": 976.737657268543,
-          "net_liquidation": 975.861750175194,
-          "return": -0.024138249824806057,
-          "max_drawdown": 0.02647467601120468,
-          "closed_trades": 12,
-          "win_rate": 0.16666666666666666,
-          "profit_factor": 0.42427982186904634,
-          "expectancy": -1.8606353073243511,
-          "fees_paid": 16.02012366170183,
-          "open_position": true,
+          "equity": 971.917382505304,
+          "net_liquidation": 971.917382505304,
+          "return": -0.028082617494695983,
+          "max_drawdown": 0.030409600003328707,
+          "closed_trades": 13,
+          "win_rate": 0.15384615384615385,
+          "profit_factor": 0.36945520589768616,
+          "expectancy": -2.1602013457458544,
+          "fees_paid": 16.642265290642253,
+          "open_position": false,
           "halted": false,
-          "benchmark_full": -0.1921125281918692,
-          "benchmark_25": -0.0480281320479673,
+          "benchmark_full": -0.19230278214583796,
+          "benchmark_25": -0.04807569553645949,
           "curve": [
             {
               "time": 1795474799,
@@ -10238,14 +10330,26 @@
             {
               "time": 1797375599,
               "equity": 976.737657
+            },
+            {
+              "time": 1797382799,
+              "equity": 971.917383
+            },
+            {
+              "time": 1797389999,
+              "equity": 971.917383
+            },
+            {
+              "time": 1797393599,
+              "equity": 971.917383
             }
           ]
         },
         {
           "strategy": "ema_cross",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 957.6605293702951,
           "net_liquidation": 957.6605293702951,
@@ -10258,8 +10362,8 @@
           "fees_paid": 26.62242467604169,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.1921125281918692,
-          "benchmark_25": -0.0480281320479673,
+          "benchmark_full": -0.19230278214583796,
+          "benchmark_25": -0.04807569553645949,
           "curve": [
             {
               "time": 1795474799,
@@ -11320,14 +11424,26 @@
             {
               "time": 1797375599,
               "equity": 957.660529
+            },
+            {
+              "time": 1797382799,
+              "equity": 957.660529
+            },
+            {
+              "time": 1797389999,
+              "equity": 957.660529
+            },
+            {
+              "time": 1797393599,
+              "equity": 957.660529
             }
           ]
         },
         {
           "strategy": "trend_pullback",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 964.8714974221755,
           "net_liquidation": 964.8714974221755,
@@ -11340,8 +11456,8 @@
           "fees_paid": 21.667697765270674,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.1921125281918692,
-          "benchmark_25": -0.0480281320479673,
+          "benchmark_full": -0.19230278214583796,
+          "benchmark_25": -0.04807569553645949,
           "curve": [
             {
               "time": 1795474799,
@@ -12402,6 +12518,18 @@
             {
               "time": 1797375599,
               "equity": 964.871497
+            },
+            {
+              "time": 1797382799,
+              "equity": 964.871497
+            },
+            {
+              "time": 1797389999,
+              "equity": 964.871497
+            },
+            {
+              "time": 1797393599,
+              "equity": 964.871497
             }
           ]
         }
@@ -12409,44 +12537,24 @@
       "holdout": [
         {
           "strategy": "trend",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1008.6503432973602,
-          "net_liquidation": 1008.6503432973602,
-          "return": 0.008650343297360141,
+          "equity": 1003.5852218335763,
+          "net_liquidation": 1002.684020395326,
+          "return": 0.0026840203953260033,
           "max_drawdown": 0.02587347306548826,
-          "closed_trades": 14,
-          "win_rate": 0.5,
-          "profit_factor": 1.2256499286410154,
-          "expectancy": 0.6178816640971669,
-          "fees_paid": 18.319489302676978,
-          "open_position": false,
+          "closed_trades": 15,
+          "win_rate": 0.4666666666666667,
+          "profit_factor": 1.095452072881979,
+          "expectancy": 0.2729388206023752,
+          "fees_paid": 20.269835088908906,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.13095296105572873,
-          "benchmark_25": 0.03273824026393218,
+          "benchmark_full": 0.11797702253208531,
+          "benchmark_25": 0.029494255633021327,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -13334,49 +13442,57 @@
             {
               "time": 1798192799,
               "equity": 1008.650343
+            },
+            {
+              "time": 1798196399,
+              "equity": 1010.045265
+            },
+            {
+              "time": 1798199999,
+              "equity": 1009.831156
+            },
+            {
+              "time": 1798203599,
+              "equity": 1009.610749
+            },
+            {
+              "time": 1798207199,
+              "equity": 1006.543947
+            },
+            {
+              "time": 1798210799,
+              "equity": 1004.094082
+            },
+            {
+              "time": 1798214399,
+              "equity": 1002.910331
+            },
+            {
+              "time": 1798217999,
+              "equity": 1003.585222
             }
           ]
         },
         {
           "strategy": "breakout",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 998.0238352950126,
-          "net_liquidation": 997.1272178108343,
-          "return": -0.002872782189165757,
+          "equity": 993.7922079607249,
+          "net_liquidation": 993.7922079607249,
+          "return": -0.0062077920392751285,
           "max_drawdown": 0.013081565244906446,
-          "closed_trades": 10,
-          "win_rate": 0.4,
-          "profit_factor": 0.9463057162451863,
-          "expectancy": -0.16221119282488133,
-          "fees_paid": 13.62082812996233,
-          "open_position": true,
+          "closed_trades": 11,
+          "win_rate": 0.36363636363636365,
+          "profit_factor": 0.8215937520329316,
+          "expectancy": -0.5643447308431617,
+          "fees_paid": 14.259511565853618,
+          "open_position": false,
           "halted": false,
-          "benchmark_full": 0.13095296105572873,
-          "benchmark_25": 0.03273824026393218,
+          "benchmark_full": 0.11797702253208531,
+          "benchmark_25": 0.029494255633021327,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -14264,49 +14380,57 @@
             {
               "time": 1798192799,
               "equity": 998.023835
+            },
+            {
+              "time": 1798196399,
+              "equity": 1000.305473
+            },
+            {
+              "time": 1798199999,
+              "equity": 1000.093082
+            },
+            {
+              "time": 1798203599,
+              "equity": 999.874445
+            },
+            {
+              "time": 1798207199,
+              "equity": 996.832261
+            },
+            {
+              "time": 1798210799,
+              "equity": 993.792208
+            },
+            {
+              "time": 1798214399,
+              "equity": 993.792208
+            },
+            {
+              "time": 1798217999,
+              "equity": 993.792208
             }
           ]
         },
         {
           "strategy": "ema_cross",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1000.4433704021543,
-          "net_liquidation": 1000.4433704021543,
-          "return": 0.00044337040215425283,
+          "equity": 995.4194617479832,
+          "net_liquidation": 994.5255930150912,
+          "return": -0.005474406984908753,
           "max_drawdown": 0.030735445886106216,
-          "closed_trades": 14,
-          "win_rate": 0.42857142857142855,
-          "profit_factor": 1.0102763261802643,
-          "expectancy": 0.031669314439603066,
-          "fees_paid": 18.209345293126027,
-          "open_position": false,
+          "closed_trades": 15,
+          "win_rate": 0.4,
+          "profit_factor": 0.9144885844549844,
+          "expectancy": -0.27172121099375773,
+          "fees_paid": 20.14382191804725,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.13095296105572873,
-          "benchmark_25": 0.03273824026393218,
+          "benchmark_full": 0.11797702253208531,
+          "benchmark_25": 0.029494255633021327,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -15194,49 +15318,57 @@
             {
               "time": 1798192799,
               "equity": 1000.44337
+            },
+            {
+              "time": 1798196399,
+              "equity": 1001.826943
+            },
+            {
+              "time": 1798199999,
+              "equity": 1001.614575
+            },
+            {
+              "time": 1798203599,
+              "equity": 1001.395962
+            },
+            {
+              "time": 1798207199,
+              "equity": 998.354113
+            },
+            {
+              "time": 1798210799,
+              "equity": 995.924182
+            },
+            {
+              "time": 1798214399,
+              "equity": 994.750062
+            },
+            {
+              "time": 1798217999,
+              "equity": 995.419462
             }
           ]
         },
         {
           "strategy": "trend_pullback",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1001.2501945243046,
-          "net_liquidation": 1001.2501945243046,
-          "return": 0.0012501945243046375,
+          "equity": 1000.7427752903741,
+          "net_liquidation": 999.8441263178809,
+          "return": -0.000155873682119112,
           "max_drawdown": 0.018536874538455983,
           "closed_trades": 7,
           "win_rate": 0.42857142857142855,
           "profit_factor": 1.0573056539939059,
           "expectancy": 0.1785992177577782,
-          "fees_paid": 9.10074665452093,
-          "open_position": false,
+          "fees_paid": 9.749871556217318,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.13095296105572873,
-          "benchmark_25": 0.03273824026393218,
+          "benchmark_full": 0.11797702253208531,
+          "benchmark_25": 0.029494255633021327,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -16124,6 +16256,34 @@
             {
               "time": 1798192799,
               "equity": 1001.250195
+            },
+            {
+              "time": 1798196399,
+              "equity": 1001.250195
+            },
+            {
+              "time": 1798199999,
+              "equity": 1001.250195
+            },
+            {
+              "time": 1798203599,
+              "equity": 1001.250195
+            },
+            {
+              "time": 1798207199,
+              "equity": 1001.250195
+            },
+            {
+              "time": 1798210799,
+              "equity": 1001.250195
+            },
+            {
+              "time": 1798214399,
+              "equity": 1000.069796
+            },
+            {
+              "time": 1798217999,
+              "equity": 1000.742775
             }
           ]
         }
@@ -16131,15 +16291,15 @@
       "symbol": "ETHUSD"
     },
     {
-      "history_bars": 816,
+      "history_bars": 823,
       "history_start": 1795255200,
-      "history_end": 1798192800,
+      "history_end": 1798218000,
       "development": [
         {
           "strategy": "trend",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 959.8516457107771,
           "net_liquidation": 959.8516457107771,
@@ -16152,8 +16312,8 @@
           "fees_paid": 21.487248687549503,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.23623502477026304,
-          "benchmark_25": -0.05905875619256576,
+          "benchmark_full": -0.23472533658921602,
+          "benchmark_25": -0.058681334147304004,
           "curve": [
             {
               "time": 1795474799,
@@ -17214,14 +17374,26 @@
             {
               "time": 1797375599,
               "equity": 959.851646
+            },
+            {
+              "time": 1797382799,
+              "equity": 959.851646
+            },
+            {
+              "time": 1797389999,
+              "equity": 959.851646
+            },
+            {
+              "time": 1797393599,
+              "equity": 959.851646
             }
           ]
         },
         {
           "strategy": "breakout",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 977.0350153940383,
           "net_liquidation": 977.0350153940383,
@@ -17234,8 +17406,8 @@
           "fees_paid": 16.526330448390834,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.23623502477026304,
-          "benchmark_25": -0.05905875619256576,
+          "benchmark_full": -0.23472533658921602,
+          "benchmark_25": -0.058681334147304004,
           "curve": [
             {
               "time": 1795474799,
@@ -18296,14 +18468,26 @@
             {
               "time": 1797375599,
               "equity": 977.035015
+            },
+            {
+              "time": 1797382799,
+              "equity": 977.035015
+            },
+            {
+              "time": 1797389999,
+              "equity": 977.035015
+            },
+            {
+              "time": 1797393599,
+              "equity": 977.035015
             }
           ]
         },
         {
           "strategy": "ema_cross",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 956.6620546884735,
           "net_liquidation": 956.6620546884735,
@@ -18316,8 +18500,8 @@
           "fees_paid": 25.507303969053076,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.23623502477026304,
-          "benchmark_25": -0.05905875619256576,
+          "benchmark_full": -0.23472533658921602,
+          "benchmark_25": -0.058681334147304004,
           "curve": [
             {
               "time": 1795474799,
@@ -19378,14 +19562,26 @@
             {
               "time": 1797375599,
               "equity": 956.662055
+            },
+            {
+              "time": 1797382799,
+              "equity": 956.662055
+            },
+            {
+              "time": 1797389999,
+              "equity": 956.662055
+            },
+            {
+              "time": 1797393599,
+              "equity": 956.662055
             }
           ]
         },
         {
           "strategy": "trend_pullback",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 945.08333879032,
           "net_liquidation": 945.08333879032,
@@ -19398,8 +19594,8 @@
           "fees_paid": 23.89166470604061,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.23623502477026304,
-          "benchmark_25": -0.05905875619256576,
+          "benchmark_full": -0.23472533658921602,
+          "benchmark_25": -0.058681334147304004,
           "curve": [
             {
               "time": 1795474799,
@@ -20460,6 +20656,18 @@
             {
               "time": 1797375599,
               "equity": 945.083339
+            },
+            {
+              "time": 1797382799,
+              "equity": 945.083339
+            },
+            {
+              "time": 1797389999,
+              "equity": 945.083339
+            },
+            {
+              "time": 1797393599,
+              "equity": 945.083339
             }
           ]
         }
@@ -20467,44 +20675,24 @@
       "holdout": [
         {
           "strategy": "trend",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 990.1841635344975,
-          "net_liquidation": 990.1841635344975,
-          "return": -0.009815836465502437,
+          "equity": 980.6269316007608,
+          "net_liquidation": 979.7467314661554,
+          "return": -0.02025326853384457,
           "max_drawdown": 0.02972427088220564,
-          "closed_trades": 12,
-          "win_rate": 0.3333333333333333,
-          "profit_factor": 0.7434338320127739,
-          "expectancy": -0.8179863721252024,
-          "fees_paid": 15.439204844321965,
-          "open_position": false,
+          "closed_trades": 14,
+          "win_rate": 0.2857142857142857,
+          "profit_factor": 0.6029085189962072,
+          "expectancy": -1.3380777880526256,
+          "fees_paid": 18.620695652511078,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.10627127101412204,
-          "benchmark_25": 0.02656781775353051,
+          "benchmark_full": 0.08610910598137567,
+          "benchmark_25": 0.021527276495343917,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -21392,49 +21580,57 @@
             {
               "time": 1798192799,
               "equity": 990.184164
+            },
+            {
+              "time": 1798196399,
+              "equity": 990.488482
+            },
+            {
+              "time": 1798199999,
+              "equity": 990.56801
+            },
+            {
+              "time": 1798203599,
+              "equity": 990.051076
+            },
+            {
+              "time": 1798207199,
+              "equity": 985.622981
+            },
+            {
+              "time": 1798210799,
+              "equity": 982.586868
+            },
+            {
+              "time": 1798214399,
+              "equity": 981.266911
+            },
+            {
+              "time": 1798217999,
+              "equity": 980.626932
             }
           ]
         },
         {
           "strategy": "breakout",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 996.7004965857762,
-          "net_liquidation": 995.8003190072992,
-          "return": -0.004199680992700738,
-          "max_drawdown": 0.014119529329126301,
-          "closed_trades": 10,
-          "win_rate": 0.4,
-          "profit_factor": 0.843303654556515,
-          "expectancy": -0.47060699613878115,
-          "fees_paid": 13.629412461219424,
-          "open_position": true,
+          "equity": 991.9811739266088,
+          "net_liquidation": 991.9811739266088,
+          "return": -0.008018826073391216,
+          "max_drawdown": 0.014724808630942499,
+          "closed_trades": 11,
+          "win_rate": 0.36363636363636365,
+          "profit_factor": 0.7595252355425657,
+          "expectancy": -0.7289841884901307,
+          "fees_paid": 14.269404328708786,
+          "open_position": false,
           "halted": false,
-          "benchmark_full": 0.10627127101412204,
-          "benchmark_25": 0.02656781775353051,
+          "benchmark_full": 0.08610910598137567,
+          "benchmark_25": 0.021527276495343917,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -22322,49 +22518,57 @@
             {
               "time": 1798192799,
               "equity": 996.700497
+            },
+            {
+              "time": 1798196399,
+              "equity": 997.951243
+            },
+            {
+              "time": 1798199999,
+              "equity": 998.031937
+            },
+            {
+              "time": 1798203599,
+              "equity": 997.50743
+            },
+            {
+              "time": 1798207199,
+              "equity": 995.005936
+            },
+            {
+              "time": 1798210799,
+              "equity": 992.90791
+            },
+            {
+              "time": 1798214399,
+              "equity": 991.981174
+            },
+            {
+              "time": 1798217999,
+              "equity": 991.981174
             }
           ]
         },
         {
           "strategy": "ema_cross",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1003.9864226586465,
-          "net_liquidation": 1003.9864226586465,
-          "return": 0.003986422658646571,
+          "equity": 994.295971676861,
+          "net_liquidation": 993.4035023596264,
+          "return": -0.006596497640373622,
           "max_drawdown": 0.018440718317876748,
-          "closed_trades": 12,
-          "win_rate": 0.5,
-          "profit_factor": 1.1209853739077273,
-          "expectancy": 0.33220188822056446,
-          "fees_paid": 15.593947656532018,
-          "open_position": false,
+          "closed_trades": 14,
+          "win_rate": 0.42857142857142855,
+          "profit_factor": 0.879614510287755,
+          "expectancy": -0.36108058794312725,
+          "fees_paid": 18.819785528785435,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.10627127101412204,
-          "benchmark_25": 0.02656781775353051,
+          "benchmark_full": 0.08610910598137567,
+          "benchmark_25": 0.021527276495343917,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -23252,49 +23456,57 @@
             {
               "time": 1798192799,
               "equity": 1003.986423
+            },
+            {
+              "time": 1798196399,
+              "equity": 1004.294983
+            },
+            {
+              "time": 1798199999,
+              "equity": 1004.37562
+            },
+            {
+              "time": 1798203599,
+              "equity": 1003.85148
+            },
+            {
+              "time": 1798207199,
+              "equity": 999.361661
+            },
+            {
+              "time": 1798210799,
+              "equity": 996.283228
+            },
+            {
+              "time": 1798214399,
+              "equity": 994.944872
+            },
+            {
+              "time": 1798217999,
+              "equity": 994.295972
             }
           ]
         },
         {
           "strategy": "trend_pullback",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 997.8531321013567,
-          "net_liquidation": 997.8531321013567,
-          "return": -0.0021468678986433787,
+          "equity": 992.7950892342824,
+          "net_liquidation": 991.9039670929059,
+          "return": -0.008096032907094153,
           "max_drawdown": 0.022801529265773945,
-          "closed_trades": 8,
-          "win_rate": 0.375,
-          "profit_factor": 0.9096367873862774,
-          "expectancy": -0.2683584873304312,
-          "fees_paid": 10.270021424106142,
-          "open_position": false,
+          "closed_trades": 9,
+          "win_rate": 0.3333333333333333,
+          "profit_factor": 0.7672211884566608,
+          "expectancy": -0.728554464854445,
+          "fees_paid": 12.199806448510914,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.10627127101412204,
-          "benchmark_25": 0.02656781775353051,
+          "benchmark_full": 0.08610910598137567,
+          "benchmark_25": 0.021527276495343917,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -24182,6 +24394,34 @@
             {
               "time": 1798192799,
               "equity": 997.853132
+            },
+            {
+              "time": 1798196399,
+              "equity": 997.853132
+            },
+            {
+              "time": 1798199999,
+              "equity": 997.853132
+            },
+            {
+              "time": 1798203599,
+              "equity": 997.853132
+            },
+            {
+              "time": 1798207199,
+              "equity": 997.853132
+            },
+            {
+              "time": 1798210799,
+              "equity": 994.779346
+            },
+            {
+              "time": 1798214399,
+              "equity": 993.44301
+            },
+            {
+              "time": 1798217999,
+              "equity": 992.795089
             }
           ]
         }
@@ -24189,15 +24429,15 @@
       "symbol": "SOLUSD"
     },
     {
-      "history_bars": 816,
+      "history_bars": 823,
       "history_start": 1795255200,
-      "history_end": 1798192800,
+      "history_end": 1798218000,
       "development": [
         {
           "strategy": "trend",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 951.3901546527488,
           "net_liquidation": 951.3901546527488,
@@ -24210,8 +24450,8 @@
           "fees_paid": 26.50646201410548,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.22255727586226448,
-          "benchmark_25": -0.05563931896556612,
+          "benchmark_full": -0.22612115641940644,
+          "benchmark_25": -0.05653028910485161,
           "curve": [
             {
               "time": 1795474799,
@@ -25272,28 +25512,40 @@
             {
               "time": 1797375599,
               "equity": 951.390155
+            },
+            {
+              "time": 1797382799,
+              "equity": 951.390155
+            },
+            {
+              "time": 1797389999,
+              "equity": 951.390155
+            },
+            {
+              "time": 1797393599,
+              "equity": 951.390155
             }
           ]
         },
         {
           "strategy": "breakout",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
-          "equity": 977.0311143070509,
-          "net_liquidation": 976.1570000223118,
-          "return": -0.02384299997768824,
-          "max_drawdown": 0.026322754161882567,
-          "closed_trades": 12,
-          "win_rate": 0.25,
-          "profit_factor": 0.3704765161416925,
-          "expectancy": -1.7726553786051038,
-          "fees_paid": 16.003209282848427,
-          "open_position": true,
+          "equity": 973.3111404165472,
+          "net_liquidation": 973.3111404165472,
+          "return": -0.026688859583452795,
+          "max_drawdown": 0.029161384364728482,
+          "closed_trades": 13,
+          "win_rate": 0.23076923076923078,
+          "profit_factor": 0.3192905525590887,
+          "expectancy": -2.052989198727147,
+          "fees_paid": 16.626920031737924,
+          "open_position": false,
           "halted": false,
-          "benchmark_full": -0.22255727586226448,
-          "benchmark_25": -0.05563931896556612,
+          "benchmark_full": -0.22612115641940644,
+          "benchmark_25": -0.05653028910485161,
           "curve": [
             {
               "time": 1795474799,
@@ -26354,14 +26606,26 @@
             {
               "time": 1797375599,
               "equity": 977.031114
+            },
+            {
+              "time": 1797382799,
+              "equity": 973.31114
+            },
+            {
+              "time": 1797389999,
+              "equity": 973.31114
+            },
+            {
+              "time": 1797393599,
+              "equity": 973.31114
             }
           ]
         },
         {
           "strategy": "ema_cross",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 960.009998432204,
           "net_liquidation": 960.009998432204,
@@ -26374,8 +26638,8 @@
           "fees_paid": 29.223731201162913,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.22255727586226448,
-          "benchmark_25": -0.05563931896556612,
+          "benchmark_full": -0.22612115641940644,
+          "benchmark_25": -0.05653028910485161,
           "curve": [
             {
               "time": 1795474799,
@@ -27436,14 +27700,26 @@
             {
               "time": 1797375599,
               "equity": 960.009998
+            },
+            {
+              "time": 1797382799,
+              "equity": 960.009998
+            },
+            {
+              "time": 1797389999,
+              "equity": 960.009998
+            },
+            {
+              "time": 1797393599,
+              "equity": 960.009998
             }
           ]
         },
         {
           "strategy": "trend_pullback",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 952.3964595298276,
           "net_liquidation": 952.3964595298276,
@@ -27456,8 +27732,8 @@
           "fees_paid": 24.00600737044714,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.22255727586226448,
-          "benchmark_25": -0.05563931896556612,
+          "benchmark_full": -0.22612115641940644,
+          "benchmark_25": -0.05653028910485161,
           "curve": [
             {
               "time": 1795474799,
@@ -28518,6 +28794,18 @@
             {
               "time": 1797375599,
               "equity": 952.39646
+            },
+            {
+              "time": 1797382799,
+              "equity": 952.39646
+            },
+            {
+              "time": 1797389999,
+              "equity": 952.39646
+            },
+            {
+              "time": 1797393599,
+              "equity": 952.39646
             }
           ]
         }
@@ -28525,44 +28813,24 @@
       "holdout": [
         {
           "strategy": "trend",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 982.5674476822397,
-          "net_liquidation": 982.5674476822397,
-          "return": -0.017432552317760308,
+          "equity": 975.0303390019947,
+          "net_liquidation": 974.1536648145782,
+          "return": -0.025846335185421787,
           "max_drawdown": 0.030594689512877027,
-          "closed_trades": 20,
-          "win_rate": 0.4,
-          "profit_factor": 0.6367761630766939,
-          "expectancy": -0.8716276158880234,
-          "fees_paid": 25.61041527050513,
-          "open_position": false,
+          "closed_trades": 22,
+          "win_rate": 0.36363636363636365,
+          "profit_factor": 0.551154859391051,
+          "expectancy": -1.1312891952390125,
+          "fees_paid": 28.77316524625513,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.07172922955980399,
-          "benchmark_25": 0.017932307389950997,
+          "benchmark_full": 0.06569945450903547,
+          "benchmark_25": 0.016424863627258868,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -29450,49 +29718,57 @@
             {
               "time": 1798192799,
               "equity": 982.567448
+            },
+            {
+              "time": 1798196399,
+              "equity": 983.094075
+            },
+            {
+              "time": 1798199999,
+              "equity": 981.680478
+            },
+            {
+              "time": 1798203599,
+              "equity": 982.054665
+            },
+            {
+              "time": 1798207199,
+              "equity": 978.962919
+            },
+            {
+              "time": 1798210799,
+              "equity": 976.336191
+            },
+            {
+              "time": 1798214399,
+              "equity": 975.111638
+            },
+            {
+              "time": 1798217999,
+              "equity": 975.030339
             }
           ]
         },
         {
           "strategy": "breakout",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 998.084317142857,
-          "net_liquidation": 997.1882086300602,
-          "return": -0.002811791369939809,
-          "max_drawdown": 0.009311674210666365,
-          "closed_trades": 10,
-          "win_rate": 0.5,
-          "profit_factor": 0.9366356827886926,
-          "expectancy": -0.13528253023763454,
-          "fees_paid": 13.6608673377754,
-          "open_position": true,
+          "equity": 994.9568452811035,
+          "net_liquidation": 994.9568452811035,
+          "return": -0.005043154718896492,
+          "max_drawdown": 0.010746429025041304,
+          "closed_trades": 11,
+          "win_rate": 0.45454545454545453,
+          "profit_factor": 0.798598342797676,
+          "expectancy": -0.4584686108087768,
+          "fees_paid": 14.302060246408349,
+          "open_position": false,
           "halted": false,
-          "benchmark_full": 0.07172922955980399,
-          "benchmark_25": 0.017932307389950997,
+          "benchmark_full": 0.06569945450903547,
+          "benchmark_25": 0.016424863627258868,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -30380,49 +30656,57 @@
             {
               "time": 1798192799,
               "equity": 998.084317
+            },
+            {
+              "time": 1798196399,
+              "equity": 999.613473
+            },
+            {
+              "time": 1798199999,
+              "equity": 998.174267
+            },
+            {
+              "time": 1798203599,
+              "equity": 998.555234
+            },
+            {
+              "time": 1798207199,
+              "equity": 994.956845
+            },
+            {
+              "time": 1798210799,
+              "equity": 994.956845
+            },
+            {
+              "time": 1798214399,
+              "equity": 994.956845
+            },
+            {
+              "time": 1798217999,
+              "equity": 994.956845
             }
           ]
         },
         {
           "strategy": "ema_cross",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 995.4663632918134,
-          "net_liquidation": 995.4663632918134,
-          "return": -0.004533636708186628,
+          "equity": 987.8303092119054,
+          "net_liquidation": 986.9421262508295,
+          "return": -0.013057873749170557,
           "max_drawdown": 0.018797133345947348,
-          "closed_trades": 16,
-          "win_rate": 0.5,
-          "profit_factor": 0.8753012685477862,
-          "expectancy": -0.2833522942616611,
-          "fees_paid": 20.708847596339684,
-          "open_position": false,
+          "closed_trades": 18,
+          "win_rate": 0.4444444444444444,
+          "profit_factor": 0.7247275605130031,
+          "expectancy": -0.6715180452775071,
+          "fees_paid": 23.913117413936277,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.07172922955980399,
-          "benchmark_25": 0.017932307389950997,
+          "benchmark_full": 0.06569945450903547,
+          "benchmark_25": 0.016424863627258868,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -31310,49 +31594,57 @@
             {
               "time": 1798192799,
               "equity": 995.466363
+            },
+            {
+              "time": 1798196399,
+              "equity": 995.999904
+            },
+            {
+              "time": 1798199999,
+              "equity": 994.56775
+            },
+            {
+              "time": 1798203599,
+              "equity": 994.946849
+            },
+            {
+              "time": 1798207199,
+              "equity": 991.814515
+            },
+            {
+              "time": 1798210799,
+              "equity": 989.153304
+            },
+            {
+              "time": 1798214399,
+              "equity": 987.912675
+            },
+            {
+              "time": 1798217999,
+              "equity": 987.830309
             }
           ]
         },
         {
           "strategy": "trend_pullback",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 993.9673962270714,
-          "net_liquidation": 993.9673962270714,
-          "return": -0.00603260377292858,
+          "equity": 993.655090230023,
+          "net_liquidation": 992.76228914182,
+          "return": -0.007237710858180035,
           "max_drawdown": 0.022395768314011244,
           "closed_trades": 10,
           "win_rate": 0.3,
           "profit_factor": 0.7073183459906266,
           "expectancy": -0.6032603772928639,
-          "fees_paid": 12.898148949048592,
-          "open_position": false,
+          "fees_paid": 13.542552307863271,
+          "open_position": true,
           "halted": false,
-          "benchmark_full": 0.07172922955980399,
-          "benchmark_25": 0.017932307389950997,
+          "benchmark_full": 0.06569945450903547,
+          "benchmark_25": 0.016424863627258868,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -32240,6 +32532,34 @@
             {
               "time": 1798192799,
               "equity": 993.967396
+            },
+            {
+              "time": 1798196399,
+              "equity": 993.967396
+            },
+            {
+              "time": 1798199999,
+              "equity": 993.967396
+            },
+            {
+              "time": 1798203599,
+              "equity": 993.967396
+            },
+            {
+              "time": 1798207199,
+              "equity": 993.967396
+            },
+            {
+              "time": 1798210799,
+              "equity": 993.967396
+            },
+            {
+              "time": 1798214399,
+              "equity": 992.532924
+            },
+            {
+              "time": 1798217999,
+              "equity": 993.65509
             }
           ]
         }
@@ -32247,15 +32567,15 @@
       "symbol": "BNBUSD"
     },
     {
-      "history_bars": 816,
+      "history_bars": 823,
       "history_start": 1795255200,
-      "history_end": 1798192800,
+      "history_end": 1798218000,
       "development": [
         {
           "strategy": "trend",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 953.7077023657009,
           "net_liquidation": 953.7077023657009,
@@ -32268,8 +32588,8 @@
           "fees_paid": 25.27971469728586,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2079045383468714,
-          "benchmark_25": -0.05197613458671785,
+          "benchmark_full": -0.2157368393278043,
+          "benchmark_25": -0.053934209831951074,
           "curve": [
             {
               "time": 1795474799,
@@ -33330,14 +33650,26 @@
             {
               "time": 1797375599,
               "equity": 953.707702
+            },
+            {
+              "time": 1797382799,
+              "equity": 953.707702
+            },
+            {
+              "time": 1797389999,
+              "equity": 953.707702
+            },
+            {
+              "time": 1797393599,
+              "equity": 953.707702
             }
           ]
         },
         {
           "strategy": "breakout",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 988.1808985716739,
           "net_liquidation": 988.1808985716739,
@@ -33350,8 +33682,8 @@
           "fees_paid": 18.16879942680006,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2079045383468714,
-          "benchmark_25": -0.05197613458671785,
+          "benchmark_full": -0.2157368393278043,
+          "benchmark_25": -0.053934209831951074,
           "curve": [
             {
               "time": 1795474799,
@@ -34412,14 +34744,26 @@
             {
               "time": 1797375599,
               "equity": 988.180899
+            },
+            {
+              "time": 1797382799,
+              "equity": 988.180899
+            },
+            {
+              "time": 1797389999,
+              "equity": 988.180899
+            },
+            {
+              "time": 1797393599,
+              "equity": 988.180899
             }
           ]
         },
         {
           "strategy": "ema_cross",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 967.1967950369092,
           "net_liquidation": 967.1967950369092,
@@ -34432,8 +34776,8 @@
           "fees_paid": 24.348882527578834,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2079045383468714,
-          "benchmark_25": -0.05197613458671785,
+          "benchmark_full": -0.2157368393278043,
+          "benchmark_25": -0.053934209831951074,
           "curve": [
             {
               "time": 1795474799,
@@ -35494,14 +35838,26 @@
             {
               "time": 1797375599,
               "equity": 967.196795
+            },
+            {
+              "time": 1797382799,
+              "equity": 967.196795
+            },
+            {
+              "time": 1797389999,
+              "equity": 967.196795
+            },
+            {
+              "time": 1797393599,
+              "equity": 967.196795
             }
           ]
         },
         {
           "strategy": "trend_pullback",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 966.4047351003601,
           "net_liquidation": 966.4047351003601,
@@ -35514,8 +35870,8 @@
           "fees_paid": 22.943175483525515,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2079045383468714,
-          "benchmark_25": -0.05197613458671785,
+          "benchmark_full": -0.2157368393278043,
+          "benchmark_25": -0.053934209831951074,
           "curve": [
             {
               "time": 1795474799,
@@ -36576,6 +36932,18 @@
             {
               "time": 1797375599,
               "equity": 966.404735
+            },
+            {
+              "time": 1797382799,
+              "equity": 966.404735
+            },
+            {
+              "time": 1797389999,
+              "equity": 966.404735
+            },
+            {
+              "time": 1797393599,
+              "equity": 966.404735
             }
           ]
         }
@@ -36583,13 +36951,13 @@
       "holdout": [
         {
           "strategy": "trend",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1007.4297894441261,
-          "net_liquidation": 1006.5107392707763,
-          "return": 0.006510739270776389,
+          "equity": 1004.8208266882692,
+          "net_liquidation": 1003.9111619975374,
+          "return": 0.003911161997537382,
           "max_drawdown": 0.013808568256142628,
           "closed_trades": 8,
           "win_rate": 0.5,
@@ -36598,29 +36966,9 @@
           "fees_paid": 11.08865062409647,
           "open_position": true,
           "halted": false,
-          "benchmark_full": 0.08562825082740977,
-          "benchmark_25": 0.021407062706852442,
+          "benchmark_full": 0.08511346621328708,
+          "benchmark_25": 0.02127836655332177,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -37508,49 +37856,57 @@
             {
               "time": 1798192799,
               "equity": 1007.429789
+            },
+            {
+              "time": 1798196399,
+              "equity": 1008.38133
+            },
+            {
+              "time": 1798199999,
+              "equity": 1009.992108
+            },
+            {
+              "time": 1798203599,
+              "equity": 1009.357748
+            },
+            {
+              "time": 1798207199,
+              "equity": 1006.487578
+            },
+            {
+              "time": 1798210799,
+              "equity": 1005.200199
+            },
+            {
+              "time": 1798214399,
+              "equity": 1003.962574
+            },
+            {
+              "time": 1798217999,
+              "equity": 1004.820827
             }
           ]
         },
         {
           "strategy": "breakout",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1000.1449354172968,
-          "net_liquidation": 999.2466888078911,
-          "return": -0.0007533111921088631,
-          "max_drawdown": 0.013535440733028037,
-          "closed_trades": 9,
-          "win_rate": 0.5555555555555556,
-          "profit_factor": 1.0305652999021027,
-          "expectancy": 0.06691175168246685,
-          "fees_paid": 12.367191188030771,
-          "open_position": true,
+          "equity": 995.7321809381758,
+          "net_liquidation": 995.7321809381758,
+          "return": -0.004267819061824163,
+          "max_drawdown": 0.013595761121577898,
+          "closed_trades": 10,
+          "win_rate": 0.5,
+          "profit_factor": 0.8263158064589072,
+          "expectancy": -0.4267819061824099,
+          "fees_paid": 13.0065829758764,
+          "open_position": false,
           "halted": false,
-          "benchmark_full": 0.08562825082740977,
-          "benchmark_25": 0.021407062706852442,
+          "benchmark_full": 0.08511346621328708,
+          "benchmark_25": 0.02127836655332177,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -38438,18 +38794,46 @@
             {
               "time": 1798192799,
               "equity": 1000.144935
+            },
+            {
+              "time": 1798196399,
+              "equity": 1001.074937
+            },
+            {
+              "time": 1798199999,
+              "equity": 1002.649254
+            },
+            {
+              "time": 1798203599,
+              "equity": 1002.029252
+            },
+            {
+              "time": 1798207199,
+              "equity": 999.224051
+            },
+            {
+              "time": 1798210799,
+              "equity": 997.965814
+            },
+            {
+              "time": 1798214399,
+              "equity": 995.732181
+            },
+            {
+              "time": 1798217999,
+              "equity": 995.732181
             }
           ]
         },
         {
           "strategy": "ema_cross",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 998.9219150118233,
-          "net_liquidation": 998.0106263356556,
-          "return": -0.001989373664344374,
+          "equity": 996.3349852827421,
+          "net_liquidation": 995.4330028275817,
+          "return": -0.004566997172418263,
           "max_drawdown": 0.021477570762809428,
           "closed_trades": 11,
           "win_rate": 0.45454545454545453,
@@ -38458,29 +38842,9 @@
           "fees_paid": 14.940121446462388,
           "open_position": true,
           "halted": false,
-          "benchmark_full": 0.08562825082740977,
-          "benchmark_25": 0.021407062706852442,
+          "benchmark_full": 0.08511346621328708,
+          "benchmark_25": 0.02127836655332177,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -39368,49 +39732,57 @@
             {
               "time": 1798192799,
               "equity": 998.921915
+            },
+            {
+              "time": 1798196399,
+              "equity": 999.86542
+            },
+            {
+              "time": 1798199999,
+              "equity": 1001.462595
+            },
+            {
+              "time": 1798203599,
+              "equity": 1000.833591
+            },
+            {
+              "time": 1798207199,
+              "equity": 997.98766
+            },
+            {
+              "time": 1798210799,
+              "equity": 996.711154
+            },
+            {
+              "time": 1798214399,
+              "equity": 995.483981
+            },
+            {
+              "time": 1798217999,
+              "equity": 996.334985
             }
           ]
         },
         {
           "strategy": "trend_pullback",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 999.4304181344053,
-          "net_liquidation": 998.5135445257097,
-          "return": -0.0014864554742902714,
+          "equity": 995.5728130441257,
+          "net_liquidation": 994.6772366013745,
+          "return": -0.005322763398625474,
           "max_drawdown": 0.02132223207749051,
-          "closed_trades": 5,
-          "win_rate": 0.2,
-          "profit_factor": 0.5580522173105404,
-          "expectancy": -1.4508717406152982,
-          "fees_paid": 7.064031828672252,
+          "closed_trades": 7,
+          "win_rate": 0.2857142857142857,
+          "profit_factor": 0.787343061358014,
+          "expectancy": -0.6434702897160613,
+          "fees_paid": 9.663911280441555,
           "open_position": true,
           "halted": false,
-          "benchmark_full": 0.08562825082740977,
-          "benchmark_25": 0.021407062706852442,
+          "benchmark_full": 0.08511346621328708,
+          "benchmark_25": 0.02127836655332177,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -40298,6 +40670,34 @@
             {
               "time": 1798192799,
               "equity": 999.430418
+            },
+            {
+              "time": 1798196399,
+              "equity": 1000.262218
+            },
+            {
+              "time": 1798199999,
+              "equity": 1000.262218
+            },
+            {
+              "time": 1798203599,
+              "equity": 1000.262218
+            },
+            {
+              "time": 1798207199,
+              "equity": 1000.262218
+            },
+            {
+              "time": 1798210799,
+              "equity": 997.949962
+            },
+            {
+              "time": 1798214399,
+              "equity": 995.495708
+            },
+            {
+              "time": 1798217999,
+              "equity": 995.572813
             }
           ]
         }
@@ -40305,15 +40705,15 @@
       "symbol": "XRPUSD"
     },
     {
-      "history_bars": 816,
+      "history_bars": 823,
       "history_start": 1795255200,
-      "history_end": 1798192800,
+      "history_end": 1798218000,
       "development": [
         {
           "strategy": "trend",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 939.5981439472594,
           "net_liquidation": 939.5981439472594,
@@ -40326,8 +40726,8 @@
           "fees_paid": 25.23925098133855,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2599348627917467,
-          "benchmark_25": -0.06498371569793668,
+          "benchmark_full": -0.25234445112807247,
+          "benchmark_25": -0.06308611278201812,
           "curve": [
             {
               "time": 1795474799,
@@ -41388,14 +41788,26 @@
             {
               "time": 1797375599,
               "equity": 939.598144
+            },
+            {
+              "time": 1797382799,
+              "equity": 939.598144
+            },
+            {
+              "time": 1797389999,
+              "equity": 939.598144
+            },
+            {
+              "time": 1797393599,
+              "equity": 939.598144
             }
           ]
         },
         {
           "strategy": "breakout",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 972.7373949095117,
           "net_liquidation": 972.7373949095117,
@@ -41408,8 +41820,8 @@
           "fees_paid": 19.464057255031165,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2599348627917467,
-          "benchmark_25": -0.06498371569793668,
+          "benchmark_full": -0.25234445112807247,
+          "benchmark_25": -0.06308611278201812,
           "curve": [
             {
               "time": 1795474799,
@@ -42470,14 +42882,26 @@
             {
               "time": 1797375599,
               "equity": 972.737395
+            },
+            {
+              "time": 1797382799,
+              "equity": 972.737395
+            },
+            {
+              "time": 1797389999,
+              "equity": 972.737395
+            },
+            {
+              "time": 1797393599,
+              "equity": 972.737395
             }
           ]
         },
         {
           "strategy": "ema_cross",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 967.8803838551243,
           "net_liquidation": 967.8803838551243,
@@ -42490,8 +42914,8 @@
           "fees_paid": 17.993847375997756,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2599348627917467,
-          "benchmark_25": -0.06498371569793668,
+          "benchmark_full": -0.25234445112807247,
+          "benchmark_25": -0.06308611278201812,
           "curve": [
             {
               "time": 1795474799,
@@ -43552,14 +43976,26 @@
             {
               "time": 1797375599,
               "equity": 967.880384
+            },
+            {
+              "time": 1797382799,
+              "equity": 967.880384
+            },
+            {
+              "time": 1797389999,
+              "equity": 967.880384
+            },
+            {
+              "time": 1797393599,
+              "equity": 967.880384
             }
           ]
         },
         {
           "strategy": "trend_pullback",
           "start": 1795471200,
-          "end": 1797375600,
-          "hours": 529,
+          "end": 1797393600,
+          "hours": 534,
           "initial": 1000,
           "equity": 987.1217509353089,
           "net_liquidation": 987.1217509353089,
@@ -43572,8 +44008,8 @@
           "fees_paid": 16.90758624692975,
           "open_position": false,
           "halted": false,
-          "benchmark_full": -0.2599348627917467,
-          "benchmark_25": -0.06498371569793668,
+          "benchmark_full": -0.25234445112807247,
+          "benchmark_25": -0.06308611278201812,
           "curve": [
             {
               "time": 1795474799,
@@ -44634,6 +45070,18 @@
             {
               "time": 1797375599,
               "equity": 987.121751
+            },
+            {
+              "time": 1797382799,
+              "equity": 987.121751
+            },
+            {
+              "time": 1797389999,
+              "equity": 987.121751
+            },
+            {
+              "time": 1797393599,
+              "equity": 987.121751
             }
           ]
         }
@@ -44641,13 +45089,13 @@
       "holdout": [
         {
           "strategy": "trend",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1006.5393769884556,
-          "net_liquidation": 1005.6230211850684,
-          "return": 0.0056230211850683,
+          "equity": 1002.2341277197561,
+          "net_liquidation": 1001.333259620088,
+          "return": 0.001333259620088123,
           "max_drawdown": 0.017113941844435487,
           "closed_trades": 10,
           "win_rate": 0.4,
@@ -44656,29 +45104,9 @@
           "fees_paid": 13.685597306228438,
           "open_position": true,
           "halted": false,
-          "benchmark_full": 0.0900613665702783,
-          "benchmark_25": 0.022515341642569575,
+          "benchmark_full": 0.05318000035685433,
+          "benchmark_25": 0.013295000089213582,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -45566,14 +45994,42 @@
             {
               "time": 1798192799,
               "equity": 1006.539377
+            },
+            {
+              "time": 1798196399,
+              "equity": 1007.496099
+            },
+            {
+              "time": 1798199999,
+              "equity": 1006.539377
+            },
+            {
+              "time": 1798203599,
+              "equity": 1005.582655
+            },
+            {
+              "time": 1798207199,
+              "equity": 1004.386752
+            },
+            {
+              "time": 1798210799,
+              "equity": 1002.712489
+            },
+            {
+              "time": 1798214399,
+              "equity": 1001.277406
+            },
+            {
+              "time": 1798217999,
+              "equity": 1002.234128
             }
           ]
         },
         {
           "strategy": "breakout",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
           "equity": 1001.4988660307191,
           "net_liquidation": 1001.4988660307191,
@@ -45586,29 +46042,9 @@
           "fees_paid": 14.401846437823663,
           "open_position": false,
           "halted": false,
-          "benchmark_full": 0.0900613665702783,
-          "benchmark_25": 0.022515341642569575,
+          "benchmark_full": 0.05318000035685433,
+          "benchmark_25": 0.013295000089213582,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -46496,18 +46932,46 @@
             {
               "time": 1798192799,
               "equity": 1001.498866
+            },
+            {
+              "time": 1798196399,
+              "equity": 1001.498866
+            },
+            {
+              "time": 1798199999,
+              "equity": 1001.498866
+            },
+            {
+              "time": 1798203599,
+              "equity": 1001.498866
+            },
+            {
+              "time": 1798207199,
+              "equity": 1001.498866
+            },
+            {
+              "time": 1798210799,
+              "equity": 1001.498866
+            },
+            {
+              "time": 1798214399,
+              "equity": 1001.498866
+            },
+            {
+              "time": 1798217999,
+              "equity": 1001.498866
             }
           ]
         },
         {
           "strategy": "ema_cross",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 996.8892157442513,
-          "net_liquidation": 995.9816454702353,
-          "return": -0.004018354529764734,
+          "equity": 992.625242903071,
+          "net_liquidation": 991.7330118449538,
+          "return": -0.008266988155046229,
           "max_drawdown": 0.03192002428135765,
           "closed_trades": 12,
           "win_rate": 0.4166666666666667,
@@ -46516,29 +46980,9 @@
           "fees_paid": 16.316173923760463,
           "open_position": true,
           "halted": false,
-          "benchmark_full": 0.0900613665702783,
-          "benchmark_25": 0.022515341642569575,
+          "benchmark_full": 0.05318000035685433,
+          "benchmark_25": 0.013295000089213582,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -47426,49 +47870,57 @@
             {
               "time": 1798192799,
               "equity": 996.889216
+            },
+            {
+              "time": 1798196399,
+              "equity": 997.836765
+            },
+            {
+              "time": 1798199999,
+              "equity": 996.889216
+            },
+            {
+              "time": 1798203599,
+              "equity": 995.941666
+            },
+            {
+              "time": 1798207199,
+              "equity": 994.757229
+            },
+            {
+              "time": 1798210799,
+              "equity": 993.099018
+            },
+            {
+              "time": 1798214399,
+              "equity": 991.677693
+            },
+            {
+              "time": 1798217999,
+              "equity": 992.625243
             }
           ]
         },
         {
           "strategy": "trend_pullback",
-          "start": 1797375600,
-          "end": 1798192800,
-          "hours": 227,
+          "start": 1797393600,
+          "end": 1798218000,
+          "hours": 229,
           "initial": 1000,
-          "equity": 1000.7363690839729,
-          "net_liquidation": 999.8252963525567,
-          "return": -0.00017470364744331945,
+          "equity": 995.5602665773495,
+          "net_liquidation": 995.5602665773495,
+          "return": -0.0044397334226505825,
           "max_drawdown": 0.015481401146269613,
-          "closed_trades": 4,
-          "win_rate": 0.25,
-          "profit_factor": 0.7226772888990539,
-          "expectancy": -0.8407662268473715,
-          "fees_paid": 5.8542798826177,
-          "open_position": true,
+          "closed_trades": 5,
+          "win_rate": 0.2,
+          "profit_factor": 0.6637474733118193,
+          "expectancy": -0.8879466845301067,
+          "fees_paid": 6.500975962094859,
+          "open_position": false,
           "halted": false,
-          "benchmark_full": 0.0900613665702783,
-          "benchmark_25": 0.022515341642569575,
+          "benchmark_full": 0.05318000035685433,
+          "benchmark_25": 0.013295000089213582,
           "curve": [
-            {
-              "time": 1797379199,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797382799,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797386399,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797389999,
-              "equity": 1000.0
-            },
-            {
-              "time": 1797393599,
-              "equity": 1000.0
-            },
             {
               "time": 1797397199,
               "equity": 1000.0
@@ -48356,6 +48808,34 @@
             {
               "time": 1798192799,
               "equity": 1000.736369
+            },
+            {
+              "time": 1798196399,
+              "equity": 1001.687575
+            },
+            {
+              "time": 1798199999,
+              "equity": 1000.736369
+            },
+            {
+              "time": 1798203599,
+              "equity": 999.785163
+            },
+            {
+              "time": 1798207199,
+              "equity": 998.596155
+            },
+            {
+              "time": 1798210799,
+              "equity": 996.931544
+            },
+            {
+              "time": 1798214399,
+              "equity": 995.504735
+            },
+            {
+              "time": 1798217999,
+              "equity": 995.560267
             }
           ]
         }
