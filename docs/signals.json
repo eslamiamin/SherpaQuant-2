@@ -1,7 +1,7 @@
 {
-  "updated": 1798400459,
+  "updated": 1798415138,
   "version": "alpha.8",
-  "observations": 17,
+  "observations": 19,
   "rows": [
     {
       "symbol": "BNBUSD",
@@ -27,19 +27,19 @@
     {
       "symbol": "BNBUSD",
       "strategy": "trend",
-      "observations": 4,
+      "observations": 5,
       "horizons": {
         "4": {
           "evaluated": 4,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.015321864612050984
         },
         "24": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 1,
+          "pending": 2,
           "positive_rate": 0.0,
           "mean_return": -0.017097742456927596
         }
@@ -132,19 +132,19 @@
     {
       "symbol": "SOLUSD",
       "strategy": "trend",
-      "observations": 2,
+      "observations": 3,
       "horizons": {
         "4": {
           "evaluated": 2,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.020644137159161913
         },
         "24": {
           "evaluated": 2,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.02349031450830369
         }
@@ -216,6 +216,28 @@
   ],
   "errors": [],
   "recent": [
+    {
+      "symbol": "SOLUSD",
+      "strategy": "trend",
+      "source_candle": 1798408800,
+      "observed": 1798415138,
+      "entry_bar": 1798416000,
+      "reference": 60.11,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    {
+      "symbol": "BNBUSD",
+      "strategy": "trend",
+      "source_candle": 1798408800,
+      "observed": 1798415138,
+      "entry_bar": 1798416000,
+      "reference": 466.11,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
     {
       "symbol": "XBTUSD",
       "strategy": "trend",

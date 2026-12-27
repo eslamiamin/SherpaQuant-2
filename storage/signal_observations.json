@@ -451,6 +451,28 @@
           "mae": -0.0008312197617169614
         }
       }
+    },
+    "SOLUSD:trend:1798408800": {
+      "symbol": "SOLUSD",
+      "strategy": "trend",
+      "source_candle": 1798408800,
+      "observed": 1798415138,
+      "entry_bar": 1798416000,
+      "reference": 60.11,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "BNBUSD:trend:1798408800": {
+      "symbol": "BNBUSD",
+      "strategy": "trend",
+      "source_candle": 1798408800,
+      "observed": 1798415138,
+      "entry_bar": 1798416000,
+      "reference": 466.11,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
     }
   },
   "report_day": "2026-12-27"
