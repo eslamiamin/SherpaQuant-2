@@ -1,7 +1,7 @@
 {
-  "updated": 1798355195,
+  "updated": 1798381708,
   "version": "alpha.8",
-  "observations": 14,
+  "observations": 17,
   "rows": [
     {
       "symbol": "BNBUSD",
@@ -27,19 +27,19 @@
     {
       "symbol": "BNBUSD",
       "strategy": "trend",
-      "observations": 3,
+      "observations": 4,
       "horizons": {
         "4": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.01975176221093496
         },
         "24": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.017097742456927596
         }
@@ -69,19 +69,19 @@
     {
       "symbol": "ETHUSD",
       "strategy": "trend",
-      "observations": 1,
+      "observations": 2,
       "horizons": {
         "4": {
           "evaluated": 1,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.02928625329917156
         },
         "24": {
           "evaluated": 1,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.030426369881651927
         }
@@ -174,19 +174,19 @@
     {
       "symbol": "XBTUSD",
       "strategy": "trend",
-      "observations": 2,
+      "observations": 3,
       "horizons": {
         "4": {
           "evaluated": 2,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.02476223196502303
         },
         "24": {
           "evaluated": 2,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.028549768252865593
         }
@@ -216,6 +216,39 @@
   ],
   "errors": [],
   "recent": [
+    {
+      "symbol": "XBTUSD",
+      "strategy": "trend",
+      "source_candle": 1798376400,
+      "observed": 1798381708,
+      "entry_bar": 1798383600,
+      "reference": 49561.5,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    {
+      "symbol": "ETHUSD",
+      "strategy": "trend",
+      "source_candle": 1798376400,
+      "observed": 1798381708,
+      "entry_bar": 1798383600,
+      "reference": 1584.91,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    {
+      "symbol": "BNBUSD",
+      "strategy": "trend",
+      "source_candle": 1798376400,
+      "observed": 1798381708,
+      "entry_bar": 1798383600,
+      "reference": 467.67,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
     {
       "symbol": "XBTUSD",
       "strategy": "trend",

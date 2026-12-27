@@ -391,6 +391,39 @@
           "mae": -0.03138937622862448
         }
       }
+    },
+    "XBTUSD:trend:1798376400": {
+      "symbol": "XBTUSD",
+      "strategy": "trend",
+      "source_candle": 1798376400,
+      "observed": 1798381708,
+      "entry_bar": 1798383600,
+      "reference": 49561.5,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "ETHUSD:trend:1798376400": {
+      "symbol": "ETHUSD",
+      "strategy": "trend",
+      "source_candle": 1798376400,
+      "observed": 1798381708,
+      "entry_bar": 1798383600,
+      "reference": 1584.91,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "BNBUSD:trend:1798376400": {
+      "symbol": "BNBUSD",
+      "strategy": "trend",
+      "source_candle": 1798376400,
+      "observed": 1798381708,
+      "entry_bar": 1798383600,
+      "reference": 467.67,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
     }
   },
   "report_day": "2026-12-27"
