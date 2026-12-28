@@ -1,5 +1,5 @@
 {
-  "updated": 1798438126,
+  "updated": 1798475168,
   "version": "alpha.8",
   "observations": 19,
   "rows": [
@@ -37,11 +37,11 @@
           "mean_return": -0.015083704382984342
         },
         "24": {
-          "evaluated": 3,
+          "evaluated": 4,
           "missing": 0,
-          "pending": 2,
+          "pending": 1,
           "positive_rate": 0.0,
-          "mean_return": -0.017097742456927596
+          "mean_return": -0.020901490811197965
         }
       }
     },
@@ -79,11 +79,11 @@
           "mean_return": -0.014048743113017736
         },
         "24": {
-          "evaluated": 1,
+          "evaluated": 2,
           "missing": 0,
-          "pending": 1,
+          "pending": 0,
           "positive_rate": 0.0,
-          "mean_return": -0.030426369881651927
+          "mean_return": -0.035974786396008485
         }
       }
     },
@@ -184,11 +184,11 @@
           "mean_return": -0.016453561473681082
         },
         "24": {
-          "evaluated": 2,
+          "evaluated": 3,
           "missing": 0,
-          "pending": 1,
+          "pending": 0,
           "positive_rate": 0.0,
-          "mean_return": -0.028549768252865593
+          "mean_return": -0.030208422024955845
         }
       }
     },
@@ -273,6 +273,14 @@
           "exit_close": 50172.2,
           "mfe": 0.011071377657662751,
           "mae": -0.0013814123736799466
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.03352572956913635,
+          "entry_open": 49804.1,
+          "exit_close": 48482.2,
+          "mfe": 0.011071377657662751,
+          "mae": -0.043305671621412634
         }
       }
     },
@@ -293,6 +301,14 @@
           "exit_close": 1606.61,
           "mfe": 0.014687513730314627,
           "mae": -0.0015629021020719946
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.04152320291036504,
+          "entry_open": 1593.19,
+          "exit_close": 1538.07,
+          "mfe": 0.014687513730314627,
+          "mae": -0.04560661314720782
         }
       }
     },
@@ -313,6 +329,14 @@
           "exit_close": 471.62,
           "mfe": 0.007182591274323746,
           "mae": -0.0008312197617169614
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": -0.03231273587400907,
+          "entry_open": 469.19,
+          "exit_close": 457.31,
+          "mfe": 0.007182591274323746,
+          "mae": -0.03795903578507642
         }
       }
     },
