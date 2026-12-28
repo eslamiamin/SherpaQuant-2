@@ -1,5 +1,5 @@
 {
-  "updated": 1798415138,
+  "updated": 1798438126,
   "version": "alpha.8",
   "observations": 19,
   "rows": [
@@ -30,11 +30,11 @@
       "observations": 5,
       "horizons": {
         "4": {
-          "evaluated": 4,
+          "evaluated": 5,
           "missing": 0,
-          "pending": 1,
+          "pending": 0,
           "positive_rate": 0.0,
-          "mean_return": -0.015321864612050984
+          "mean_return": -0.015083704382984342
         },
         "24": {
           "evaluated": 3,
@@ -135,11 +135,11 @@
       "observations": 3,
       "horizons": {
         "4": {
-          "evaluated": 2,
+          "evaluated": 3,
           "missing": 0,
-          "pending": 1,
+          "pending": 0,
           "positive_rate": 0.0,
-          "mean_return": -0.020644137159161913
+          "mean_return": -0.018535418637350348
         },
         "24": {
           "evaluated": 2,
@@ -225,7 +225,16 @@
       "reference": 60.11,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.014317981593727214,
+          "entry_open": 59.76,
+          "exit_close": 59.33,
+          "mfe": 0.005020080321285203,
+          "mae": -0.013721552878179444
+        }
+      }
     },
     {
       "symbol": "BNBUSD",
@@ -236,7 +245,16 @@
       "reference": 466.11,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.014131063466717775,
+          "entry_open": 463.81,
+          "exit_close": 460.56,
+          "mfe": 0.004139626140014174,
+          "mae": -0.00907699273409368
+        }
+      }
     },
     {
       "symbol": "XBTUSD",
