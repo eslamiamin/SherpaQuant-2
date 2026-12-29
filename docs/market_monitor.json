@@ -1,6 +1,6 @@
 {
   "version": "2.0.0-beta.4",
-  "updated": 1798475153,
+  "updated": 1798506153,
   "forex_enabled": false,
   "fx_reference": [],
   "tether": {
@@ -14,5 +14,5 @@
     "Bitpin feed unavailable; session unknown (Bitpin unavailable: org:FeedError, ir:FeedError, market:RequestTimeout)"
   ],
   "last_reviewed_candle": null,
-  "last_report_day": "2026-12-28"
+  "last_report_day": "2026-12-29"
 }
