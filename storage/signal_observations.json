@@ -541,7 +541,16 @@
       "reference": 1554.3,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.013746502912304726,
+          "entry_open": 1558.95,
+          "exit_close": 1548.63,
+          "mfe": 0.002033419930081104,
+          "mae": -0.009743737772218486
+        }
+      }
     }
   },
   "report_day": "2026-12-29"

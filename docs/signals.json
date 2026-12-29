@@ -1,5 +1,5 @@
 {
-  "updated": 1798532132,
+  "updated": 1798564280,
   "version": "alpha.8",
   "observations": 20,
   "rows": [
@@ -72,11 +72,11 @@
       "observations": 3,
       "horizons": {
         "4": {
-          "evaluated": 2,
+          "evaluated": 3,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": 0.5,
-          "mean_return": -0.014048743113017736
+          "pending": 0,
+          "positive_rate": 0.3333333333333333,
+          "mean_return": -0.013947996379446733
         },
         "24": {
           "evaluated": 2,
@@ -225,7 +225,16 @@
       "reference": 1554.3,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.013746502912304726,
+          "entry_open": 1558.95,
+          "exit_close": 1548.63,
+          "mfe": 0.002033419930081104,
+          "mae": -0.009743737772218486
+        }
+      }
     },
     {
       "symbol": "SOLUSD",
