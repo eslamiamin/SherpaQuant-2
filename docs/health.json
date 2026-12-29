@@ -1,6 +1,6 @@
 {
   "version": "2.0.0-beta.2",
-  "updated": 1798506167,
+  "updated": 1798532132,
   "status": "DEGRADED",
   "stages": [
     {
@@ -8,28 +8,28 @@
       "status": "OK",
       "warnings": 0,
       "seconds": 1,
-      "last_success": 1798506147
+      "last_success": 1798532112
     },
     {
       "name": "research",
       "status": "OK",
       "warnings": 0,
-      "seconds": 5,
-      "last_success": 1798506152
+      "seconds": 4,
+      "last_success": 1798532116
     },
     {
       "name": "monitor",
       "status": "DEGRADED",
       "warnings": 1,
-      "seconds": 15,
-      "last_success": 1798506167
+      "seconds": 16,
+      "last_success": 1798532132
     },
     {
       "name": "signals",
       "status": "OK",
       "warnings": 0,
       "seconds": 0,
-      "last_success": 1798506167
+      "last_success": 1798532132
     }
   ],
   "last_report_day": "2026-12-29",
@@ -375,6 +375,16 @@
     },
     {
       "time": 1798506167,
+      "status": "DEGRADED",
+      "stages": {
+        "crypto": "OK",
+        "research": "OK",
+        "monitor": "DEGRADED",
+        "signals": "OK"
+      }
+    },
+    {
+      "time": 1798532132,
       "status": "DEGRADED",
       "stages": {
         "crypto": "OK",

@@ -531,6 +531,17 @@
           "mae": -0.026799767146029607
         }
       }
+    },
+    "ETHUSD:trend:1798527600": {
+      "symbol": "ETHUSD",
+      "strategy": "trend",
+      "source_candle": 1798527600,
+      "observed": 1798532132,
+      "entry_bar": 1798534800,
+      "reference": 1554.3,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
     }
   },
   "report_day": "2026-12-29"
