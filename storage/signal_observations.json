@@ -559,6 +559,17 @@
           "mae": -0.0232143429872671
         }
       }
+    },
+    "XBTUSD:trend:1798653600": {
+      "symbol": "XBTUSD",
+      "strategy": "trend",
+      "source_candle": 1798653600,
+      "observed": 1798658840,
+      "entry_bar": 1798660800,
+      "reference": 48277.6,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
     }
   },
   "report_day": "2026-12-30"

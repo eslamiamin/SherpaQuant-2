@@ -1,7 +1,7 @@
 {
-  "updated": 1798631256,
+  "updated": 1798658840,
   "version": "alpha.8",
-  "observations": 20,
+  "observations": 21,
   "rows": [
     {
       "symbol": "BNBUSD",
@@ -174,19 +174,19 @@
     {
       "symbol": "XBTUSD",
       "strategy": "trend",
-      "observations": 3,
+      "observations": 4,
       "horizons": {
         "4": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.3333333333333333,
           "mean_return": -0.016453561473681082
         },
         "24": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.030208422024955845
         }
@@ -216,6 +216,17 @@
   ],
   "errors": [],
   "recent": [
+    {
+      "symbol": "XBTUSD",
+      "strategy": "trend",
+      "source_candle": 1798653600,
+      "observed": 1798658840,
+      "entry_bar": 1798660800,
+      "reference": 48277.6,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
     {
       "symbol": "ETHUSD",
       "strategy": "trend",
