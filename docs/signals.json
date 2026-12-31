@@ -1,7 +1,7 @@
 {
-  "updated": 1798703691,
+  "updated": 1798734006,
   "version": "alpha.8",
-  "observations": 23,
+  "observations": 28,
   "rows": [
     {
       "symbol": "BNBUSD",
@@ -27,19 +27,19 @@
     {
       "symbol": "BNBUSD",
       "strategy": "trend",
-      "observations": 5,
+      "observations": 6,
       "horizons": {
         "4": {
           "evaluated": 5,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.015083704382984342
         },
         "24": {
           "evaluated": 5,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.018772512700680744
         }
@@ -69,19 +69,19 @@
     {
       "symbol": "ETHUSD",
       "strategy": "trend",
-      "observations": 3,
+      "observations": 4,
       "horizons": {
         "4": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.3333333333333333,
           "mean_return": -0.013947996379446733
         },
         "24": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.3333333333333333,
           "mean_return": -0.02242182606825945
         }
@@ -109,6 +109,27 @@
       }
     },
     {
+      "symbol": "RENDERUSD",
+      "strategy": "trend",
+      "observations": 1,
+      "horizons": {
+        "4": {
+          "evaluated": 0,
+          "missing": 0,
+          "pending": 1,
+          "positive_rate": null,
+          "mean_return": null
+        },
+        "24": {
+          "evaluated": 0,
+          "missing": 0,
+          "pending": 1,
+          "positive_rate": null,
+          "mean_return": null
+        }
+      }
+    },
+    {
       "symbol": "SOLUSD",
       "strategy": "breakout",
       "observations": 1,
@@ -132,19 +153,19 @@
     {
       "symbol": "SOLUSD",
       "strategy": "trend",
-      "observations": 3,
+      "observations": 4,
       "horizons": {
         "4": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.018535418637350348
         },
         "24": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.01644561781144238
         }
@@ -174,19 +195,19 @@
     {
       "symbol": "XBTUSD",
       "strategy": "trend",
-      "observations": 4,
+      "observations": 5,
       "horizons": {
         "4": {
           "evaluated": 4,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.5,
           "mean_return": -0.006017137833367825
         },
         "24": {
           "evaluated": 3,
           "missing": 0,
-          "pending": 1,
+          "pending": 2,
           "positive_rate": 0.0,
           "mean_return": -0.030208422024955845
         }
@@ -216,6 +237,61 @@
   ],
   "errors": [],
   "recent": [
+    {
+      "symbol": "XBTUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 49582.5,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    {
+      "symbol": "ETHUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 1608.04,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    {
+      "symbol": "SOLUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 59.81,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    {
+      "symbol": "BNBUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 464.96,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    {
+      "symbol": "RENDERUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 0.991,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
     {
       "symbol": "ETHUSD",
       "strategy": "breakout",

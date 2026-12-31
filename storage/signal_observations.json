@@ -619,6 +619,61 @@
           "mae": -0.004711475201086501
         }
       }
+    },
+    "XBTUSD:trend:1798729200": {
+      "symbol": "XBTUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 49582.5,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "ETHUSD:trend:1798729200": {
+      "symbol": "ETHUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 1608.04,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "SOLUSD:trend:1798729200": {
+      "symbol": "SOLUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 59.81,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "BNBUSD:trend:1798729200": {
+      "symbol": "BNBUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 464.96,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "RENDERUSD:trend:1798729200": {
+      "symbol": "RENDERUSD",
+      "strategy": "trend",
+      "source_candle": 1798729200,
+      "observed": 1798734006,
+      "entry_bar": 1798736400,
+      "reference": 0.991,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
     }
   },
   "report_day": "2026-12-31"
