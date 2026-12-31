@@ -569,8 +569,39 @@
       "reference": 48277.6,
       "fee": 0.0026,
       "slippage": 0.001,
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": 0.025292133087571944,
+          "entry_open": 48362.6,
+          "exit_close": 49944.1,
+          "mfe": 0.03687766993503239,
+          "mae": -0.0037963219512597846
+        }
+      }
+    },
+    "ETHUSD:breakout:1798671600": {
+      "symbol": "ETHUSD",
+      "strategy": "breakout",
+      "source_candle": 1798671600,
+      "observed": 1798678798,
+      "entry_bar": 1798678800,
+      "reference": 1594.31,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
+    "BNBUSD:breakout:1798671600": {
+      "symbol": "BNBUSD",
+      "strategy": "breakout",
+      "source_candle": 1798671600,
+      "observed": 1798678798,
+      "entry_bar": 1798678800,
+      "reference": 463.26,
+      "fee": 0.0026,
+      "slippage": 0.001,
       "outcomes": {}
     }
   },
-  "report_day": "2026-12-30"
+  "report_day": "2026-12-31"
 }
