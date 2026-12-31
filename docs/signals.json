@@ -1,5 +1,5 @@
 {
-  "updated": 1798734006,
+  "updated": 1798756700,
   "version": "alpha.8",
   "observations": 28,
   "rows": [
@@ -30,11 +30,11 @@
       "observations": 6,
       "horizons": {
         "4": {
-          "evaluated": 5,
+          "evaluated": 6,
           "missing": 0,
-          "pending": 1,
+          "pending": 0,
           "positive_rate": 0.0,
-          "mean_return": -0.015083704382984342
+          "mean_return": -0.01401324848674366
         },
         "24": {
           "evaluated": 5,
@@ -72,11 +72,11 @@
       "observations": 4,
       "horizons": {
         "4": {
-          "evaluated": 3,
+          "evaluated": 4,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": 0.3333333333333333,
-          "mean_return": -0.013947996379446733
+          "pending": 0,
+          "positive_rate": 0.25,
+          "mean_return": -0.012365660956585839
         },
         "24": {
           "evaluated": 3,
@@ -114,11 +114,11 @@
       "observations": 1,
       "horizons": {
         "4": {
-          "evaluated": 0,
+          "evaluated": 1,
           "missing": 0,
-          "pending": 1,
-          "positive_rate": null,
-          "mean_return": null
+          "pending": 0,
+          "positive_rate": 0.0,
+          "mean_return": -0.011214137486439624
         },
         "24": {
           "evaluated": 0,
@@ -156,11 +156,11 @@
       "observations": 4,
       "horizons": {
         "4": {
-          "evaluated": 3,
+          "evaluated": 4,
           "missing": 0,
-          "pending": 1,
+          "pending": 0,
           "positive_rate": 0.0,
-          "mean_return": -0.018535418637350348
+          "mean_return": -0.01506726161109917
         },
         "24": {
           "evaluated": 3,
@@ -198,18 +198,18 @@
       "observations": 5,
       "horizons": {
         "4": {
+          "evaluated": 5,
+          "missing": 0,
+          "pending": 0,
+          "positive_rate": 0.4,
+          "mean_return": -0.005859937443206809
+        },
+        "24": {
           "evaluated": 4,
           "missing": 0,
           "pending": 1,
-          "positive_rate": 0.5,
-          "mean_return": -0.006017137833367825
-        },
-        "24": {
-          "evaluated": 3,
-          "missing": 0,
-          "pending": 2,
-          "positive_rate": 0.0,
-          "mean_return": -0.030208422024955845
+          "positive_rate": 0.25,
+          "mean_return": -0.01969538646014471
         }
       }
     },
@@ -246,7 +246,16 @@
       "reference": 49582.5,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.005231135882562743,
+          "entry_open": 49104.3,
+          "exit_close": 49200.4,
+          "mfe": 0.004975124378109319,
+          "mae": -0.0028918037727856394
+        }
+      }
     },
     {
       "symbol": "ETHUSD",
@@ -257,7 +266,16 @@
       "reference": 1608.04,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.007618654688003157,
+          "entry_open": 1585.84,
+          "exit_close": 1585.13,
+          "mfe": 0.0028123896483882582,
+          "mae": -0.007806588306512596
+        }
+      }
     },
     {
       "symbol": "SOLUSD",
@@ -268,7 +286,16 @@
       "reference": 59.81,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.00466279053234564,
+          "entry_open": 59.3,
+          "exit_close": 59.45,
+          "mfe": 0.0043844856661046094,
+          "mae": -0.004721753794266315
+        }
+      }
     },
     {
       "symbol": "BNBUSD",
@@ -279,7 +306,16 @@
       "reference": 464.96,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.008660969005540253,
+          "entry_open": 460.75,
+          "exit_close": 460.06,
+          "mfe": 0.0035594139989147955,
+          "mae": -0.004948453608247361
+        }
+      }
     },
     {
       "symbol": "RENDERUSD",
@@ -290,7 +326,16 @@
       "reference": 0.991,
       "fee": 0.0026,
       "slippage": 0.001,
-      "outcomes": {}
+      "outcomes": {
+        "4": {
+          "status": "EVALUATED",
+          "net_return": -0.011214137486439624,
+          "entry_open": 0.983,
+          "exit_close": 0.979,
+          "mfe": 0.006103763987792554,
+          "mae": -0.0050864699898270915
+        }
+      }
     },
     {
       "symbol": "ETHUSD",
@@ -348,6 +393,14 @@
           "entry_open": 48362.6,
           "exit_close": 49944.1,
           "mfe": 0.03687766993503239,
+          "mae": -0.0037963219512597846
+        },
+        "24": {
+          "status": "EVALUATED",
+          "net_return": 0.011843720234288702,
+          "entry_open": 48362.6,
+          "exit_close": 49289.0,
+          "mfe": 0.06847026421242863,
           "mae": -0.0037963219512597846
         }
       }
