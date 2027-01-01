@@ -1,7 +1,7 @@
 {
-  "updated": 1798775116,
+  "updated": 1798807302,
   "version": "alpha.8",
-  "observations": 28,
+  "observations": 29,
   "rows": [
     {
       "symbol": "BNBUSD",
@@ -90,19 +90,19 @@
     {
       "symbol": "RENDERUSD",
       "strategy": "breakout",
-      "observations": 1,
+      "observations": 2,
       "horizons": {
         "4": {
           "evaluated": 1,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.04049045793530237
         },
         "24": {
           "evaluated": 1,
           "missing": 0,
-          "pending": 0,
+          "pending": 1,
           "positive_rate": 0.0,
           "mean_return": -0.030019619678644416
         }
@@ -237,6 +237,17 @@
   ],
   "errors": [],
   "recent": [
+    {
+      "symbol": "RENDERUSD",
+      "strategy": "breakout",
+      "source_candle": 1798801200,
+      "observed": 1798807302,
+      "entry_bar": 1798808400,
+      "reference": 1.002,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
+    },
     {
       "symbol": "XBTUSD",
       "strategy": "trend",

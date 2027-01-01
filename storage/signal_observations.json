@@ -743,6 +743,17 @@
           "mae": -0.0050864699898270915
         }
       }
+    },
+    "RENDERUSD:breakout:1798801200": {
+      "symbol": "RENDERUSD",
+      "strategy": "breakout",
+      "source_candle": 1798801200,
+      "observed": 1798807302,
+      "entry_bar": 1798808400,
+      "reference": 1.002,
+      "fee": 0.0026,
+      "slippage": 0.001,
+      "outcomes": {}
     }
   },
   "report_day": "2027-01-01"
